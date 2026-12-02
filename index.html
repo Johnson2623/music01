@@ -1418,6 +1418,8 @@
     <button class="btn-secondary mobile-menu-toggle" id="mobileMenuToggle" onclick="toggleMobileUtilityMenu()" aria-expanded="false">☰ 選單</button>
     <div class="utility-actions" id="utilityActions">
       <button class="btn-secondary" id="themeToggleBtn" onclick="toggleMiroTheme()" title="切換暖沙畫布 / 深藍星夜網路安全色">星夜米羅</button>
+      <button class="btn-miro-green" style="padding:8px 13px; border-radius:10px; font-weight:700; cursor:pointer;" onclick="openDraftBoxModal()">💾 作品草稿箱</button>
+      <button class="btn-miro-blue" onclick="openExternalAiModal()">🤖 外部 AI 協同</button>
       <button class="btn-accent-outline" onclick="openGuideModal('manual')">使用指南 / 指令庫</button>
       <button class="btn-secondary" onclick="openJsonModal()">JSON 匯入匯出</button>
     </div>
@@ -1512,6 +1514,55 @@
     <button class="mobile-dot" data-mstep="5" onclick="goStep(5)">5</button>
   </div>
   <button class="btn-primary" style="padding:7px 11px; font-size:12.5px;" onclick="goStep(state.step + 1)">下步 →</button>
+</div>
+
+<!-- Draft Box Modal (作品草稿箱) -->
+<div class="modal-backdrop" id="draftBoxModal" onclick="if(event.target===this) closeDraftBoxModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:18px;">💾 作品草稿箱（本機多版本 A/B 儲存與快速切換）</h3>
+      <button class="btn-secondary" onclick="closeDraftBoxModal()">✕ 關閉</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
+      將目前音樂設定、曲風、配器與歌詞儲存為命名草稿（最多保存 12 組於目前瀏覽器，不含 API Key），方便隨時切換不同編曲版本進行 A/B 比較：
+    </p>
+    <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+      <input type="text" id="draftNameInput" class="text-input" style="margin-bottom:0; flex:1; min-width:210px;"
+             placeholder="輸入草稿名稱（例如：霓虹散場後-抒情鋼琴版）..." />
+      <button type="button" class="btn-primary" onclick="saveCurrentDraft()">💾 儲存目前進度為新草稿</button>
+    </div>
+    <div id="draftListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+  </div>
+</div>
+
+<!-- External AI Co-Creation Modal (外部 AI 協同與一鍵回填) -->
+<div class="modal-backdrop" id="externalAiModal" onclick="if(event.target===this) closeExternalAiModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="font-size:18px;">🤖 外部 AI 協同創作與一鍵回填（免 API Key）</h3>
+      <button class="btn-secondary" onclick="closeExternalAiModal()">✕ 關閉</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:12px;">
+      <strong>步驟 ①</strong> 複製下方已整合目前曲風、歌名、情緒與曲式結構的專屬指令，貼到免費的 ChatGPT 或 Gemini 對話框送出；<strong>步驟 ②</strong> 將 AI 回覆整段貼回下方框中，點擊「⚡ 智能萃取並一鍵回填」即可自動套用！
+    </p>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+      <strong style="font-size:14px; color:var(--accent);">① 專屬外部 AI 創作指令（已帶入目前設定）</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" style="padding:6px 12px; font-size:12.5px;" onclick="copyExternalAiPrompt()">📋 一鍵複製指令</button>
+        <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none; padding:6px 10px; font-size:12.5px;">↗️ 開啟 Gemini</a>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none; padding:6px 10px; font-size:12.5px;">↗️ 開啟 ChatGPT</a>
+      </div>
+    </div>
+    <div class="code-box" id="externalAiPromptBox" style="max-height:170px; margin-bottom:14px;"></div>
+
+    <div class="section-label" style="font-size:14px; color:var(--accent);">② 貼上外部 AI 回傳結果（支援含說明文字的整段回覆，系統會自動抓取 JSON）</div>
+    <textarea class="textarea-input" id="externalAiReplyInput" style="font-family:var(--font-mono); font-size:12.5px; min-height:170px;"
+              placeholder="在此長按或 Ctrl+V 貼上 ChatGPT / Gemini 的完整回覆內容..."></textarea>
+    <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="btn-secondary" onclick="document.getElementById('externalAiReplyInput').value=''">🗑️ 清空</button>
+      <button type="button" class="btn-primary" onclick="parseAndFillExternalAiReply()">⚡ 智能萃取並一鍵回填至工作站</button>
+    </div>
+  </div>
 </div>
 
 <!-- JSON Import/Export Modal -->
@@ -5621,8 +5672,9 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
                   </div>
                 </div>
               ` : ''}
-              <textarea class="textarea-input" style="min-height:260px; font-size:14.5px;"
-                        oninput="delete state.finalLyrics; state.generatedLyrics=this.value; state.lyricsManuallyEdited=true;">${escapeHtml(state.generatedLyrics)}</textarea>
+              <textarea class="textarea-input" id="lyricsEditorTextarea" style="min-height:260px; font-size:14.5px;"
+                        oninput="delete state.finalLyrics; state.generatedLyrics=this.value; state.lyricsManuallyEdited=true; updateLyricsLiveStats();">${escapeHtml(state.generatedLyrics)}</textarea>
+              <div id="lyricsLiveStatsBox" style="margin-top:8px; padding:10px 12px; border-radius:10px; background:var(--bg-panel); border:1px solid var(--border-subtle); font-size:12.5px;"></div>
             </div>
           ` : `
             <div class="section-block info-card">
@@ -5720,10 +5772,19 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
               <div class="code-box" id="sunoCleanStyleBox" style="max-height:160px;">${escapeHtml(buildSunoCleanStyleTags())}</div>
             </div>
 
-            <!-- 3. Clean Lyrics / Instrumental Structure Row -->
+            <!-- 3. Suno Exclude Styles Row -->
+            <div style="margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <span class="section-label" style="margin:0; font-size:13px;">③ Exclude Styles 負面排除標籤（貼入 Suno Exclude Styles 欄，避免跑出干擾音色）</span>
+                <button type="button" class="btn-secondary" style="padding:5px 12px; font-size:12.5px;" onclick="copyText('sunoExcludeStylesBox')">📋 一鍵複製排除標籤</button>
+              </div>
+              <div class="code-box" id="sunoExcludeStylesBox" style="max-height:90px; padding:10px 12px;">${escapeHtml(buildSunoExcludeStyles())}</div>
+            </div>
+
+            <!-- 4. Clean Lyrics / Instrumental Structure Row -->
             <div>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                <span class="section-label" style="margin:0; font-size:13px;">③ ${isLyricMode() ? 'Custom Lyrics 純淨歌詞（標準 [Verse]/[Chorus] 標籤｜貼入 Suno 歌詞欄）' : 'Instrumental Structure 純音樂結構指令（貼入 Suno Custom 欄）'}</span>
+                <span class="section-label" style="margin:0; font-size:13px;">④ ${isLyricMode() ? 'Custom Lyrics 純淨歌詞（標準 [Verse]/[Chorus] 標籤｜貼入 Suno 歌詞欄）' : 'Instrumental Structure 純音樂結構指令（貼入 Suno Custom 欄）'}</span>
                 <button type="button" class="btn-miro-green" style="padding:6px 12px; font-size:12.5px;" onclick="copyText('sunoCleanLyricsBox')">📋 一鍵複製${isLyricMode() ? '歌詞（Lyrics）' : '結構（Structure）'}</button>
               </div>
               <div class="code-box" id="sunoCleanLyricsBox" style="max-height:240px;">${escapeHtml(buildSunoCleanLyricsOrStructure())}</div>
@@ -5762,6 +5823,9 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
           ${renderFooterNav(true, false)}
         `;
+      }
+      if (state.step === 4 && isLyricMode() && typeof updateLyricsLiveStats === "function") {
+        updateLyricsLiveStats();
       }
     } catch (err) {
       document.getElementById("panelContent").innerHTML = `<div style="color:#ff6d33;padding:20px;">介面載入錯誤：${err.message}</div>`;
@@ -6400,7 +6464,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
       schemaVersion: "3.0-FullSpectrum-MusicElements",
       workspaceV34: JSON.parse(JSON.stringify(state)),
       multimedia: state.mediaAnalysis35 ? JSON.parse(state.mediaAnalysis35) : null,
-      finalSuno: {title:state.songTitle,style:buildSunoCleanStyleTags(),lyrics:buildSunoCleanLyricsOrStructure()},
+      finalSuno: {title:state.songTitle,style:buildSunoCleanStyleTags(),excludeStyles:buildSunoExcludeStyles(),lyrics:buildSunoCleanLyricsOrStructure()},
       songTitle: state.songTitle,
       sourceReference: state.sourceLabel,
       eraAndAesthetics: state.eraAesthetics,
@@ -6659,6 +6723,291 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     return String(str).replace(/'/g, "\\'");
   }
 
+  // =========================================================================
+  // 13. SUNO EXCLUDE STYLES, LIVE LYRIC STATS, DRAFT BOX & EXTERNAL AI FILL
+  // =========================================================================
+  function buildSunoExcludeStyles() {
+    const sysId = state.systemId;
+    const baseExcludes = [];
+    if (!isLyricMode()) {
+      baseExcludes.push("vocals", "singing", "voice", "spoken word", "rap", "choir", "lyrics");
+    } else {
+      baseExcludes.push("harsh noise", "off-key vocals", "low-bitrate distortion");
+    }
+
+    if (sysId === "mandopop") {
+      baseExcludes.push("heavy metal", "death growl", "hardstyle", "dubstep wobble", "aggressive screamo");
+      if (state.bpm <= 95) baseExcludes.push("fast EDM", "hard techno");
+    } else if (sysId === "kpop") {
+      baseExcludes.push("country twang", "bluegrass", "baroque harpsichord", "opera aria");
+      if (state.presetId === "kpop_y2k") baseExcludes.push("heavy metal", "aggressive screamo");
+    } else if (sysId === "uspop") {
+      baseExcludes.push("opera aria", "traditional Chinese erhu", "death metal");
+    } else if (sysId === "classical") {
+      baseExcludes.push("drum machine", "808 bass", "auto-tune", "electric guitar distortion", "synth EDM", "hip-hop beat");
+    }
+    return Array.from(new Set(baseExcludes)).join(", ");
+  }
+
+  function updateLyricsLiveStats() {
+    const box = document.getElementById("lyricsLiveStatsBox");
+    if (!box) return;
+    const raw = (state.generatedLyrics || "").trim();
+    if (!raw) {
+      box.innerHTML = '<span style="color:var(--text-muted);">尚未輸入歌詞內容。</span>';
+      return;
+    }
+    const lines = raw.split(/\r?\n/);
+    let totalSingableChars = 0;
+    const lineDetails = [];
+
+    lines.forEach((line, i) => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+      // Skip pure section headers like [Verse 1] or stage directions （...）
+      if (/^\[.*\]$/.test(trimmed) || (/^[（(].*[）)]$/.test(trimmed) && !/[A-Za-z\u4e00-\u9fa5]{2,}/.test(trimmed.replace(/[（()）]/g, "")))) {
+        lineDetails.push(`<div style="color:var(--accent); font-weight:700; margin-top:4px;">${escapeHtml(trimmed)}</div>`);
+        return;
+      }
+      // Count CJK characters + English/Korean word tokens
+      const cjkChars = (trimmed.match(/[\u4e00-\u9fa5\uac00-\ud7af]/g) || []).length;
+      const latinWords = (trimmed.replace(/[\u4e00-\u9fa5\uac00-\ud7af]/g, " ").match(/[A-Za-z0-9']+/g) || []).length;
+      const unitCount = cjkChars + latinWords;
+      totalSingableChars += unitCount;
+
+      // Extract ending character / English word for visual rhyme check
+      const cleanTail = trimmed.replace(/[，。！？、；："'.,!?;:）)\]]+$/g, "");
+      const enTailMatch = cleanTail.match(/([A-Za-z]+)$/);
+      const tailToken = enTailMatch ? enTailMatch[1].toLowerCase() : cleanTail.slice(-1);
+
+      lineDetails.push(
+        `<div style="display:flex; justify-content:space-between; gap:8px; padding:2px 0; border-bottom:1px dotted var(--border-subtle);">` +
+        `<span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(trimmed)}</span>` +
+        `<span style="flex-shrink:0; font-family:var(--font-mono); color:var(--text-secondary);">` +
+        `<strong style="color:var(--accent);">${unitCount}</strong> 字/詞 · 尾韻 <strong style="color:var(--miro-blue);">[${escapeHtml(tailToken || "-")}]</strong>` +
+        `</span></div>`
+      );
+    });
+
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+        <strong>📊 即時格律統計：共 ${totalSingableChars} 字／詞（單句建議 6～14 字／詞最利於 AI 演唱換氣）</strong>
+        <span style="font-size:11.5px; color:var(--text-secondary);">同步隨打字更新</span>
+      </div>
+      <div style="max-height:155px; overflow-y:auto; padding-right:4px;">
+        ${lineDetails.join("")}
+      </div>
+    `;
+  }
+
+  // --- Draft Box (LocalStorage Multi-Version A/B Manager) ---
+  const DRAFT_STORAGE_KEY = "music_ws_v42_drafts_v1";
+
+  function getSavedDrafts() {
+    try {
+      const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function setSavedDrafts(arr) {
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(arr.slice(0, 12)));
+    } catch (e) {
+      alert("瀏覽器儲存空間已滿，請先刪除舊草稿：" + e.message);
+    }
+  }
+
+  function openDraftBoxModal() {
+    const input = document.getElementById("draftNameInput");
+    if (input) {
+      const modeShort = isLyricMode() ? "含詞" : "純音樂";
+      input.value = `${state.songTitle || "未命名"}（${currentSystem().name}·${modeShort}）`;
+    }
+    renderDraftList();
+    document.getElementById("draftBoxModal").classList.add("open");
+  }
+
+  function closeDraftBoxModal() {
+    document.getElementById("draftBoxModal").classList.remove("open");
+  }
+
+  function renderDraftList() {
+    const container = document.getElementById("draftListContainer");
+    if (!container) return;
+    const drafts = getSavedDrafts();
+    if (!drafts.length) {
+      container.innerHTML = '<div class="info-card" style="text-align:center; color:var(--text-secondary); font-size:13.5px;">目前尚未儲存任何草稿，點擊上方「💾 儲存目前進度為新草稿」即可建立版本備份。</div>';
+      return;
+    }
+    container.innerHTML = drafts.map((d, idx) => `
+      <div class="info-card" style="padding:12px 14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <div style="font-weight:800; font-size:14.5px; color:var(--text-primary);">${escapeHtml(d.name)}</div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+            儲存時間：${escapeHtml(d.savedAt)} ｜ 體系：${escapeHtml(d.systemName)} ｜ ${d.bpm} BPM
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-primary" style="padding:6px 12px; font-size:12.5px;" onclick="loadDraftByIndex(${idx})">📂 載入此版本</button>
+          <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:12.5px;" onclick="deleteDraftByIndex(${idx})">🗑️ 刪除</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function saveCurrentDraft() {
+    const input = document.getElementById("draftNameInput");
+    const name = (input ? input.value.trim() : "") || `${state.songTitle || "未命名"} 草稿`;
+    const drafts = getSavedDrafts();
+    const nowStr = new Date().toLocaleString("zh-TW", { hour12: false });
+    drafts.unshift({
+      name,
+      savedAt: nowStr,
+      systemName: currentSystem().name,
+      bpm: state.bpm,
+      snapshot: JSON.parse(JSON.stringify(state))
+    });
+    setSavedDrafts(drafts);
+    renderDraftList();
+    showToast(`💾 已儲存草稿「${name}」`);
+  }
+
+  function loadDraftByIndex(idx) {
+    const drafts = getSavedDrafts();
+    const item = drafts[idx];
+    if (!item || !item.snapshot) return;
+    if (!confirm(`確定要載入草稿「${item.name}」嗎？目前未儲存的變更將會被覆蓋。`)) return;
+    state = JSON.parse(JSON.stringify(item.snapshot));
+    closeDraftBoxModal();
+    setMode(state.mode || "lyric_basic");
+    showToast(`📂 已切換至草稿「${item.name}」`);
+  }
+
+  function deleteDraftByIndex(idx) {
+    const drafts = getSavedDrafts();
+    const item = drafts[idx];
+    if (!item) return;
+    drafts.splice(idx, 1);
+    setSavedDrafts(drafts);
+    renderDraftList();
+    showToast(`🗑️ 已刪除草稿「${item.name}」`);
+  }
+
+  // --- External AI Co-Creation & One-Click Auto-Fill ---
+  function buildExternalAiCoCreatePrompt() {
+    const sys = currentSystem();
+    const modeDesc = isLyricMode() ? "含歌詞歌曲創作" : "純音樂無人聲編曲設計";
+    const partsStr = state.formStructure.join(" → ");
+    return `請以頂級音樂製作人、編曲家與作詞家的專業視角，協助我完成一首「${sys.name}（${sys.enName}）」風格的${modeDesc}。
+
+【目前基本設定】
+- 曲風與子流派：${sys.name}（${state.sourceLabel}）
+- 目標歌名／曲名：${state.songTitle}
+- 核心主題關鍵詞：${state.selectedKeywords.join("、")}
+- 速度與拍號：${state.bpm} BPM ｜ ${state.timeSignature}
+- 核心情緒氛圍：${state.moods.join("、")}
+- 調性與和聲進行：${state.keyHarmony}（${state.chordProgression}）
+- 人聲／主奏與配器：${isLyricMode() ? state.vocalStyle : state.leadInstrument} ｜ 配器：${state.instruments.join("、")}
+- 曲式段落結構：${partsStr}
+
+【輸出要求】
+請依據上述設定，優化音樂編曲細節${isLyricMode() ? "並創作出押韻自然、具畫面感且嚴格對齊上述曲式段落的完整新歌詞" : ""}，最後務必輸出一段可直接匯入工作站的標準 JSON 程式碼區塊（包含以下欄位，所有值請用繁體中文專業描述填寫）：
+\`\`\`json
+{
+  "songTitle": "${state.songTitle}",
+  "sourceReference": "${state.sourceLabel}",
+  "eraAndAesthetics": "時代美學與製作流派",
+  "genreSystem": { "id": "${sys.id}", "name": "${sys.name}" },
+  "musicTheory": {
+    "bpm": ${state.bpm},
+    "timeSignature": "${state.timeSignature}",
+    "groovePocket": "律動感描述",
+    "keyAndHarmony": "${state.keyHarmony}",
+    "chordProgression": "${state.chordProgression}",
+    "harmonyFeatures": ${JSON.stringify(state.harmonyTags)},
+    "melodyContour": "旋律線條輪廓",
+    "moods": ${JSON.stringify(state.moods)},
+    "emotionalArc": "全曲情緒張力曲線"
+  },
+  "orchestrationAndVocals": {
+    "isInstrumental": ${!isLyricMode()},
+    "vocalStyle": "${isLyricMode() ? state.vocalStyle : ""}",
+    "vocalTechniques": "細部唱腔技巧",
+    "vocalDiction": "咬字與語氣",
+    "backingVocals": "合音層次",
+    "leadInstrument": "${state.leadInstrument}",
+    "playingArticulation": "演奏技法",
+    "counterMelody": "副旋律對位",
+    "instruments": ${JSON.stringify(state.instruments)},
+    "bassAndPercussion": "低音與打擊組",
+    "arrangementDensity": "編曲密度演變",
+    "mixingAcoustics": "混音空間感",
+    "stereoImaging": "立體聲場定位",
+    "dynamicContrast": "動態對比"
+  },
+  "structureAndLyrics": {
+    "themeCategory": "${state.themeCategory}",
+    "keywords": ${JSON.stringify(state.selectedKeywords)},
+    "formStructure": ${JSON.stringify(state.formStructure)},
+    "hookAndMotif": "核心記憶點動機",
+    "climaxDesign": "最高潮引爆設計",
+    "lyricPattern": "詞曲格律",
+    "rhymeAndProsody": "押韻聲韻",
+    "lyrics": "${isLyricMode() ? "請在此填入包含 [Intro]、[Verse 1]、[Chorus] 等段落標籤的完整新歌詞（換行請用 \\n）" : ""}"
+  }
+}
+\`\`\``;
+  }
+
+  function openExternalAiModal() {
+    const box = document.getElementById("externalAiPromptBox");
+    if (box) box.textContent = buildExternalAiCoCreatePrompt();
+    document.getElementById("externalAiModal").classList.add("open");
+  }
+
+  function closeExternalAiModal() {
+    document.getElementById("externalAiModal").classList.remove("open");
+  }
+
+  function copyExternalAiPrompt() {
+    const text = buildExternalAiCoCreatePrompt();
+    copyDirectString(text, "外部 AI 專屬創作指令");
+  }
+
+  function parseAndFillExternalAiReply() {
+    const raw = (document.getElementById("externalAiReplyInput")?.value || "").trim();
+    if (!raw) {
+      showToast("⚠️ 請先貼上外部 AI 的回覆內容");
+      return;
+    }
+    // Extract JSON from ```json ... ``` fence or outermost { ... } block
+    let jsonCandidate = raw;
+    const fenceMatch = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenceMatch && fenceMatch[1]) {
+      jsonCandidate = fenceMatch[1].trim();
+    } else {
+      const firstBrace = raw.indexOf("{");
+      const lastBrace = raw.lastIndexOf("}");
+      if (firstBrace >= 0 && lastBrace > firstBrace) {
+        jsonCandidate = raw.slice(firstBrace, lastBrace + 1);
+      }
+    }
+
+    try {
+      JSON.parse(jsonCandidate);
+      document.getElementById("jsonEditorArea").value = jsonCandidate;
+      applyJsonFromEditor();
+      closeExternalAiModal();
+      showToast("🎉 已自動萃取外部 AI 結果並一鍵回填至工作站！");
+    } catch (e) {
+      alert("未能從貼上內容中解析出完整 JSON，請確認有完整複製 AI 回覆的 { ... } 區塊：\n" + e.message);
+    }
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function() { window.renderPanel(); });
   } else {
@@ -6757,6 +7106,8 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
         if (typeof closeMobileSelectSheet === "function") closeMobileSelectSheet();
         if (typeof closeJsonModal === "function") closeJsonModal();
         if (typeof closeGuideModal === "function") closeGuideModal();
+        if (typeof closeDraftBoxModal === "function") closeDraftBoxModal();
+        if (typeof closeExternalAiModal === "function") closeExternalAiModal();
       } else if (e.altKey && e.key === "ArrowRight") {
         e.preventDefault();
         if (typeof goStep === "function") goStep(state.step + 1);
