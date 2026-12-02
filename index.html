@@ -1224,7 +1224,7 @@
     .mobile-acc-indicator { display: none; }
 
     @media (max-width: 640px) {
-      body { padding: 8px 8px 86px; }
+      body { padding: 8px 8px 104px; }
 
       /* 1. 精簡頂部首屏：工具列收納為 ☰ 選單、隱藏重複 5 步驟條、四模式改精簡單行 */
       .utility-bar {
@@ -2972,81 +2972,63 @@
 
     if (tab === "manual") {
       body.innerHTML = `
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>📘 AI 音樂app指令產生器 v42｜完整操作手冊</h4><p><strong>專業歌詞深度創作版</strong>：結合五步驟音樂工作區、本機音樂與歌詞雙專家系統、Gemini API 分析及外部 AI 協同創作。支援電腦與手機、暖沙畫布及星夜米羅。推薦外部 AI 協同創作：免 App API Key、免上傳 JSON 附件。</p></div>
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>v44.4 三階層差異化操作</h4><p>零基礎預設收合專業設定；初階新增曲風、速度、人聲、樂器、歌詞風格喜好；高階另顯示調性、拍號及原有五大頁籤。所有模式均可按「展開全部專業設定」。手動音樂喜好用於本機候選排序及外部 AI 指令，維持條件及必要規則優先，速度可能調整到可行範圍。切換模式保留已輸入喜好，但零基礎不使用新增的音樂喜好。</p><h4>v44.1 更新：人性化智慧創作（完整功能顯示修正版）</h4><p>智慧導航新增三種操作模式：幫我創作（零基礎）、一起創作（初階）、專業創作（高階）。可選16組生活情境，填寫生活化問題，選填故事及歌曲感受，再按「幫我創作歌曲」生成指令。外部AI仍需手動貼上；回來驗證並套用，或複製Suno三欄。所有模式皆可查看原有專業設定；初階可看音樂及歌詞喜好，高階可管理知識庫、AI精修及維持條件。純音樂隱藏演唱語言與歌詞輸出。切換層級不清除作品，但已生成的推薦可能需要重算。</p><h4>v43 更新：統一詞曲專家</h4><p>首頁選擇 1–8 項後一鍵分析。智慧設定共用策略及創意；音樂設定檢視候選，歌詞設定調整文體、格律、韻腳及視角，AI 品質控制調整精修，進階管理保留知識庫與維持設定。預設三欄純文字，最多 20 組音樂候選、最佳 5 組整合方案。貼回三欄後驗證、套用或分別複製。下列 v42 說明供舊功能參考。</p><h4>一、開始新作品與選擇模式</h4><ol class="guide-step-list"><li>先儲存需要保留的作品。點「🆕 新作品」，預設建立空白新作品，也可選恢復原始範例作品。空白作品保留必要的中性數值（例如 100 BPM），不是將所有數值刪除。金鑰、模型、護眼配色及已儲存作品保留。</li><li>在創作入口選初階／高階，再選從零創作、已有歌詞、參考音檔、文章／文件／網址、純音樂或專業設定。</li><li>四大模式：🎤 含歌詞初階（快速詞曲）、🎻 純音樂初階（純演奏）、🧠 含歌詞高階（多媒體與專業參數）、🎼 純音樂高階（多媒體與交響聲場）。純音樂不生成演唱歌詞。</li><li>展開「🧭 創作意圖智慧導航（零基礎／初階／高階）」，設定 1 為什麼想作曲、2 情境、3 對象、4 傳達目的、5 使用場合、6 作品類型、7 創作層級、8 演唱語言及第 9 項補充故事。零基礎與初階對應初階工作區；高階對應高階。切換四大模式會同步導航目標；手動調整導航後也要核對「分析結果將套用至」。</li></ol></div>
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>二、三種創作途徑</h4><p>一鍵創作：本機固定嘗試 20 組，依規則排序提供前 5 組（不足則全部），由外部 AI 比較並選擇或融合相容元素，最後只輸出一首作品的 Lyrics、Styles、Song Title 三欄純文字，不輸出 JSON。推薦數量選單已移除。</p><p><strong>本機智慧推薦（免 API）</strong>：規則式多方案推薦，選擇方案後確認套用。<br><strong>請 Gemini 深度設計</strong>：使用共用金鑰與模型，依素材分析；成功後自動套用。<br><strong>🤖 外部 AI 歌詞深度創作（免 API）｜v42（推薦）</strong>：複製內含即時 JSON 的完整指令，到 ChatGPT／Gemini 貼上，回傳結果再驗證套用。外部平台的訂閱及使用限制仍適用。</p></div>
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>三、本機音樂與歌詞雙專家系統（v37–v39）</h4><ol class="guide-step-list"><li>展開「本機音樂專家推薦設定（v38）」，選均衡／精準／創意／跨曲風融合／實驗推薦；方案 1／3／5／10／20 組，創意程度 0–100%，預設均衡、5 組、35%。</li><li>展開「v38 模組化專家系統／進階設定」：可自訂能量、溫暖、張力、複雜度、律動、明亮度、空間感、戲劇性八維 DNA；未勾選則依意圖推估。可維持目前歌名、歌詞、曲風、速度、調性、和聲、節奏、人聲、配器、曲式及聲場等元素，使用收藏偏好，調整規則與知識庫設定。束搜尋預設寬度 24，較大寬度增加運算量。</li><li>展開「✍️ v39 本機歌詞創作專家系統」；先勾選上方生成本機歌詞草稿，再設定文學方向、每行長度、押韻（副歌／AAAA／AABB／ABAB／ABCB／自由）、方案數與創意程度。可配合音樂速度及段落，勾選需維持的段落，或重新生成歌詞方案。國語按字數、英語按單字、台語 POJ 按近似音節；韻腳不足時注意警告。</li><li>點「本機智慧推薦（免 API）」，選音樂與歌詞方案、閱讀推薦報告及段落設計，再按「確認套用至音樂工作區」。規則評分不是 AI 信心或藝術品質認證；草稿需自行校對。</li><li>知識庫管理：可收藏推薦／AI 設計、收藏作品參數、搜尋及移除收藏、匯入／匯出音樂知識庫；v38 模組知識庫匯入後請另行匯出備份（當次網頁有效）。v39 可收藏歌詞、匯入／匯出歌詞庫。收藏與作品分開保存。內建核心為 40 組曲風、100 組獨立音樂模組、242 筆歌詞詞句，並非數千筆獨立資料。</li></ol></div>
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>四、🤖 v42 外部 AI 專業歌詞深度創作（推薦）</h4><p><strong>位置：</strong>智慧導航內，v39 本機歌詞創作專家系統之後。與舊的「複製 AI 指令」及「外部 AI JSON 套用(以上1-8 選項上傳分析結果)」不同；v42 請使用下列專屬按鈕。</p><ol class="guide-step-list"><li>先設定智慧導航 1–9 項，必要時在 v39 設定文學方向、長度及押韻。本機推薦不是必須；若希望參考推薦音樂，可先選定方案。只創作歌詞或只設計音樂前，先確認目前工作區與目標模式相同。</li><li>選創作任務：只創作歌詞（預設，不更動音樂）、只設計音樂（維持歌名與歌詞）、歌詞＋音樂共同創作。純音樂請選只設計音樂；若要改詞，先取消維持整首歌詞，但可保留指定段落。</li><li>歌詞創作參考來源有四種：只依據智慧導航第 1–9 項（預設，排除舊作品敘事）、智慧導航＋目前音樂推薦方案、智慧導航＋目前工作區完整內容、參考既有歌詞重新創作。音樂參考來源預設目前選定推薦，沒有推薦時使用工作區。</li><li>在「✍️ v42 專業歌詞品質控制」採用建議預設：專業深度創作、3 組候選構思、智慧篩選、12 項品質要求全部勾選。另可選快速創作、標準創作或文學藝術精修；候選構思 1／3／5／10 組是構思比較，不是多首完整歌詞。</li><li>預設附上內建音樂及歌詞知識庫（智慧篩選）；個人收藏及擷取文章／網址不勾選。補充故事會隨指令傳出；舊詞僅於明確參考或維持時提供。資料不含 API Key 或原始音檔、圖片、PDF 二進位內容。送出前自行檢查敏感資料。</li><li>AI 結果輸出格式預設「正式歌詞＋JSON」；亦可選正式歌詞或純 JSON。只設計音樂會使用純 JSON，共同創作不使用單獨正式歌詞格式。</li><li>點「📋 複製 ChatGPT／Gemini 創作指令」，確認完整指令顯示版本 42、lyric_quality（歌詞任務）及字元數。指令已內嵌即時 JSON，無須附件；「📦 匯出完整 AI 創作附件 JSON（選用）」僅作備份等用途。</li><li>點「開啟 ChatGPT」或「開啟 Gemini」，貼上指令並送出。AI 按要求構思、比較、評估、修訂，最後只交付精修作品及指定格式，不要求公開推理。App 無法監督 AI 是否逐項執行。</li><li>複製回覆到「貼上外部 AI 回傳結果」，點「驗證並預覽」。可接受純 JSON、單一 JSON 程式碼區塊、正式歌詞＋該區塊；正式歌詞單獨貼回僅適用只創作歌詞且選純歌詞格式。</li><li>確認預覽後按「確認套用外部 AI 結果」，再確認覆蓋提示。若需要可按「收藏已套用歌詞」。至步驟 4 檢查歌詞，步驟 5 分別複製歌名、Style of Music、Lyrics 至 Suno。</li></ol><h4>品質控制及驗證</h4><p>12 項：避免陳腔濫調、避免為押韻犧牲語意、故事連貫、具體情境、文學美感、副歌記憶點、情緒轉折、演唱流暢、避免過度重複、最後副歌升華、符合對象及用途、自主檢查修正。十階段：理解意圖、核心思想、人物情境、情感弧線、意象、比較歌名、比較構思、評估、修訂、正式輸出。評估權重為主題／語意／文學各 15%，故事／情感／副歌／演唱各 10%，格律／音樂適配／用途各 5%。教會敬拜以神的慈愛、信靠與回應為核心；一般流行不擅加宗教內容。</p><p>驗證檢查欄位、格式、必要段落、維持條件、BPM 20–300、百分比 0–100、Style 長度等，不保證實際押韻、樂理或文學品質。若變更創作條件或工作區，重新複製指令再創作；若 JSON 缺括號、欄位不符或含多個區塊，請 AI 重新輸出完整結果。</p></div>
-                <div class="info-card" style="margin-bottom:14px;">
-          <h4>🧭 五、五步驟創作流程總覽（點擊步驟圓點或上／下一步自由切換）</h4>
+        <div class="info-card" style="margin-bottom:14px; line-height:1.72;">
+          <h4>📘 AI 音樂app指令產生器 v42｜精簡操作手冊</h4>
+          <p style="font-size:13.5px; color:var(--text-secondary);">
+            本工作站採用 <strong>Joan Miró 216 網路安全色</strong>護眼介面（支援右上角切換「<strong>暖沙畫布</strong>」與「<strong>星夜米羅</strong>」），無須安裝任何外掛即可在電腦與手機瀏覽器完整運作，並一鍵匯出可直接貼入 <strong>Suno Custom 模式</strong> 的三欄純淨指令。
+          </p>
+        </div>
+
+        <div class="info-card" style="margin-bottom:14px; line-height:1.72;">
+          <h4>🎛️ 一、四大創作模式切換</h4>
+          <ul class="guide-step-list">
+            <li><strong>🎤 含歌詞初階</strong>：快速選擇四大音樂體系、子流派、歌名關鍵詞與情緒和聲，一鍵生成押韻歌詞。</li>
+            <li><strong>🎻 純音樂初階</strong>：專注於純演奏曲風、BPM 速度、和聲與核心配器編制（不生成演唱歌詞）。</li>
+            <li><strong>🧠 含歌詞高階</strong>：開放<strong>參考音檔／圖片上傳解析</strong>、微時間律動、胸腔共鳴比例、唱腔咬字、混音聲場等 28 項全參數控制。</li>
+            <li><strong>🎼 純音樂高階</strong>：開放多媒體解析，並針對純演奏曲提供主奏樂器技法、副旋律對位與音樂廳聲場細調。</li>
+          </ul>
+        </div>
+
+        <div class="info-card" style="margin-bottom:14px; line-height:1.72;">
+          <h4>🧭 二、五步驟創作流程一覽（可隨時點擊步驟圓點或上／下一步切換）</h4>
           <ol class="guide-step-list">
             <li>
-              <strong>步驟 1｜構想與曲風元素（高階模式含音檔上傳解析）</strong>
-              <div style="margin:8px 0; padding:10px 12px; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; background:rgba(255,109,51,0.12);">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-                  <span style="display:inline-block; padding:2px 8px; border-radius:999px; background:var(--accent); color:#ffffff; font-size:11.5px; font-weight:700;">⭐ 高階核心亮點</span>
-                  <strong style="color:var(--accent);">參考音檔提取（高階模式）</strong>
-                </div>
-                <div style="font-size:13px; line-height:1.6;">
-                  上傳 <strong>MP3 / WAV / M4A / FLAC</strong> 音檔後，系統會自動繪製波形、偵測 BPM 與動態範圍，並提供音樂體系與主奏樂器的推估建議（可能誤判，請自行確認）；若已填入 Gemini API Key，更會啟動 AI 深度拆解 28 項元素。
-                </div>
-                <table class="guide-table" style="margin:8px 0 0; font-size:12.5px;">
-                  <thead>
-                    <tr>
-                      <th style="width:140px;">比較項目</th>
-                      <th><code>gemini-3-flash-preview</code>（預設輕量高速模型）</th>
-                      <th><code>gemini-3.1-pro-preview</code>（較深入分析選項）</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>樂理與配器拆解細膩度</strong></td>
-                      <td>準確抓取曲風體系、BPM、主奏樂器、情緒與基本曲式架構。</td>
-                      <td>對<strong>複雜和弦進行級數（如轉調、延伸和弦）、多聲部交響對位、細微唱腔技巧、混音聲場定位</strong>及<strong>同格律新詞押韻品質</strong>的還原度更高。</td>
-                    </tr>
-                    <tr>
-                      <td><strong>最適合使用時機</strong></td>
-                      <td>日常快速測試、流行歌曲快速抓曲風與節奏、或依帳戶額度測試不同音檔。</td>
-                      <td>古典交響樂（如多樂器室內樂、協奏曲）、爵士／前衛編曲、需要精細 28 項全參數與高水準同格律填詞的作品。</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              • <strong>四大領域與子流派</strong>：點選華語、K-Pop、美國流行或古典樂卡片，並透過黑字白底下拉選單挑選經典編曲子流派。<br>
-              • <strong>歌名與主題靈感庫</strong>：輸入目標新歌名（或按「🎲 一鍵隨機靈感」），從 8 大分類與 20 個細項關鍵詞中挑選意象；含歌詞模式還可透過「📄 文章／文件（.txt / .docx / .pdf）／網址轉歌詞工作室」直接把文章改編成押韻歌詞。
+              <strong>步驟 1｜構想、多媒體解析與曲風元素</strong><br>
+              • <strong>高階多媒體解析</strong>：上傳 MP3 / WAV / M4A / FLAC 音檔（自動繪製波形、偵測 BPM 與動態範圍）或參考圖片；未填 API Key 可點「⚡ 軌道 A：一鍵套用離線聲學參數」，填入 Gemini API Key 則可啟動 AI 深度解析 28 項元素。<br>
+              • <strong>文章／文件／網址轉歌詞（含歌詞模式）</strong>：支援上傳 <code>.txt</code> / <code>.docx</code> / <code>.pdf</code>、貼上文章或擷取公開網址，自動提煉關鍵詞並改編為歌詞。<br>
+              • <strong>四大曲風與靈感庫</strong>：點選華語流行、韓國 K-Pop、美國流行或古典交響卡片，選擇 20 種編曲子流派與主題靈感詞，或按「🎲 一鍵靈感」快速發想。
             </li>
             <li>
               <strong>步驟 2｜曲風情緒、旋律與和聲進行</strong><br>
-              • 頁面頂端會自動顯示<strong>步驟 1 已套用設定摘要</strong>（附「✏️ 返回修改步驟 1」按鈕）。<br>
-              • 可調整<strong>基礎速度（BPM）</strong>、從各領域專屬下拉選單選擇<strong>拍號與基礎律動</strong>、複選<strong>核心情緒氛圍</strong>，並透過白話說明的「<strong>歌曲底色與和弦氣氛標籤</strong>」輕鬆設定旋律起伏與和聲色彩。
+              • 調整基礎速度（BPM）與拍號律動，直接點選「常用情緒快捷標籤」或下拉選單複選情緒氛圍。<br>
+              • 點選白話「和弦氣氛標籤」（如晴天轉微雨、深夜爵士微醺），並可按右上角「<strong>🔊 試聽和聲動機</strong>」即時聆聽和弦進行與速度體感。
             </li>
             <li>
               <strong>步驟 3｜人聲聲學、配器編制與混音音場</strong><br>
-              • 頁面頂端以超緊湊行距同步顯示<strong>步驟 1 與步驟 2 已選項</strong>。<br>
-              • <strong>含歌詞模式</strong>：先選「人聲分類維度（按四大領域精選／按聲部音色／按演唱技巧）」，再從下拉選單挑選聲線預設；高階模式另提供「細部唱腔技巧」與「咬字語韻＋和聲疊錄」雙下拉快捷選單。<br>
+              • <strong>含歌詞模式</strong>：依「分類維度 → 聲線預設」挑選唱腔，高階模式可進一步設定胸腔共鳴比例、裝飾音技巧與咬字合音。<br>
               • <strong>純音樂模式</strong>：設定核心主奏樂器、演奏技法、副旋律對位與織體密度。<br>
-              • <strong>核心伴奏配器</strong>：點選增減樂器標籤（支援「🎹 試聽和聲與動機」即時聆聽旋律與和弦效果）。
+              • <strong>核心伴奏樂器編制</strong>：點選內建樂器標籤，或透過下方「➕ 新增自訂樂器」自由加入任意專屬樂器。
             </li>
             <li>
               <strong>步驟 4｜曲式結構、動機發展與同格律新詞</strong><br>
-              • 頁面頂端以超緊湊行距彙整<strong>步驟 1、2、3 已選項</strong>。<br>
-              • 可自由新增、刪除或上下調整<strong>曲式結構時間軸（Song Form）</strong>順序；含歌詞模式點擊「<strong>✨ 依最新曲式順序生成對應歌詞</strong>」，可依段落順序產出規則式歌詞草稿，仍需校對格律與押韻，也可在下方編輯區直接修改。
+              • 自由新增、停用或用 <code>◀ / ▶</code> 調整<strong>曲式結構時間軸</strong>段落順序。<br>
+              • 含歌詞模式點擊「<strong>✨ 依最新曲式順序生成對應歌詞</strong>」即可對齊段落產出歌詞（若已手動修改歌詞，系統會先跳出防呆確認視窗避免誤覆蓋），亦可點「📋 僅複製純歌詞」快速複製。
             </li>
             <li>
               <strong>步驟 5｜輸出與 Suno Custom 模式直傳專區</strong><br>
-              • 頁面頂端完整列出<strong>步驟 1～4 全部已選項總覽</strong>（附 <code>改 1</code>～<code>改 4</code> 快捷跳轉鈕）。<br>
-              • <strong>🚀 Suno Custom 模式直傳專區</strong>提供三組獨立一鍵複製：<br>
-              &nbsp;&nbsp;① <strong>Song Title</strong>：一鍵複製純淨歌名，貼入 Suno 的 Title 欄。<br>
-              &nbsp;&nbsp;② <strong>Style of Music 英文標籤</strong>：可切換「✨ 完整版 Style 標籤（可自選勾選子流派、關鍵詞、和聲、人聲/主奏、混音細節）」或「⚡ 精簡核心版」，自動轉為 Suno 高辨識度英文標籤並即時計算字元數（上限 1000 字元）。<br>
-              &nbsp;&nbsp;③ <strong>Custom Lyrics / Instrumental Structure</strong>：自動將段落標準化為 Suno 專屬的 <code>[Intro]</code>、<code>[Verse 1]</code>、<code>[Chorus]</code>、<code>[Bridge]</code>、<code>[Outro]</code> 格式，一鍵複製即可貼入 Suno 歌詞欄開始生成音樂！
+              • 檢視步驟 1～4 全部已選項總覽（可點 <code>改 1</code>～<code>改 4</code> 快速返回微調）。<br>
+              • 透過「<strong>🚀 Suno Custom 模式直傳專區</strong>」分別一鍵複製 <strong>① Song Title</strong>、<strong>② Style of Music 英文標籤</strong>（支援完整細節勾選或精簡核心版，自動控管 1000 字元上限）與 <strong>③ Custom Lyrics / Structure</strong>，或匯出完整 <code>.json</code> 專案檔備份。
             </li>
           </ol>
         </div>
 
-
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>六、Gemini 深度分析及多媒體</h4><p>高階步驟 1 可選音檔、圖片或融合；圖片可多選、預覽、移除。本機音檔分析為特徵推估，圖片僅量測亮度、色彩與飽和度，不能保證辨識全部樂器。文件／文章／網址可在含歌詞模式處理。PDF／Word 解析可能需要網路。</p><p>共用 Gemini API 設定可輸入金鑰及模型，金鑰獨立保存在目前瀏覽器，不匯出；可清除已記住的金鑰。上傳音檔或文件在符合自動分析條件時可觸發 Gemini；Pro 每次提示確認傳輸及費用，Flash 直接分析，皆可能消耗額度。分析中請勿重複點選，完成或失敗後按鈕恢復。若分析失敗，檢查金鑰、模型、網路與配額。模型供應及計費依平台實際狀況。</p><p>舊的「外部 AI JSON 套用(以上1-8 選項上傳分析結果)」用於導航設計 JSON 預覽及套用；「萬用音樂元素提取指令」仍可供外部素材分析。v42 雙格式歌詞結果應貼回 v42 專屬欄位。</p></div>
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>七、儲存、備份及常見問題</h4><p>使用「儲存作品」保存目前設定、「我的作品」載入；JSON 匯入匯出用於專案備份。復原／重做用於編輯操作。新作品會清除當前未儲存內容，請先備份。瀏覽器本機儲存並非跨裝置同步；清除網站資料或無痕模式可能導致遺失。原始素材及金鑰不包含於專案 JSON。</p><p>若舊歌名或意象干擾新詞，使用智慧導航優先與智慧篩選；若指令仍顯示版本 40／41，重新開啟 v42 並複製專屬按鈕。若複製失敗，手動選取完整指令。若輸出風格過長，調整步驟 5 的精簡選項。外部 AI 輸出仍需人工確認。</p></div>
-        <div class="info-card" style="margin-bottom:14px;line-height:1.75;overflow-wrap:anywhere"><h4>📱 八、手機介面操作說明（iPhone／Android）</h4><p>v44.4：零基礎直接填問題，初階可填音樂喜好，高階另可選調性與拍號；任何模式均可按「展開全部專業設定」，再查看五個原有頁籤。手機喜好區採兩欄。切換模式不清除已填喜好；修改後請重新推薦及複製指令。</p><p>v44：直立開啟智慧導航，先選幫我創作、一起創作或專業創作；手機單欄問題與兩欄情境範本，選填故事。按綠色創作按鈕，複製指令後開啟ChatGPT／Gemini，長按貼上。回原分頁展開橘色輸出區，貼回、檢查、確認使用作品，再複製歌名、歌詞、Styles。剪貼簿失敗時手動選取文字。以下舊版說明供進階功能參考。</p><p>建議使用 Safari（iPhone）或 Chrome（Android）開啟已部署的 HTTPS 網頁，直立操作；iPhone 15 Plus 等窄螢幕採單欄工作區、兩欄三列創作入口及底部導覽。以下依 v42 介面說明。</p><ol class="guide-step-list"><li><strong>開啟程式：</strong>ZIP 在 iPhone「檔案」或 Android 檔案管理器解壓縮。若 HTML 只顯示預覽、無法執行或剪貼簿受限，使用 GitHub Pages 等 HTTPS 網頁開啟，不要只在檔案預覽器操作。</li><li><strong>選單與新作品：</strong>點「☰ 選單」展開工具，選使用指南、JSON、儲存作品、我的作品、復原／重做等；點收合關閉。新作品預設空白，也可恢復範例。</li><li><strong>創作入口：</strong>先選快速／專業創作，再點兩欄三列入口；四大模式列可左右滑動。標有內嵌選單的欄位直接在欄位下展開；其他參數可能使用選項面板。選完後收起鍵盤。</li><li><strong>智慧導航：</strong>往下滑並展開導航，完成 1–9 項，檢查套用目標。點折疊標題可展開 v38、v39、v42 各區域，無需一次打開全部。</li><li><strong>本機推薦：</strong>設定策略與創意滑桿（本機固定嘗試 20 組）；需要歌詞時勾選草稿並設定文體、格律與韻腳。點本機智慧推薦，滑動查看方案，選定後確認套用。</li><li><strong>v42 外部 AI（推薦）：</strong>滑到 v39 下方的「🤖 外部 AI 歌詞深度創作（免 API）｜v42」。預設只創作歌詞、智慧導航優先、正式歌詞＋JSON、專業深度創作、3 組構思、智慧篩選及全部品質要求。只需按「📋 複製 ChatGPT／Gemini 創作指令」，確認複製成功。</li><li><strong>切換到 AI：</strong>點開啟 ChatGPT／Gemini（可能開新分頁或應用程式）。長按輸入框貼上完整指令並送出，不必上傳 JSON。保留原 App 分頁，不要重新整理或改動設定。</li><li><strong>貼回與驗證：</strong>複製 AI 回覆（雙格式可複製完整 JSON 區塊或包含該區塊的回覆），回原 App 分頁，在 v42 專屬欄位長按貼上，或按「貼上剪貼簿」。點「驗證並預覽」，通過後確認套用；可選收藏。若剪貼簿被拒絕，長按文字框手動選取／複製／貼上。</li><li><strong>上傳素材：</strong>高階步驟 1 選音檔、圖片或融合；從檔案 App、下載資料夾或相簿選取。文章／文件／網址入口提供含歌詞工作區。Gemini API 傳輸前請確認資料與費用；外部協同創作不傳原始素材檔。</li><li><strong>五步驟操作：</strong>使用底部固定導覽的上步、下步或數字跳轉（1 構想、2 情緒和聲、3 人聲配器、4 曲式歌詞、5 輸出）。鍵盤遮住工具時先收鍵盤。步驟 4 修改歌詞與曲式，維持既有歌詞時先取消維持才可重新創作。</li><li><strong>送入 Suno：</strong>步驟 5 分別複製歌名、英文 Style of Music、正式歌詞；切換 Suno Custom 模式貼入相應欄位。純音樂依需求啟用 Instrumental。不要將 JSON 整份貼進歌詞欄。</li><li><strong>手機備份與排錯：</strong>定期匯出作品與知識庫 JSON 至檔案／下載資料夾。無法試聽時先確認媒體音量，再點試聽以啟動瀏覽器音訊。找不到 v42 時確認網頁版本、重新下載並檢查折疊區域。若出現條件已變更，重新複製指令再創作。手機瀏覽器或作業系統的剪貼簿、檔案與音訊權限可能不同。</li></ol></div>
+        <div class="info-card" style="line-height:1.72;">
+          <h4>📱 三、手機端（iPhone / Android）使用小撇步</h4>
+          <ul class="guide-step-list">
+            <li><strong>頂部選單與底部導覽</strong>：手機版右上角「☰ 選單」可切換護眼主題、開啟指南或匯入／匯出 JSON；畫面最下方固定導覽列可單手切換 1～5 步驟。</li>
+            <li><strong>高對比白底黑字選單</strong>：所有下拉選單在手機上皆自動啟用白底黑字底部彈出面板，在深色模式下依然清晰好點選。</li>
+          </ul>
+        </div>
       `;
     } else if (tab === "prompt") {
       body.innerHTML = `
@@ -3880,7 +3862,15 @@
   }
 
   function triggerOneClickInspiration() {
-    if(state.lyricsLocked){showToast("歌詞已維持，請先解除維持");return;}
+    if (isLyricMode() && state.lyricsLocked) {
+      showToast("歌詞已維持，請先解除維持");
+      return;
+    }
+    if (isLyricMode() && state.lyricsManuallyEdited && (state.generatedLyrics || "").trim()) {
+      if (!confirm("您目前在步驟 4 有手動編輯過的歌詞，使用「一鍵靈感」將會同步重新生成並覆蓋現有歌詞，確定繼續嗎？")) {
+        return;
+      }
+    }
     const sys = currentSystem();
     const titles = sys.titlePool;
     state.songTitle = titles[Math.floor(Math.random() * titles.length)];
@@ -3891,17 +3881,26 @@
     pool.sort(() => Math.random() - 0.5);
     state.selectedKeywords = pool.slice(0, 3);
     state.themeDropdownWord = pool[0] || "";
-    generateStyleMatchedLyrics(false);
+    if (isLyricMode()) {
+      generateStyleMatchedLyrics(false, true);
+    }
     renderPanel();
     drawWaveformCanvas();
-    showToast(`🎲 已為「${sys.name}」生成靈感與對仗新詞！`);
+    showToast(isLyricMode()
+      ? `🎲 已為「${sys.name}」生成靈感與對仗新詞！`
+      : `🎲 已為「${sys.name}」生成隨機曲名與 3 個主題意象！`);
   }
 
   // =========================================================================
   // 8. STYLE-MATCHED LYRIC GENERATOR (4 LANGUAGES / STYLES)
   // =========================================================================
-  function generateStyleMatchedLyrics(notify = true) {
+  function generateStyleMatchedLyrics(notify = true, skipConfirm = false) {
     if(state.lyricsLocked){showToast("歌詞已維持，請先解除維持");return;}
+    if (!skipConfirm && notify && state.lyricsManuallyEdited && (state.generatedLyrics || "").trim()) {
+      if (!confirm("您已手動編輯過目前歌詞，重新生成將會覆蓋現有內容，確定要重新生成嗎？")) {
+        return;
+      }
+    }
     const sysId = state.systemId;
     const title = state.songTitle || currentSystem().defaultTitle;
     const kw = state.selectedKeywords.length ? state.selectedKeywords : ["夜色", "微光", "記憶"];
@@ -4031,6 +4030,7 @@
     });
 
     state.generatedLyrics = blocks.join("\n\n");
+    state.lyricsManuallyEdited = false;
     state.formOrderModified = false;
     if (notify) {
       renderPanel();
@@ -5080,7 +5080,7 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
           <div class="section-block">
             <button class="btn-primary" onclick="triggerOneClickInspiration()">
-              🎲 一鍵靈感（隨機新歌名與 3 個主題關鍵詞）
+              ${isLyricMode() ? '🎲 一鍵靈感（隨機新歌名與 3 個主題關鍵詞）' : '🎲 一鍵隨機曲名與 3 個主題意象'}
             </button>
           </div>
 
@@ -5222,7 +5222,13 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
                 const currMood = "";
                 return `
                   <div class="section-label subgenre-select-label" style="font-size:13px; margin-top:4px;">
-                    請選擇「${escapeHtml(sys.name)}」常用情緒氛圍（共 ${moodOpts.length} 種選項，選取即加入複選）
+                    常用情緒快捷一鍵複選（點擊切換，或從下方完整 ${moodOpts.length} 種清單挑選）：
+                  </div>
+                  <div class="pill-group" style="margin-bottom:10px;">
+                    ${moodOpts.slice(0, 6).map(m => {
+                      const active = state.moods.includes(m);
+                      return `<button type="button" class="pill-btn ${active ? 'active' : ''}" style="padding:5px 11px; font-size:12.5px;" onclick="toggleArrayItem('moods', '${escapeAttr(m)}')">${active ? '✓ ' : '+ '}${escapeHtml(m)}</button>`;
+                    }).join("")}
                   </div>
                   <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
                     <select id="moodSelectDropdown" class="select-input" style="flex:1; min-width:210px; margin-bottom:0;"
@@ -5256,7 +5262,10 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
           <div class="section-block info-card">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
               <h4 style="margin:0;">🎹 歌曲的「情緒轉折、和弦陪伴感」與旋律起伏</h4>
-              <button type="button" class="btn-miro-green" id="audioBtn" style="padding:6px 12px; font-size:12.5px; border-radius:10px; font-weight:700; cursor:pointer;" onclick="toggleAudioPreview()">🔊 試聽和聲動機</button>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="audioChordHint" style="font-size:12px; color:var(--text-secondary); font-weight:600;"></span>
+                <button type="button" class="btn-miro-green" id="audioBtn" style="padding:6px 12px; font-size:12.5px; border-radius:10px; font-weight:700; cursor:pointer;" onclick="toggleAudioPreview()">🔊 試聽和聲動機</button>
+              </div>
             </div>
             <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px; line-height:1.45;">
               不用懂樂理也能選：<strong>調性色彩</strong>是整首歌的底色（明亮或憂傷）；<strong>和弦進行</strong>是背後樂器托住旋律的氣氛；<strong>旋律跳進</strong>是歌聲或主奏音高跨度大不大。
@@ -5448,11 +5457,20 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
           <div class="section-block info-card">
             <h4>🎼 ${renderAppliedFieldLabel('核心伴奏樂器編制', 18)}</h4>
             ${renderOptionAiBadge([18, 19])}
-            <div class="pill-group" style="margin-bottom:12px;">
+            <div class="pill-group" style="margin-bottom:10px;">
               ${instrumentPool.map(inst => {
                 const active = state.instruments.includes(inst);
-                return `<button class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('instruments', '${inst}')">${active ? '✓ ' : '+ '}${inst}</button>`;
+                return `<button type="button" class="pill-btn ${active ? 'active' : ''}" onclick="toggleArrayItem('instruments', '${escapeAttr(inst)}')">${active ? '✓ ' : '+ '}${escapeHtml(inst)}</button>`;
               }).join("")}
+              ${state.instruments.filter(inst => !instrumentPool.includes(inst)).map(customInst => `
+                <button type="button" class="pill-btn active" title="點擊移除自訂樂器" onclick="toggleArrayItem('instruments', '${escapeAttr(customInst)}')">✓ ${escapeHtml(customInst)} ✕</button>
+              `).join("")}
+            </div>
+            <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+              <input type="text" id="customInstrumentInput" class="text-input" style="margin-bottom:0; flex:1; min-width:200px;"
+                     placeholder="輸入自訂樂器（例如：二胡、手風琴、薩克斯風、尺八）..."
+                     onkeydown="if(event.key==='Enter'){ event.preventDefault(); addCustomInstrument(); }" />
+              <button type="button" class="btn-secondary" style="white-space:nowrap;" onclick="addCustomInstrument()">➕ 新增自訂樂器</button>
             </div>
             ${isAdvMode() ? `
               <div class="two-col" style="margin-top:8px;">
@@ -5585,7 +5603,10 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
             <div class="section-block info-card">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
                 <h4 style="margin:0;">✍️ ${renderAppliedFieldLabel('同風格新詞工作區', 27)}</h4>
-                <button class="btn-primary" onclick="generateStyleMatchedLyrics(true)">✨ 依最新曲式順序與格律重新生成新歌詞</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn-secondary" onclick="copyDirectString(state.generatedLyrics, '純歌詞內容')">📋 僅複製純歌詞</button>
+                  <button type="button" class="btn-primary" onclick="generateStyleMatchedLyrics(true)">✨ 依最新曲式順序與格律重新生成新歌詞</button>
+                </div>
               </div>
               ${renderOptionAiBadge([26, 27])}
               ${isAdvMode() ? `
@@ -5660,8 +5681,11 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
           <div class="section-block info-card" style="border:2px solid var(--miro-blue);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-              <h4 style="margin:0;">🚀 Suno Custom 模式直傳專區（純淨標籤 ＋ 分欄一鍵複製）</h4>
-              <span style="font-size:12px; color:var(--text-secondary);">已自動過濾說明雜訊並轉換為 Suno 英文 Style 與 [Section] 結構</span>
+              <div>
+                <h4 style="margin:0;">🚀 Suno Custom 模式直傳專區（純淨標籤 ＋ 分欄一鍵複製）</h4>
+                <span style="font-size:12px; color:var(--text-secondary);">已自動過濾說明雜訊並轉換為 Suno 英文 Style 與 [Section] 結構</span>
+              </div>
+              <a href="https://suno.com/create" target="_blank" rel="noopener noreferrer" class="btn-miro-blue" style="text-decoration:none; padding:6px 12px; font-size:12.5px;">↗️ 前往 Suno Create</a>
             </div>
 
             <!-- 1. Title Row -->
@@ -5837,6 +5861,23 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
     if (idx >= 0) arr.splice(idx, 1);
     else arr.push(item);
     renderPanel();
+  }
+
+  function addCustomInstrument() {
+    const input = document.getElementById("customInstrumentInput");
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) {
+      showToast("⚠️ 請先輸入要新增的自訂樂器名稱");
+      return;
+    }
+    if (!state.instruments.includes(val)) {
+      state.instruments.push(val);
+      renderPanel();
+      showToast(`🎻 已新增自訂樂器「${val}」`);
+    } else {
+      showToast(`✓ 「${val}」已在編制清單中`);
+    }
   }
 
   const COMMON_FORM_PARTS = [
@@ -6530,17 +6571,26 @@ ${hasText ? `【待改編的原始文章／文案內容】\n${articleSource.rawT
 
   function toggleAudioPreview() {
     const btn = document.getElementById("audioBtn");
+    const hint = document.getElementById("audioChordHint");
+    const progLabels = {
+      mandopop: "B大調抒情進行（I - V/7 - vi - IV）",
+      kpop: "F#弗里吉亞舞曲進行（i - bII - i - bVI）",
+      uspop: "F小調流行四和弦（i - bVI - bIII - bVII）",
+      classical: "C#小調浪漫半音進行（i - iv6 - N6 - i）"
+    };
     if (isPlaying) {
       isPlaying = false;
       clearTimeout(playTimer);
-      btn.textContent = "🔊 試聽和聲動機";
+      if (btn) btn.textContent = "🔊 試聽和聲動機";
+      if (hint) hint.textContent = "";
       return;
     }
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
 
     isPlaying = true;
-    btn.textContent = "⏹️ 停止和聲試聽";
+    if (btn) btn.textContent = "⏹️ 停止和聲試聽";
+    if (hint) hint.textContent = `正在試聽：${progLabels[state.systemId] || progLabels.mandopop} · ${state.bpm} BPM`;
     playGenreProgression();
   }
 
