@@ -3024,7 +3024,7 @@
     if (tab === "manual") {
       body.innerHTML = `
         <div class="info-card" style="margin-bottom:14px; line-height:1.72;">
-          <h4>📘 AI 音樂app指令產生器 v42｜精簡操作手冊</h4>
+          <h4>📘 AI 智慧詞曲創作專家系統 v45｜40大音樂知識庫與操作手冊</h4>
           <p style="font-size:13.5px; color:var(--text-secondary);">
             本工作站採用 <strong>Joan Miró 216 網路安全色</strong>護眼介面（支援右上角切換「<strong>暖沙畫布</strong>」與「<strong>星夜米羅</strong>」），無須安裝任何外掛即可在電腦與手機瀏覽器完整運作，並一鍵匯出可直接貼入 <strong>Suno Custom 模式</strong> 的三欄純淨指令。
           </p>
@@ -3078,6 +3078,8 @@
           <ul class="guide-step-list">
             <li><strong>頂部選單與底部導覽</strong>：手機版右上角「☰ 選單」可切換護眼主題、開啟指南或匯入／匯出 JSON；畫面最下方固定導覽列可單手切換 1～5 步驟。</li>
             <li><strong>高對比白底黑字選單</strong>：所有下拉選單在手機上皆自動啟用白底黑字底部彈出面板，在深色模式下依然清晰好點選。</li>
+            <li><strong>大型歌詞知識庫與擴充（v43）</strong>：展開「📚 歌詞知識庫與擴充」分頁即可在手機或電腦上進行語意搜尋、人工審核待校對的台語 POJ 資料、一鍵複製分批擴充指令並匯入／匯出 JSON 資料庫（新作品不會清除已儲存的知識庫）。</li>
+            <li><strong>40大音樂知識庫與擴充（v45）</strong>：展開「🎼 40大音樂知識庫」分頁即可檢視 40 大分類進度、執行 25／50／100／200／500 筆分批擴充指令與驗證、復原最近一批匯入，並測試 100 分音樂品質評估與相容性檢查。</li>
           </ul>
         </div>
       `;
@@ -8175,7 +8177,7 @@ const labels44={reason:'為什麼想寫這首歌？',scene:'你想到什麼樣�
 for(const [k,t] of Object.entries(labels44))$('i36_'+k).closest('label').querySelector('.i36-field-caption').textContent=t;
 const storyLabel44=$('i36_story').closest('label');for(const n of storyLabel44.childNodes){if(n.nodeType===3){n.textContent='還有什麼想告訴我的？（選填）';break;}}
 const change44=(id,v)=>{const el=$(id);if(!el||![...el.options].some(o=>o.value===v))return false;el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}));return true;};
-const mode44=()=>Math.max(0,levels44.indexOf($('i36_level').value));
+function mode44(){const lv=['零基礎（智慧推薦）','初階（手動調整）','高階（專業參數）'];const el=document.getElementById('i36_level');return el?Math.max(0,lv.indexOf(el.value)):0;}
 const modeButtons44=['🌱 幫我創作','🎵 一起創作','🧠 專業創作'].map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className='btn-secondary';b.onclick=()=>{change44('i36_level',levels44[i]);tab43(0);paint44();};guide44.querySelector('.v44modes').append(b);return b;});
 const presets44=[['☕ 午後咖啡','情感表達','午後咖啡','自己','寧靜與專注','自己聆聽'],['🌧 雨天心情','自我療癒','雨天','自己','安慰與療癒','自己聆聽'],['❤️ 愛與陪伴','鼓勵他人','日常生活','需要安慰的人','愛與陪伴','親友贈禮'],['🌱 重新出發','鼓勵他人','重新出發','自己','勇氣與希望','自己聆聽'],['🙏 禱告與安慰','祈禱與默想','人生低潮','需要安慰的人','信心與恩典','個人靈修'],['⛪ 教會敬拜','信仰表達','教會聚會','上帝／耶穌','敬畏與讚美','教會敬拜'],['🎂 生日祝福','祝福他人','生日','朋友','祝福與平安','生日歌曲'],['🏠 家人與親情','親情表達','家庭團聚','家人','感謝與珍惜','親友贈禮'],['💌 想念一個人','回憶紀錄','離別','想念的人','思念與回憶','自己聆聽'],['🌙 夜晚療癒','自我療癒','睡前','自己','安慰與療癒','睡眠冥想'],['🌅 迎接新的一天','迎接新生活','清晨','自己','歡樂與喜悅','自己聆聽'],['🌊 自然與風景','自然讚美','海邊黃昏','自己','自由與夢想','自己聆聽'],['🎬 電影故事','故事敘述','故事創作','觀眾','生命與反思','電影配樂'],['⚔ 勇者冒險','夢想與願景','遊戲探索','遊戲玩家','冒險與奇幻','遊戲配樂'],['🧸 兒童與童話','故事敘述','故事創作','兒童','歡樂與喜悅','兒童故事'],['📖 生命與哲思','個人成長','日常生活','自己','生命與反思','自己聆聽'],['💍 浪漫婚禮','守護承諾','婚禮','愛人／伴侶','守護與承諾','婚禮歌曲'],['🎓 畢業啟程','告別過去','畢業','朋友','祝福與平安','畢業典禮'],['✈️ 公路與旅行','旅行記錄','旅行','自己','自由與夢想','YouTube 影片'],['📚 讀書與專注','學習記憶','讀書','自己','寧靜與專注','閱讀背景'],['🏃 運動與衝刺','運動激勵','運動','自己','堅持與突破','運動健身'],['🏙 深夜城市漫步','陪伴孤單','夜晚城市','自己','釋懷與重生','自己聆聽'],['🐾 毛孩與寵物','紀念寵物','日常生活','寵物','愛與陪伴','紀念影片'],['🏮 故鄉與年節','家鄉思念','中秋節','家人','思鄉與歸屬','親友贈禮']];
 for(const [name,...values] of presets44){const b=document.createElement('button');b.type='button';b.className='btn-secondary';b.textContent=name;b.onclick=()=>{['reason','scene','target','message','usage'].forEach((k,i)=>change44('i36_'+k,values[i]));paint44();};guide44.querySelector('.v44presets').append(b);}
@@ -8198,7 +8200,7 @@ select444('key444','調性',K38.key.map(x=>x[0]),true);select444('meter444','拍
 let expanded444=null,previous444=-1;const disclosure444=document.createElement('div');disclosure444.id='disclosure444';disclosure444.innerHTML='<button type="button" class="btn-secondary" id="toggle444" aria-controls="v43">展開全部專業設定</button><small id="detail444hint"></small>';result44.after(disclosure444);
 function open444(v){expanded444=v;box.dataset.expanded444=String(v);$('toggle444').textContent=v?'收合專業設定（保留所有內容）':'展開全部專業設定';$('toggle444').setAttribute('aria-expanded',String(v));$('detail444hint').textContent=v?'原有五大專家頁籤及推薦工具均可使用。':'設定已收合，資料及功能仍保留；需要時可隨時展開。';}
 $('toggle444').onclick=()=>open444(!expanded444);
-function prefs444(d){const i=mode44();if(i===0)return {};const keep=checked40('e38keep'),o={};for(const [k,id,group] of [['genre','genre444','曲風'],['vocal','vocal444','人聲'],['instrument','instrument444','配器'],['key','key444','調性'],['meter','meter444','節奏']]){if((k==='key'||k==='meter')&&i!==2||k==='vocal'&&d.kind==='純音樂'||keep.includes(group))continue;const v=$(id)?.value;if(v)o[k]=v;}const n=Number($('bpm444')?.value);if(n>=40&&n<=180&&!keep.includes('速度'))o.bpm=n;if(d.kind!=='純音樂'&&$('style444')?.value)o.lyric_style=$('style444').value;return o;}
+function prefs444(d){const i=(typeof mode44==='function'?mode44():0);if(i===0)return {};const keep=checked40('e38keep'),o={};for(const [k,id,group] of [['genre','genre444','曲風'],['vocal','vocal444','人聲'],['instrument','instrument444','配器'],['key','key444','調性'],['meter','meter444','節奏']]){if((k==='key'||k==='meter')&&i!==2||k==='vocal'&&d.kind==='純音樂'||keep.includes(group))continue;const v=$(id)?.value;if(v)o[k]=v;}const n=Number($('bpm444')?.value);if(n>=40&&n<=180&&!keep.includes('速度'))o.bpm=n;if(d.kind!=='純音樂'&&$('style444')?.value)o.lyric_style=$('style444').value;return o;}
 function paint444(i,inst){if(previous444!==i){previous444=i;open444(i===2);}pref444.hidden=i===0;$('vocal444').closest('label').hidden=inst;$('style444').closest('label').hidden=inst;for(const e of pref444.querySelectorAll('.pro444'))e.hidden=i!==2;$('pref444note').textContent=i===2?'專業模式可精確選擇調性、拍號，並使用下方全部專家設定。':'初階只需選擇音樂喜好；詳細設定可隨時展開。';if(i!==0&&!inst&&style444.value&&$('l39style').value!==style444.value)$('l39style').value=style444.value;}
 pref444.addEventListener('change',()=>{if(style444.value&&mode44()!==0)$('l39style').value=style444.value;invalidate();result44.hidden=true;refresh40();});$('l39style').addEventListener('change',()=>{style444.value=$('l39style').value;});
 function paint44(){const i=mode44(),inst=read().kind==='純音樂';box.dataset.v44mode=String(i);box.dataset.v44inst=String(inst);paint444(i,inst);modeButtons44.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('v44help').textContent=['只要回答生活化問題；音樂喜好由系統推薦，專業設定可展開。','選擇曲風、速度、人聲、樂器及歌詞風格，其餘交給系統。','自行調整調性、拍號及完整專家參數；原有功能全部可用。'][i];$('auto44').checked=!$('e38custom').checked;sliders44.forEach((x,j)=>{x.value=$('e38d'+j).value;x.disabled=$('auto44').checked;});const d=read();summary44.textContent='你的創作構想：為'+d.target+'傳達「'+d.message+'」，情境是'+d.scene+'，用於'+d.usage+'。'+(inst?'純音樂，不需演唱。':'使用'+d.lang+'演唱。');if(inst){$('c40task').value='music';}else if($('c40task').disabled){$('c40task').value='both';}quickButton42.textContent=(i===0?'✨ 幫我創作':i===1?'🎵 依照我的喜好創作':'🧠 執行專業詞曲創作')+(inst?'純音樂':'歌曲')+'（複製 AI 指令）';$('v43out0').closest('label').hidden=inst;$('v43copy0').hidden=inst;}
@@ -8215,6 +8217,1769 @@ const render44=window.renderPanel;window.renderPanel=function(){render44();box.c
 if(!state.intent36){change44('i36_level',levels44[0]);}paint44();
 
 box.addEventListener('change',()=>{refresh40();validated40=null;$('c40apply').disabled=true;});fields.addEventListener('input',refresh40);collab40.addEventListener('toggle',refresh40);results37.addEventListener('click',refresh40);$('l39results').addEventListener('click',refresh40);refresh40();
+
+
+// =========================================================================
+// v43 LARGE LYRIC KNOWLEDGE BASE (30 CATEGORIES, TARGET 49,400) & 20 ENGINES
+// =========================================================================
+(function initV43LargeLyricExpertSystem() {
+  const DB_TARGETS_V43 = [
+    { key: "創作動機", target: 300 },
+    { key: "創作主題", target: 500 },
+    { key: "生活情境", target: 1000 },
+    { key: "創作對象", target: 300 },
+    { key: "情感傳達目的", target: 500 },
+    { key: "心理與情緒狀態", target: 500 },
+    { key: "人生經歷", target: 1000 },
+    { key: "自然景物意象", target: 1000 },
+    { key: "城市生活意象", target: 1000 },
+    { key: "時間與季節意象", target: 500 },
+    { key: "色彩及光影意象", target: 500 },
+    { key: "人物動作", target: 1000 },
+    { key: "感官描述", target: 1000 },
+    { key: "象徵與隱喻", target: 2000 },
+    { key: "名詞詞彙", target: 3000 },
+    { key: "動詞詞彙", target: 2000 },
+    { key: "形容詞詞彙", target: 2000 },
+    { key: "國語押韻詞庫", target: 5000 },
+    { key: "台語白話字 POJ 押韻詞庫", target: 3000 },
+    { key: "英語押韻詞庫", target: 5000 },
+    { key: "原創歌詞句型", target: 3000 },
+    { key: "歌名生成素材", target: 2000 },
+    { key: "主歌創作素材", target: 3000 },
+    { key: "副歌創作素材", target: 3000 },
+    { key: "橋段創作素材", target: 1500 },
+    { key: "故事敘事架構", target: 500 },
+    { key: "文學修辭範本", target: 1000 },
+    { key: "敬拜及信仰意象", target: 2000 },
+    { key: "歌詞格律結構", target: 500 },
+    { key: "歌詞品質檢查規則", target: 300 }
+  ];
+
+  const SEED_RECORDS_V43 = [{"id": "mot_001", "language": "國語", "category": "創作動機", "theme": "自我療癒", "subTheme": "深夜獨白", "emotions": ["低落", "釋懷"], "scenes": ["深夜獨處"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["傾訴"], "text": "把白天來不及說出口的委屈，寫成只唱給自己聽的晚安曲", "imagery": ["微弱檯燈", "深夜窗台"], "keywords": ["委屈", "晚安", "獨處"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "u", "energy": 30, "warmth": 75, "tension": 45, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "mot_002", "language": "國語", "category": "創作動機", "theme": "親情感恩", "subTheme": "歲月回望", "emotions": ["感動", "珍惜"], "scenes": ["家庭團聚"], "targets": ["父母"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["致敬"], "text": "記錄父親沉默背影裡藏了半生的溫柔與擔當", "imagery": ["老舊單車", "微彎背影"], "keywords": ["父親", "背影", "擔當"], "characterCount": 19, "syllableCount": 19, "rhymeGroup": "ang", "energy": 45, "warmth": 92, "tension": 30, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "mot_003", "language": "國語", "category": "創作動機", "theme": "信仰敬拜", "subTheme": "靈性渴慕", "emotions": ["敬畏", "盼望"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["呼求"], "text": "在風浪與迷霧之中依然選擇仰望恩典與信實應許", "imagery": ["晨曦破曉", "穩固磐石"], "keywords": ["恩典", "信實", "仰望"], "characterCount": 21, "syllableCount": 21, "rhymeGroup": "u", "energy": 72, "warmth": 90, "tension": 40, "suitableSections": ["Chorus", "Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "mot_004", "language": "台語 POJ", "category": "創作動機", "theme": "家鄉思念", "subTheme": "異鄉打拚", "emotions": ["思念", "堅定"], "scenes": ["夜晚城市"], "targets": ["家人"], "usages": ["自己聆聽"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["思鄉"], "text": "出外拍拚幾若冬，想欲寫一條歌寄轉去故鄉的厝", "imagery": ["火車頭", "故鄉月娘"], "keywords": ["拍拚", "故鄉", "思念"], "characterCount": 21, "syllableCount": 2, "rhymeGroup": "o͘", "energy": 55, "warmth": 88, "tension": 50, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "mot_005", "language": "英語", "category": "創作動機", "theme": "夢想突破", "subTheme": "逆風前行", "emotions": ["鼓舞", "勇敢"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["運動健身"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["宣言"], "text": "Turning quiet doubts into fearless footsteps toward an unwritten horizon", "imagery": ["open highway", "rising sun"], "keywords": ["fearless", "horizon", "footsteps"], "characterCount": 72, "syllableCount": 19, "rhymeGroup": "on", "energy": 85, "warmth": 70, "tension": 55, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "mot_006", "language": "國語", "category": "創作動機", "theme": "愛情告白", "subTheme": "心動瞬間", "emotions": ["甜蜜", "期待"], "scenes": ["初次相遇"], "targets": ["愛人／伴侶"], "usages": ["婚禮歌曲"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["告白"], "text": "想把每一次不經意對上視線的心跳，留成永不褪色的旋律", "imagery": ["午後陽光", "咖啡香氣"], "keywords": ["視線", "心跳", "告白"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "i", "energy": 62, "warmth": 90, "tension": 35, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "thm_001", "language": "國語", "category": "創作主題", "theme": "時間與記憶", "subTheme": "舊物重逢", "emotions": ["懷舊", "溫柔"], "scenes": ["日常生活"], "targets": ["自己"], "usages": ["紀念影片"], "literaryStyles": ["故事敘事型"], "narrativeRoles": ["回憶"], "text": "翻開夾在舊書頁裡的車票，重溫那年未說完的夏天", "imagery": ["泛黃車票", "舊書頁"], "keywords": ["車票", "夏天", "重溫"], "characterCount": 21, "syllableCount": 21, "rhymeGroup": "ian", "energy": 40, "warmth": 82, "tension": 35, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "thm_002", "language": "國語", "category": "創作主題", "theme": "都市孤獨", "subTheme": "末班車夜色", "emotions": ["孤單", "平靜"], "scenes": ["夜晚城市"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["觀察"], "text": "凌晨捷運車廂裡各自低頭的靈魂與窗外流動的霓虹", "imagery": ["末班捷運", "霓虹倒影"], "keywords": ["捷運", "靈魂", "霓虹"], "characterCount": 22, "syllableCount": 22, "rhymeGroup": "ong", "energy": 35, "warmth": 55, "tension": 50, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "thm_003", "language": "台語 POJ", "category": "創作主題", "theme": "親情守護", "subTheme": "阿母的灶跤", "emotions": ["溫暖", "感恩"], "scenes": ["家庭團聚"], "targets": ["母親"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["敘事"], "text": "天猶未光就聽著灶跤的聲，是阿母用一生煮出的愛", "imagery": ["灶跤火光", "熱湯芳味"], "keywords": ["阿母", "灶跤", "溫暖"], "characterCount": 22, "syllableCount": 2, "rhymeGroup": "ai", "energy": 45, "warmth": 95, "tension": 25, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "thm_004", "language": "英語", "category": "創作主題", "theme": "重生與希望", "subTheme": "雨後天晴", "emotions": ["希望", "釋懷"], "scenes": ["重新出發"], "targets": ["需要安慰的人"], "usages": ["自己聆聽"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["昇華"], "text": "Every storm leaves behind a clearer sky for roots that refused to break", "imagery": ["after rain", "deep roots"], "keywords": ["storm", "clearer sky", "roots"], "characterCount": 71, "syllableCount": 20, "rhymeGroup": "ake", "energy": 75, "warmth": 85, "tension": 40, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "thm_005", "language": "國語", "category": "創作主題", "theme": "恩典與信靠", "subTheme": "曠野開道路", "emotions": ["平安", "信心"], "scenes": ["人生低潮"], "targets": ["上帝／耶穌"], "usages": ["個人靈修"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["宣告"], "text": "在乾旱無水之處看見甘泉湧流，確信每一步都在看顧之中", "imagery": ["曠野甘泉", "雲柱火柱"], "keywords": ["曠野", "甘泉", "看顧"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "ong", "energy": 68, "warmth": 92, "tension": 42, "suitableSections": ["Chorus", "Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "scn_001", "language": "國語", "category": "生活情境", "theme": "雨天窗邊", "subTheme": "午後陣雨", "emotions": ["平靜", "微涼"], "scenes": ["雨天"], "targets": ["自己"], "usages": ["閱讀背景"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["鋪陳"], "text": "雨滴沿著玻璃滑落成斜線，桌上的熱茶正冒著細微白煙", "imagery": ["雨滴玻璃", "白煙熱茶"], "keywords": ["雨滴", "玻璃", "熱茶"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "ian", "energy": 28, "warmth": 76, "tension": 30, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "scn_002", "language": "國語", "category": "生活情境", "theme": "機場送別", "subTheme": "登機閘口", "emotions": ["不捨", "祝福"], "scenes": ["離別"], "targets": ["遠方親友"], "usages": ["親友贈禮"], "literaryStyles": ["故事敘事型"], "narrativeRoles": ["轉折"], "text": "廣播催促著登機時間，我們把千言萬語縮成一句路上小心", "imagery": ["登機廣播", "行李箱輪聲"], "keywords": ["登機", "行李箱", "祝福"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "in", "energy": 52, "warmth": 85, "tension": 68, "suitableSections": ["Verse", "Pre-Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "scn_003", "language": "台語 POJ", "category": "生活情境", "theme": "黃昏海邊", "subTheme": "漁港日落", "emotions": ["自由", "感懷"], "scenes": ["海邊黃昏"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["寫景"], "text": "日頭慢慢沉落海平線，海風吹過漁船的桅杆輕輕搖", "imagery": ["海平線日落", "漁船桅杆"], "keywords": ["日頭", "海風", "漁船"], "characterCount": 22, "syllableCount": 2, "rhymeGroup": "io", "energy": 42, "warmth": 80, "tension": 32, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "scn_004", "language": "英語", "category": "生活情境", "theme": "深夜公路", "subTheme": "城市邊緣駕駛", "emotions": ["自由", "沉思"], "scenes": ["旅行"], "targets": ["自己"], "usages": ["YouTube 影片"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["推進"], "text": "Streetlights blur into golden ribbons across the windshield at 2 AM", "imagery": ["golden ribbons", "midnight windshield"], "keywords": ["streetlights", "windshield", "2 AM"], "characterCount": 67, "syllableCount": 17, "rhymeGroup": "am", "energy": 64, "warmth": 62, "tension": 45, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "scn_005", "language": "國語", "category": "生活情境", "theme": "主日早晨", "subTheme": "會眾齊聚", "emotions": ["喜樂", "敬畏"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["聚集"], "text": "晨光穿過禮拜堂的窗櫺，眾人同心開口獻上感恩的歌聲", "imagery": ["禮拜堂窗光", "同心歌聲"], "keywords": ["晨光", "禮拜堂", "感恩"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "eng", "energy": 76, "warmth": 94, "tension": 25, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tgt_001", "language": "國語", "category": "創作對象", "theme": "未來的自己", "subTheme": "十年後回信", "emotions": ["期許", "溫柔"], "scenes": ["深夜獨處"], "targets": ["未來的自己"], "usages": ["自己聆聽"], "literaryStyles": ["故事敘事型"], "narrativeRoles": ["對話"], "text": "寫給十年後仍在理想路上奔跑、偶爾也會疲憊的你", "imagery": ["時光信箋", "遠方燈塔"], "keywords": ["十年後", "理想", "回信"], "characterCount": 21, "syllableCount": 21, "rhymeGroup": "i", "energy": 50, "warmth": 86, "tension": 35, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tgt_002", "language": "國語", "category": "創作對象", "theme": "摯友同窗", "subTheme": "畢業遠行", "emotions": ["珍惜", "祝福"], "scenes": ["畢業"], "targets": ["朋友"], "usages": ["畢業典禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["祝福"], "text": "獻給陪我走過青澀歲月、即將奔赴不同城市的最好朋友", "imagery": ["操場夕陽", "畢業紀念冊"], "keywords": ["歲月", "朋友", "奔赴"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "ou", "energy": 68, "warmth": 90, "tension": 32, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tgt_003", "language": "台語 POJ", "category": "創作對象", "theme": "序大人", "subTheme": "敬老感恩", "emotions": ["孝順", "感恩"], "scenes": ["家庭團聚"], "targets": ["祖父母"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["感恩"], "text": "獻予晟養阮大漢、雙手雖然粗粗卻上溫暖的阿公阿嬤", "imagery": ["粗粗雙手", "老厝庭院"], "keywords": ["阿公", "阿嬤", "晟養"], "characterCount": 23, "syllableCount": 1, "rhymeGroup": "a", "energy": 48, "warmth": 96, "tension": 20, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "msg_001", "language": "國語", "category": "情感傳達目的", "theme": "安慰與陪伴", "subTheme": "不強迫堅強", "emotions": ["溫柔", "接納"], "scenes": ["人生低潮"], "targets": ["需要安慰的人"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["撫慰"], "text": "允許自己今天不用那麼勇敢，累了就靠在旋律裡休息一會", "imagery": ["柔軟雲朵", "避風港灣"], "keywords": ["允許", "休息", "旋律"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "ui", "energy": 32, "warmth": 94, "tension": 28, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "msg_002", "language": "國語", "category": "情感傳達目的", "theme": "敬畏與讚美", "subTheme": "頌讚造物主", "emotions": ["崇敬", "喜樂"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["讚美"], "text": "高舉雙手頌讚那位創造星辰大海、卻依然垂聽微聲禱告的主", "imagery": ["星辰大海", "寶座榮光"], "keywords": ["頌讚", "星辰", "禱告"], "characterCount": 25, "syllableCount": 25, "rhymeGroup": "u", "energy": 88, "warmth": 92, "tension": 30, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "emo_001", "language": "國語", "category": "心理與情緒狀態", "theme": "釋懷前的平靜", "subTheme": "學會放手", "emotions": ["平靜", "釋懷"], "scenes": ["離別"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["轉念"], "text": "不再追問為什麼沒有結果，只是感謝那段路曾彼此照亮", "imagery": ["秋風落葉", "平靜湖面"], "keywords": ["追問", "感謝", "照亮"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "ang", "energy": 38, "warmth": 78, "tension": 35, "suitableSections": ["Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "emo_002", "language": "英語", "category": "心理與情緒狀態", "theme": "突破焦慮的勇氣", "subTheme": "深呼吸出發", "emotions": ["堅定", "希望"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["覺醒"], "text": "Letting go of the weight I carried yesterday to breathe in today", "imagery": ["morning breeze", "open hands"], "keywords": ["letting go", "breathe", "today"], "characterCount": 64, "syllableCount": 18, "rhymeGroup": "ay", "energy": 65, "warmth": 82, "tension": 38, "suitableSections": ["Pre-Chorus", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "exp_001", "language": "國語", "category": "人生經歷", "theme": "初入職場的迷惘", "subTheme": "深夜加班後", "emotions": ["疲憊", "堅持"], "scenes": ["夜晚城市"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["寫實"], "text": "握著微溫的超商咖啡走在空蕩街道，第一次讀懂大人世界的重量", "imagery": ["超商燈光", "空蕩人行道"], "keywords": ["咖啡", "街道", "重量"], "characterCount": 27, "syllableCount": 27, "rhymeGroup": "ang", "energy": 42, "warmth": 65, "tension": 58, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "exp_002", "language": "國語", "category": "人生經歷", "theme": "病後康復的重生", "subTheme": "再次看見陽光", "emotions": ["感恩", "珍惜"], "scenes": ["康復紀念"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["重生"], "text": "走過漫長病房裡的白晝與黑夜，才明白每一次自由呼吸都是奇蹟", "imagery": ["窗外綠葉", "清晨陽光"], "keywords": ["呼吸", "陽光", "奇蹟"], "characterCount": 27, "syllableCount": 27, "rhymeGroup": "i", "energy": 60, "warmth": 92, "tension": 35, "suitableSections": ["Bridge", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "nat_001", "language": "國語", "category": "自然景物意象", "theme": "山嵐與溪流", "subTheme": "清晨山林", "emotions": ["寧靜", "清新"], "scenes": ["山林旅行"], "targets": ["自己"], "usages": ["睡眠冥想"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["寫景"], "text": "薄霧輕輕漫過翠綠山脊，山澗清泉敲擊石頭唱出透明節拍", "imagery": ["翠綠山脊", "透明清泉"], "keywords": ["薄霧", "山脊", "清泉"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "ai", "energy": 30, "warmth": 84, "tension": 20, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "nat_002", "language": "台語 POJ", "category": "自然景物意象", "theme": "春雨與田園", "subTheme": "大地甦醒", "emotions": ["希望", "生機"], "scenes": ["清晨"], "targets": ["家鄉"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["寫景"], "text": "春雨幼幼仔落佇青翠的稻仔頂，風吹過就有土地的芳味", "imagery": ["青翠稻浪", "幼幼春雨"], "keywords": ["春雨", "稻仔", "土地"], "characterCount": 24, "syllableCount": 2, "rhymeGroup": "i", "energy": 52, "warmth": 88, "tension": 22, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cty_001", "language": "國語", "category": "城市生活意象", "theme": "天橋與車燈", "subTheme": "暮色通勤", "emotions": ["思念", "流動"], "scenes": ["夜晚城市"], "targets": ["想念的人"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["氛圍"], "text": "站在人行天橋看車流匯成金色長河，每一盞尾燈都像未寄出的思念", "imagery": ["人行天橋", "金色車流"], "keywords": ["天橋", "車流", "尾燈"], "characterCount": 28, "syllableCount": 28, "rhymeGroup": "ian", "energy": 48, "warmth": 68, "tension": 52, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cty_002", "language": "英語", "category": "城市生活意象", "theme": "雨後柏油路倒影", "subTheme": "霓虹街角", "emotions": ["浪漫", "微醺"], "scenes": ["夜晚城市"], "targets": ["愛人／伴侶"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["氛圍"], "text": "Neon signs shimmer like watercolor paintings across the rain-slicked avenue", "imagery": ["watercolor reflections", "rain-slicked avenue"], "keywords": ["neon", "reflections", "avenue"], "characterCount": 75, "syllableCount": 21, "rhymeGroup": "ue", "energy": 54, "warmth": 72, "tension": 42, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tim_001", "language": "國語", "category": "時間與季節意象", "theme": "秋末初冬的風", "subTheme": "季節更迭", "emotions": ["感懷", "溫暖"], "scenes": ["日常生活"], "targets": ["想念的人"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["過渡"], "text": "銀杏葉在十月的風裡打轉，提醒我該為遠方的你添一件厚外套", "imagery": ["金黃銀杏", "十月微風"], "keywords": ["銀杏", "十月", "外套"], "characterCount": 26, "syllableCount": 26, "rhymeGroup": "ao", "energy": 40, "warmth": 82, "tension": 35, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "col_001", "language": "國語", "category": "色彩及光影意象", "theme": "琥珀色夕陽", "subTheme": "黃昏餘暉", "emotions": ["溫暖", "依戀"], "scenes": ["海邊黃昏"], "targets": ["愛人／伴侶"], "usages": ["婚禮歌曲"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["意象"], "text": "琥珀色的餘暉把雲層鑲上金邊，連影子都被拉得很長很溫柔", "imagery": ["琥珀雲層", "金邊餘暉"], "keywords": ["琥珀", "餘暉", "溫柔"], "characterCount": 25, "syllableCount": 25, "rhymeGroup": "ou", "energy": 50, "warmth": 90, "tension": 25, "suitableSections": ["Pre-Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "act_001", "language": "國語", "category": "人物動作", "theme": "遞出一杯熱茶", "subTheme": "無聲關懷", "emotions": ["溫暖", "體貼"], "scenes": ["家庭團聚"], "targets": ["家人"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["細節"], "text": "你什麼也沒問，只是輕輕把剛泡好的熱茶推到我手邊", "imagery": ["冒煙茶杯", "溫熱掌心"], "keywords": ["熱茶", "手邊", "關懷"], "characterCount": 22, "syllableCount": 22, "rhymeGroup": "ian", "energy": 35, "warmth": 94, "tension": 22, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "act_002", "language": "國語", "category": "人物動作", "theme": "並肩走在雨傘下", "subTheme": "默契相伴", "emotions": ["甜蜜", "安心"], "scenes": ["雨天"], "targets": ["愛人／伴侶"], "usages": ["婚禮歌曲"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["互動"], "text": "把傘悄悄往你那邊傾斜了幾度，任憑左肩被微雨打濕也甘願", "imagery": ["傾斜雨傘", "微濕肩膀"], "keywords": ["雨傘", "傾斜", "甘願"], "characterCount": 25, "syllableCount": 25, "rhymeGroup": "ian", "energy": 55, "warmth": 92, "tension": 28, "suitableSections": ["Verse", "Pre-Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "sen_001", "language": "國語", "category": "感官描述", "theme": "老唱片的沙沙聲", "subTheme": "聽覺記憶", "emotions": ["懷舊", "寧靜"], "scenes": ["深夜獨處"], "targets": ["自己"], "usages": ["睡眠冥想"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["感官"], "text": "黑膠唱針落下時細微的沙沙聲，像舊時光在耳邊輕輕呼吸", "imagery": ["黑膠唱針", "耳邊呼吸"], "keywords": ["黑膠", "沙沙聲", "呼吸"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "i", "energy": 26, "warmth": 82, "tension": 25, "suitableSections": ["Intro", "Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "met_001", "language": "國語", "category": "象徵與隱喻", "theme": "燈塔與航船", "subTheme": "指引與守候", "emotions": ["堅定", "盼望"], "scenes": ["人生低潮"], "targets": ["需要安慰的人"], "usages": ["教會敬拜"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["隱喻"], "text": "就算黑夜把整片海面吞沒，你的應許仍是我不滅的燈塔", "imagery": ["黑夜海面", "不滅燈塔"], "keywords": ["黑夜", "海面", "燈塔"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "a", "energy": 74, "warmth": 90, "tension": 48, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "met_002", "language": "國語", "category": "象徵與隱喻", "theme": "破繭的蝶", "subTheme": "蛻變成長", "emotions": ["勇敢", "希望"], "scenes": ["個人成長"], "targets": ["自己"], "usages": ["畢業典禮"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["隱喻"], "text": "所有在黑暗裡安靜忍耐的日子，都是為了展開翅膀的那一刻", "imagery": ["黑暗繭房", "展開翅膀"], "keywords": ["黑暗", "忍耐", "翅膀"], "characterCount": 25, "syllableCount": 25, "rhymeGroup": "e", "energy": 78, "warmth": 84, "tension": 45, "suitableSections": ["Bridge", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "nou_001", "language": "國語", "category": "名詞詞彙", "theme": "詩意自然名詞", "subTheme": "光影時間", "emotions": ["詩意", "溫柔"], "scenes": ["日常生活"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["詞彙"], "text": "晨曦、微光、星河、潮汐、紙飛機、舊信箋、屋簷、風鈴", "imagery": ["晨曦星河", "風鈴屋簷"], "keywords": ["晨曦", "星河", "潮汐"], "characterCount": 18, "syllableCount": 18, "rhymeGroup": "i", "energy": 45, "warmth": 82, "tension": 25, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "nou_002", "language": "台語 POJ", "category": "名詞詞彙", "theme": "台語生活意象名詞", "subTheme": "故鄉人情", "emotions": ["溫暖", "懷舊"], "scenes": ["家庭團聚"], "targets": ["家人"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["詞彙"], "text": "月娘、海湧、火車頭、舊相片、灶跤、春風、天星、路燈", "imagery": ["月娘天星", "火車頭"], "keywords": ["月娘", "海湧", "春風"], "characterCount": 25, "syllableCount": 1, "rhymeGroup": "ng", "energy": 48, "warmth": 90, "tension": 25, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ver_001", "language": "國語", "category": "動詞詞彙", "theme": "情感推進動詞", "subTheme": "動作張力", "emotions": ["深情", "勇敢"], "scenes": ["日常生活"], "targets": ["愛人／伴侶"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["詞彙"], "text": "守候、奔赴、照亮、擁抱、傾聽、綻放、穿越、銘記", "imagery": ["奔赴照亮", "穿越擁抱"], "keywords": ["守候", "奔赴", "照亮"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "ao", "energy": 68, "warmth": 86, "tension": 35, "suitableSections": ["Pre-Chorus", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "adj_001", "language": "國語", "category": "形容詞詞彙", "theme": "細膩質感形容詞", "subTheme": "氛圍修飾", "emotions": ["溫柔", "清澈"], "scenes": ["日常生活"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["詞彙"], "text": "微涼、清澈、溫熱、斑駁、璀璨、靜謐、堅定、遼闊", "imagery": ["清澈微涼", "璀璨遼闊"], "keywords": ["微涼", "清澈", "堅定"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "uo", "energy": 45, "warmth": 80, "tension": 28, "suitableSections": ["Verse", "Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rzh_001", "language": "國語", "category": "國語押韻詞庫", "theme": "江陽韻 (ang/iang/uang)", "subTheme": "開闊高亢韻部", "emotions": ["希望", "力量"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["韻腳"], "text": "方向、光芒、肩膀、夢想、遠方、海洋、飛翔、守望", "imagery": ["光芒遠方", "海洋飛翔"], "keywords": ["方向", "光芒", "遠方"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "ang", "energy": 78, "warmth": 85, "tension": 35, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rzh_002", "language": "國語", "category": "國語押韻詞庫", "theme": "言前韻 (an/ian/uan)", "subTheme": "抒情綿長韻部", "emotions": ["思念", "溫柔"], "scenes": ["離別"], "targets": ["想念的人"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["韻腳"], "text": "時間、從前、思念、瞬間、永遠、藍天、指尖、誓言", "imagery": ["時間藍天", "指尖誓言"], "keywords": ["時間", "思念", "永遠"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "ian", "energy": 50, "warmth": 82, "tension": 42, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rzh_003", "language": "國語", "category": "國語押韻詞庫", "theme": "一七韻 (i/ü)", "subTheme": "細膩清亮韻部", "emotions": ["珍惜", "治癒"], "scenes": ["日常生活"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["韻腳"], "text": "自己、回憶、呼吸、勇氣、奇蹟、軌跡、晨曦、珍惜", "imagery": ["呼吸勇氣", "晨曦奇蹟"], "keywords": ["回憶", "勇氣", "珍惜"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "i", "energy": 55, "warmth": 86, "tension": 30, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rzh_004", "language": "國語", "category": "國語押韻詞庫", "theme": "姑蘇韻 (u)", "subTheme": "深沉厚實韻部", "emotions": ["平靜", "信仰"], "scenes": ["人生低潮"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["韻腳"], "text": "腳步、旅途、看顧、幸福、歸宿、祝福、日出、領悟", "imagery": ["腳步旅途", "日出祝福"], "keywords": ["腳步", "旅途", "祝福"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "u", "energy": 58, "warmth": 90, "tension": 32, "suitableSections": ["Chorus", "Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rzh_005", "language": "國語", "category": "國語押韻詞庫", "theme": "懷來韻 (ai/uai)", "subTheme": "真摯告白韻部", "emotions": ["愛與陪伴", "期待"], "scenes": ["告白"], "targets": ["愛人／伴侶"], "usages": ["婚禮歌曲"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["韻腳"], "text": "未來、等待、大海、色彩、存在、依賴、盛開、告白", "imagery": ["大海色彩", "盛開未來"], "keywords": ["未來", "大海", "盛開"], "characterCount": 16, "syllableCount": 16, "rhymeGroup": "ai", "energy": 66, "warmth": 90, "tension": 30, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ren_001", "language": "英語", "category": "英語押韻詞庫", "theme": "Rhyme -ight (light/night/sight)", "subTheme": "Luminous Hope Rhymes", "emotions": ["希望", "浪漫"], "scenes": ["夜晚城市"], "targets": ["愛人／伴侶"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["韻腳"], "text": "light, night, sight, bright, flight, hold tight, starlight", "imagery": ["starlight", "flight"], "keywords": ["light", "night", "bright"], "characterCount": 58, "syllableCount": 9, "rhymeGroup": "ight", "energy": 72, "warmth": 82, "tension": 35, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ren_002", "language": "英語", "category": "英語押韻詞庫", "theme": "Rhyme -ay (day/way/stay)", "subTheme": "Journey & Presence Rhymes", "emotions": ["陪伴", "平靜"], "scenes": ["清晨"], "targets": ["朋友"], "usages": ["親友贈禮"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["韻腳"], "text": "day, way, stay, gray, away, fade away, brand new day", "imagery": ["brand new day", "stay"], "keywords": ["day", "way", "stay"], "characterCount": 52, "syllableCount": 13, "rhymeGroup": "ay", "energy": 62, "warmth": 86, "tension": 28, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ren_003", "language": "英語", "category": "英語押韻詞庫", "theme": "Rhyme -eart / -art (heart/start/apart)", "subTheme": "Emotional Core Rhymes", "emotions": ["深情", "重新出發"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["韻腳"], "text": "heart, start, apart, part, restart, brand new start", "imagery": ["heart", "new start"], "keywords": ["heart", "start", "apart"], "characterCount": 51, "syllableCount": 10, "rhymeGroup": "art", "energy": 68, "warmth": 85, "tension": 42, "suitableSections": ["Chorus", "Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rpoj_001", "language": "台語 POJ", "category": "台語白話字 POJ 押韻詞庫", "theme": "韻部 -ng (kng/hong/sim-pâng)", "subTheme": "光明希望韻", "emotions": ["希望", "溫暖"], "scenes": ["清晨"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["韻腳"], "text": "kng（光）、chhun-hong（春風）、hi-bōng（希望）、sim-pâng（心房）、lō͘-tô͘ tn̂g（路途長）", "imagery": ["chhun-hong", "kng"], "keywords": ["kng", "chhun-hong", "hi-bōng"], "characterCount": 64, "syllableCount": 6, "rhymeGroup": "ng", "energy": 65, "warmth": 88, "tension": 28, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": true, "toneNotes": "第1聲陰平與第7聲陽平自然和諧押韻"}, {"id": "rpoj_002", "language": "台語 POJ", "category": "台語白話字 POJ 押韻詞庫", "theme": "韻部 -o͘ (lō͘/hō͘/pō͘)", "subTheme": "人生腳步韻", "emotions": ["堅定", "陪伴"], "scenes": ["重新出發"], "targets": ["家人"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["韻腳"], "text": "lō͘（路）、hong-hō͘（風雨）、kha-pō͘（腳步）、chiàu-kò͘（照顧）、sè-kan lō͘（世間路）", "imagery": ["kha-pō͘", "hong-hō͘"], "keywords": ["lō͘", "kha-pō͘", "chiàu-kò͘"], "characterCount": 61, "syllableCount": 6, "rhymeGroup": "o͘", "energy": 60, "warmth": 90, "tension": 35, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": true, "toneNotes": "第7聲陽去與第3聲陰去鼻化前元音辨識清晰"}, {"id": "rpoj_003", "language": "台語 POJ", "category": "台語白話字 POJ 押韻詞庫", "theme": "韻部 -ai (ài/sè-kài/kî-thāi)", "subTheme": "愛與期待韻", "emotions": ["感恩", "愛與陪伴"], "scenes": ["家庭團聚"], "targets": ["愛人／伴侶"], "usages": ["婚禮歌曲"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["韻腳"], "text": "ài（愛）、sè-kài（世界）、kî-thāi（期待）、sim-lāi（心內）、koan-hoâi（關懷）", "imagery": ["sè-kài", "sim-lāi"], "keywords": ["ài", "sè-kài", "kî-thāi"], "characterCount": 54, "syllableCount": 5, "rhymeGroup": "ai", "energy": 68, "warmth": 92, "tension": 25, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": true, "toneNotes": "雙母音 ai 開放共鳴，適合副歌長音演唱"}, {"id": "rpoj_004", "language": "台語 POJ", "category": "台語白話字 POJ 押韻詞庫", "theme": "鼻化韻 -iaⁿ (kiaⁿ/miâ/thiàⁿ)", "subTheme": "疼惜勇敢韻", "emotions": ["勇敢", "親情"], "scenes": ["人生低潮"], "targets": ["父母"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["韻腳"], "text": "m̄-kiaⁿ（毋驚）、miâ（名）、thiàⁿ（疼）、kiâⁿ（行）、kám-siā（感謝）", "imagery": ["thiàⁿ", "kiâⁿ"], "keywords": ["m̄-kiaⁿ", "thiàⁿ", "kiâⁿ"], "characterCount": 47, "syllableCount": 3, "rhymeGroup": "iaⁿ", "energy": 62, "warmth": 92, "tension": 38, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": true, "toneNotes": "白話字鼻化標記 -ⁿ 完整保留，與非鼻化韻嚴格區隔"}, {"id": "pat_001", "language": "國語", "category": "原創歌詞句型", "theme": "時間對比句型", "subTheme": "從過去到現在", "emotions": ["成長", "釋懷"], "scenes": ["個人成長"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["句型"], "text": "那時候我們以為＿＿，後來才明白原來＿＿", "imagery": ["過去現在對照"], "keywords": ["以為", "後來", "明白"], "characterCount": 14, "syllableCount": 14, "rhymeGroup": "ai", "energy": 48, "warmth": 80, "tension": 42, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "pat_002", "language": "國語", "category": "原創歌詞句型", "theme": "條件守護句型", "subTheme": "無論風雨相伴", "emotions": ["堅定", "愛與陪伴"], "scenes": ["家庭團聚"], "targets": ["愛人／伴侶"], "usages": ["婚禮歌曲"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["句型"], "text": "就算世界＿＿，我依然會在＿＿為你留一盞燈", "imagery": ["世界與燈火"], "keywords": ["就算", "依然", "留一盞燈"], "characterCount": 15, "syllableCount": 15, "rhymeGroup": "eng", "energy": 72, "warmth": 95, "tension": 32, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "pat_003", "language": "台語 POJ", "category": "原創歌詞句型", "theme": "台語雙句對仗", "subTheme": "鼓勵拍拚句型", "emotions": ["鼓勵", "希望"], "scenes": ["重新出發"], "targets": ["朋友"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["句型"], "text": "毋管頭前的路有偌遠，只要心頭有光就袂孤單", "imagery": ["頭前路與心頭光"], "keywords": ["毋管", "心頭有光", "袂孤單"], "characterCount": 20, "syllableCount": 2, "rhymeGroup": "aⁿ", "energy": 68, "warmth": 90, "tension": 35, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tit_001", "language": "國語", "category": "歌名生成素材", "theme": "光影治癒系歌名", "subTheme": "微光與黎明", "emotions": ["希望", "溫暖"], "scenes": ["清晨"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["歌名"], "text": "《把黑夜走成黎明》《留一盞燈給自己》《風吹過的地方有光》", "imagery": ["黎明微光"], "keywords": ["黎明", "留一盞燈", "有光"], "characterCount": 22, "syllableCount": 22, "rhymeGroup": "ang", "energy": 62, "warmth": 88, "tension": 30, "suitableSections": ["Title"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tit_002", "language": "台語 POJ", "category": "歌名生成素材", "theme": "台語溫暖敘事歌名", "subTheme": "故鄉與陪伴", "emotions": ["感恩", "思念"], "scenes": ["家庭團聚"], "targets": ["家人"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["歌名"], "text": "《春風吹過舊厝頂》《阿母的雙手》《行向有光的海邊》", "imagery": ["春風舊厝"], "keywords": ["春風", "阿母", "有光"], "characterCount": 25, "syllableCount": 1, "rhymeGroup": "ng", "energy": 55, "warmth": 94, "tension": 25, "suitableSections": ["Title"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "tit_003", "language": "英語", "category": "歌名生成素材", "theme": "Modern Pop & Worship Titles", "subTheme": "Light & Horizon", "emotions": ["希望", "敬畏"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["歌名"], "text": "《Still Waters Run Deep》《Morning After the Rain》《Anchor in the Storm》", "imagery": ["Still Waters", "Anchor"], "keywords": ["Morning", "Anchor", "Storm"], "characterCount": 68, "syllableCount": 16, "rhymeGroup": "orm", "energy": 72, "warmth": 90, "tension": 32, "suitableSections": ["Title"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ver_s01", "language": "國語", "category": "主歌創作素材", "theme": "午後咖啡與沉澱", "subTheme": "靜謐日常", "emotions": ["平靜", "療癒"], "scenes": ["午後咖啡"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["鋪陳"], "text": "午後陽光斜落在木桌一角，咖啡涼了剛好適合慢慢思考", "imagery": ["陽光木桌", "微涼咖啡"], "keywords": ["午後", "陽光", "思考"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "ao", "energy": 32, "warmth": 82, "tension": 24, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ver_s02", "language": "國語", "category": "主歌創作素材", "theme": "雨夜思念敘事", "subTheme": "雨聲與回憶", "emotions": ["思念", "溫柔"], "scenes": ["雨天"], "targets": ["想念的人"], "usages": ["自己聆聽"], "literaryStyles": ["故事敘事型"], "narrativeRoles": ["鋪陳"], "text": "屋簷的雨聲敲醒舊時光，翻出抽屜裡那張褪色車票", "imagery": ["屋簷雨聲", "褪色車票"], "keywords": ["雨聲", "抽屜", "車票"], "characterCount": 21, "syllableCount": 21, "rhymeGroup": "iao", "energy": 36, "warmth": 76, "tension": 44, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ver_s03", "language": "國語", "category": "主歌創作素材", "theme": "敬拜安靜預備", "subTheme": "來到主前", "emotions": ["敬畏", "平靜"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["鋪陳"], "text": "放下心中所有的重擔與匆忙，安靜來到你施恩的寶座旁", "imagery": ["施恩寶座", "安靜心靈"], "keywords": ["重擔", "安靜", "寶座"], "characterCount": 23, "syllableCount": 23, "rhymeGroup": "ang", "energy": 42, "warmth": 92, "tension": 22, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ver_s04", "language": "台語 POJ", "category": "主歌創作素材", "theme": "故鄉早起日常", "subTheme": "阿母的愛", "emotions": ["感恩", "溫暖"], "scenes": ["清晨"], "targets": ["母親"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["鋪陳"], "text": "天色漸漸光，風吹過竹林頂，阿母已經佇灶跤準備早頓", "imagery": ["竹林晨風", "灶跤早頓"], "keywords": ["天色光", "竹林", "阿母"], "characterCount": 24, "syllableCount": 3, "rhymeGroup": "ng", "energy": 40, "warmth": 95, "tension": 20, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "ver_s05", "language": "英語", "category": "主歌創作素材", "theme": "Morning Light & Quiet Hope", "subTheme": "New Beginning", "emotions": ["希望", "平靜"], "scenes": ["清晨"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["鋪陳"], "text": "First light spills across the quiet floor, yesterday's shadows don't live here anymore", "imagery": ["first light", "quiet floor"], "keywords": ["light", "shadows", "morning"], "characterCount": 86, "syllableCount": 24, "rhymeGroup": "ore", "energy": 45, "warmth": 84, "tension": 26, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cho_s01", "language": "國語", "category": "副歌創作素材", "theme": "勇氣與微光副歌", "subTheme": "逆風前行", "emotions": ["勇敢", "希望"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["核心高潮"], "text": "就算前方的路還帶著一點微涼，我也要把心活成自己的太陽", "imagery": ["微涼前路", "心中太陽"], "keywords": ["前方", "微涼", "太陽"], "characterCount": 25, "syllableCount": 25, "rhymeGroup": "ang", "energy": 82, "warmth": 88, "tension": 38, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cho_s02", "language": "國語", "category": "副歌創作素材", "theme": "親情感謝副歌", "subTheme": "一生守候", "emotions": ["感恩", "愛與陪伴"], "scenes": ["家庭團聚"], "targets": ["家人"], "usages": ["親友贈禮"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["核心高潮"], "text": "謝謝你用半生風雨換我安穩成長，現在換我陪你慢慢走過夕陽", "imagery": ["半生風雨", "陪伴夕陽"], "keywords": ["謝謝", "成長", "夕陽"], "characterCount": 26, "syllableCount": 26, "rhymeGroup": "ang", "energy": 74, "warmth": 96, "tension": 26, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cho_s03", "language": "國語", "category": "副歌創作素材", "theme": "恩典信靠敬拜副歌", "subTheme": "永不改變的愛", "emotions": ["信心", "敬畏"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["核心高潮"], "text": "你的恩典夠我用，在每一個黑夜裡點亮不滅的盼望與笑容", "imagery": ["黑夜盼望", "恩典之光"], "keywords": ["恩典", "黑夜", "盼望"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "ong", "energy": 86, "warmth": 95, "tension": 28, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cho_s04", "language": "台語 POJ", "category": "副歌創作素材", "theme": "拍拚向前行副歌", "subTheme": "毋驚風雨", "emotions": ["勇敢", "希望"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["核心高潮"], "text": "毋驚頭前風湧有偌大，只要心內有愛咱就勇敢向前行", "imagery": ["風湧大海", "心內有愛"], "keywords": ["毋驚", "風湧", "向前行"], "characterCount": 23, "syllableCount": 2, "rhymeGroup": "iaⁿ", "energy": 84, "warmth": 90, "tension": 36, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "cho_s05", "language": "英語", "category": "副歌創作素材", "theme": "Grace & Strength Chorus", "subTheme": "Unshaken Hope", "emotions": ["希望", "信心"], "scenes": ["重新出發"], "targets": ["需要安慰的人"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["核心高潮"], "text": "You are the anchor when the waters rise, the steady dawn across my darkest skies", "imagery": ["anchor in waters", "steady dawn"], "keywords": ["anchor", "waters", "dawn"], "characterCount": 80, "syllableCount": 22, "rhymeGroup": "ies", "energy": 85, "warmth": 92, "tension": 34, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "bri_s01", "language": "國語", "category": "橋段創作素材", "theme": "轉折與領悟橋段", "subTheme": "風雨後的看見", "emotions": ["釋懷", "信心"], "scenes": ["人生低潮"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["情緒轉折"], "text": "原來每一次看似繞遠的彎路，都是為了讓我遇見更真實的自己", "imagery": ["蜿蜒彎路", "真實自己"], "keywords": ["彎路", "遇見", "自己"], "characterCount": 26, "syllableCount": 26, "rhymeGroup": "i", "energy": 68, "warmth": 86, "tension": 52, "suitableSections": ["Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "bri_s02", "language": "國語", "category": "橋段創作素材", "theme": "敬拜交託橋段", "subTheme": "完全信靠", "emotions": ["平安", "降服"], "scenes": ["個人靈修"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["情緒轉折"], "text": "當我看見風浪不再感到害怕，因為知道你的雙手正緊緊托住我", "imagery": ["風浪中的雙手"], "keywords": ["風浪", "害怕", "托住"], "characterCount": 26, "syllableCount": 26, "rhymeGroup": "uo", "energy": 72, "warmth": 94, "tension": 46, "suitableSections": ["Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "bri_s03", "language": "台語 POJ", "category": "橋段創作素材", "theme": "歲月體悟橋段", "subTheme": "感謝過去", "emotions": ["感恩", "平靜"], "scenes": ["個人成長"], "targets": ["家人"], "usages": ["親友贈禮"], "literaryStyles": ["生活寫實型"], "narrativeRoles": ["情緒轉折"], "text": "行過偌濟冷暖的秋冬，才知影上媠的風景一直攏佇身邊", "imagery": ["冷暖秋冬", "身邊風景"], "keywords": ["秋冬", "風景", "身邊"], "characterCount": 24, "syllableCount": 2, "rhymeGroup": "in", "energy": 62, "warmth": 92, "tension": 38, "suitableSections": ["Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "bri_s04", "language": "英語", "category": "橋段創作素材", "theme": "Breakthrough Bridge", "subTheme": "Rising Stronger", "emotions": ["勇敢", "希望"], "scenes": ["重新出發"], "targets": ["自己"], "usages": ["運動健身"], "literaryStyles": ["勵志鼓舞型"], "narrativeRoles": ["情緒轉折"], "text": "Every scar became a story of how far I've come, the best chapters have only just begun", "imagery": ["scars to stories", "new chapter"], "keywords": ["scar", "story", "begun"], "characterCount": 86, "syllableCount": 28, "rhymeGroup": "un", "energy": 80, "warmth": 84, "tension": 48, "suitableSections": ["Bridge"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "nar_001", "language": "國語", "category": "故事敘事架構", "theme": "四段式療癒敘事弧線", "subTheme": "情境→掙扎→領悟→祝福", "emotions": ["療癒", "希望"], "scenes": ["人生低潮"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["故事敘事型"], "narrativeRoles": ["敘事架構"], "text": "主歌1建立具體生活疲憊感 → 主歌2點出內心渴望 → 副歌給出溫柔接納 → 橋段轉念看見微光 → 末段副歌昇華祝福", "imagery": ["生活細節到心靈微光"], "keywords": ["疲憊", "渴望", "接納", "微光"], "characterCount": 43, "syllableCount": 43, "rhymeGroup": "ang", "energy": 60, "warmth": 88, "tension": 45, "suitableSections": ["All"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "rhe_001", "language": "國語", "category": "文學修辭範本", "theme": "通感與視覺隱喻", "subTheme": "把情緒具象化", "emotions": ["詩意", "細膩"], "scenes": ["日常生活"], "targets": ["想念的人"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["修辭範本"], "text": "不直接寫『我很想你』，改寫『把你的名字摺進每一陣晚風裡，吹過整條長街』", "imagery": ["晚風摺紙", "長街"], "keywords": ["名字", "晚風", "長街"], "characterCount": 29, "syllableCount": 29, "rhymeGroup": "ie", "energy": 48, "warmth": 84, "tension": 38, "suitableSections": ["Verse"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "wor_001", "language": "國語", "category": "敬拜及信仰意象", "theme": "恩典與牧者意象", "subTheme": "青草地與溪水旁", "emotions": ["平安", "信靠"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["敬拜意象"], "text": "你領我走過死蔭幽谷，在青草地與可安歇的水邊重新得力", "imagery": ["青草地", "安歇水邊"], "keywords": ["幽谷", "青草地", "得力"], "characterCount": 24, "syllableCount": 24, "rhymeGroup": "i", "energy": 68, "warmth": 96, "tension": 30, "suitableSections": ["Verse", "Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "met_001", "language": "國語", "category": "歌詞格律結構", "theme": "抒情慢歌黃金格律", "subTheme": "70–90 BPM 換氣配置", "emotions": ["抒情", "流暢"], "scenes": ["日常生活"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["格律規範"], "text": "主歌每句 7～10 字（雙句對仗），副歌核心句 6～8 字且句尾採用開口母音（ang / a / ao）利於高音共鳴", "imagery": ["樂句呼吸節奏"], "keywords": ["7-10字", "開口母音", "共鳴"], "characterCount": 30, "syllableCount": 30, "rhymeGroup": "ang", "energy": 55, "warmth": 80, "tension": 30, "suitableSections": ["All"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "qrl_001", "language": "國語", "category": "歌詞品質檢查規則", "theme": "反陳腔濫調與語意優先", "subTheme": "高品質填詞檢核", "emotions": ["專業", "嚴謹"], "scenes": ["日常生活"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["直白流行型"], "narrativeRoles": ["品質規則"], "text": "檢查句尾是否為了硬湊押韻而出現生硬倒裝或空洞套話（如無意義的『心碎成碎片』），確保每句皆有具體畫面", "imagery": ["具體畫面檢核"], "keywords": ["反陳腔濫調", "語意優先", "具體畫面"], "characterCount": 44, "syllableCount": 44, "rhymeGroup": "ian", "energy": 50, "warmth": 75, "tension": 40, "suitableSections": ["All"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）"}, {"id": "wor_002", "language": "台語 POJ", "category": "敬拜及信仰意象", "theme": "台語聖詩恩典意象", "subTheme": "天父的看顧", "emotions": ["感恩", "信心"], "scenes": ["教會聚會"], "targets": ["上帝／耶穌"], "usages": ["教會敬拜"], "literaryStyles": ["信仰敬拜型"], "narrativeRoles": ["敬拜意象"], "text": "天父的慈愛親像大海遐爾闊，佇每一工的早起賜阮新的氣力", "imagery": ["闊大海洋", "早起氣力"], "keywords": ["天父", "慈愛", "氣力"], "characterCount": 26, "syllableCount": 2, "rhymeGroup": "at", "energy": 72, "warmth": 96, "tension": 25, "suitableSections": ["Chorus"], "qualityFlags": {"status": "verified", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": true, "toneNotes": "台語敬拜語氣莊重自然，使用正統教會白話字拼法"}, {"id": "rpoj_p01", "language": "台語 POJ", "category": "台語白話字 POJ 押韻詞庫", "theme": "待校對韻部 -iong", "subTheme": "待人工聲調核對", "emotions": ["思念"], "scenes": ["離別"], "targets": ["想念的人"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["韻腳"], "text": "hiong（鄉）、siōng（上）、liōng（量）— 待確認上下文連讀變調", "imagery": ["hiong"], "keywords": ["hiong", "siōng"], "characterCount": 38, "syllableCount": 2, "rhymeGroup": "iong", "energy": 45, "warmth": 80, "tension": 30, "suitableSections": ["Verse"], "qualityFlags": {"status": "pending_review", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": false, "toneNotes": "待人工確認實際詞組連讀變調標記"}, {"id": "ver_p01", "language": "台語 POJ", "category": "主歌創作素材", "theme": "海邊黃昏待審句", "subTheme": "聲調待複核", "emotions": ["平靜"], "scenes": ["海邊黃昏"], "targets": ["自己"], "usages": ["自己聆聽"], "literaryStyles": ["詩意抒情型"], "narrativeRoles": ["鋪陳"], "text": "海風輕輕吹過海岸線，日頭落山的時候心內真平靜", "imagery": ["海風海岸"], "keywords": ["海風", "日頭"], "characterCount": 22, "syllableCount": 2, "rhymeGroup": "eng", "energy": 38, "warmth": 82, "tension": 25, "suitableSections": ["Verse"], "qualityFlags": {"status": "pending_review", "clicheFree": true, "semanticCoherent": true, "singable": true, "checkedAt": "2026-12-02"}, "source": "v43 內建原創種子資料庫（CC-BY-NC 創作授權）", "pojVerified": false, "toneNotes": "待人工核對白話字聲調與語氣詞用字"}];
+
+  // 1. IndexedDB + In-Memory Inverted Indexes (Language, Category, Theme, Scene, Emotion, Rhyme)
+  const IDB_NAME = "AI_Music_Lyric_KB_v43";
+  const IDB_STORE = "records";
+  const IDB_META = "meta";
+  const LS_BACKUP_KEY = "ai_music_lyric_kb_v43_fallback";
+
+  const kbState = {
+    version: "v43.1.0",
+    records: [],
+    batches: [],
+    indexes: {
+      byId: new Map(),
+      byLang: new Map(),
+      byCategory: new Map(),
+      byTheme: new Map(),
+      byScene: new Map(),
+      byEmotion: new Map(),
+      byRhyme: new Map(),
+      textHashes: new Set()
+    },
+    page: 1,
+    pageSize: 12,
+    searchQuery: "",
+    filterLang: "ALL",
+    filterCat: "ALL",
+    filterStatus: "ALL",
+    pendingImportBatch: null
+  };
+
+  function normTextKey(str) {
+    return String(str || "").toLowerCase().replace(/[\s，。！？、；："'.,!?;:（）()【】\[\]—\-]/g, "");
+  }
+
+  function addToMapIndex(map, key, id) {
+    if (!key) return;
+    const k = String(key).trim();
+    if (!k) return;
+    if (!map.has(k)) map.set(k, new Set());
+    map.get(k).add(id);
+  }
+
+  function rebuildIndexes() {
+    const idx = kbState.indexes;
+    idx.byId.clear();
+    idx.byLang.clear();
+    idx.byCategory.clear();
+    idx.byTheme.clear();
+    idx.byScene.clear();
+    idx.byEmotion.clear();
+    idx.byRhyme.clear();
+    idx.textHashes.clear();
+
+    for (const r of kbState.records) {
+      idx.byId.set(r.id, r);
+      idx.textHashes.add(normTextKey(r.text));
+      addToMapIndex(idx.byLang, r.language, r.id);
+      addToMapIndex(idx.byCategory, r.category, r.id);
+      addToMapIndex(idx.byTheme, r.theme, r.id);
+      addToMapIndex(idx.byRhyme, r.rhymeGroup, r.id);
+      (r.scenes || []).forEach(s => addToMapIndex(idx.byScene, s, r.id));
+      (r.emotions || []).forEach(e => addToMapIndex(idx.byEmotion, e, r.id));
+    }
+  }
+
+  function openIDB() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") {
+        reject(new Error("IndexedDB unavailable"));
+        return;
+      }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          const st = db.createObjectStore(IDB_STORE, { keyPath: "id" });
+          st.createIndex("language", "language", { unique: false });
+          st.createIndex("category", "category", { unique: false });
+          st.createIndex("theme", "theme", { unique: false });
+          st.createIndex("rhymeGroup", "rhymeGroup", { unique: false });
+        }
+        if (!db.objectStoreNames.contains(IDB_META)) {
+          db.createObjectStore(IDB_META, { keyPath: "key" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveAllToIDB() {
+    try {
+      const db = await openIDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction([IDB_STORE, IDB_META], "readwrite");
+        const st = tx.objectStore(IDB_STORE);
+        st.clear();
+        for (const r of kbState.records) st.put(r);
+        const mt = tx.objectStore(IDB_META);
+        mt.put({ key: "batches", value: kbState.batches });
+        mt.put({ key: "version", value: kbState.version });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch (_) {
+      try {
+        localStorage.setItem(LS_BACKUP_KEY, JSON.stringify({
+          version: kbState.version,
+          batches: kbState.batches,
+          records: kbState.records.slice(0, 2000)
+        }));
+      } catch (e) {}
+    }
+  }
+
+  async function loadFromIDBOrSeed() {
+    let loadedRecords = null;
+    let loadedBatches = [];
+    try {
+      const db = await openIDB();
+      loadedRecords = await new Promise((resolve, reject) => {
+        const tx = db.transaction([IDB_STORE, IDB_META], "readonly");
+        const req = tx.objectStore(IDB_STORE).getAll();
+        const bReq = tx.objectStore(IDB_META).get("batches");
+        req.onsuccess = () => {
+          loadedBatches = (bReq.result && Array.isArray(bReq.result.value)) ? bReq.result.value : [];
+          resolve(req.result || []);
+        };
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+    } catch (_) {
+      try {
+        const raw = localStorage.getItem(LS_BACKUP_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          loadedRecords = parsed.records || [];
+          loadedBatches = parsed.batches || [];
+        }
+      } catch (e) {}
+    }
+
+    if (loadedRecords && loadedRecords.length > 0) {
+      kbState.records = loadedRecords;
+      kbState.batches = loadedBatches;
+      // Ensure any new built-in seed records not yet present are merged safely
+      rebuildIndexes();
+      let addedNewSeed = 0;
+      for (const sr of SEED_RECORDS_V43) {
+        if (!kbState.indexes.byId.has(sr.id) && !kbState.indexes.textHashes.has(normTextKey(sr.text))) {
+          kbState.records.push(JSON.parse(JSON.stringify(sr)));
+          addedNewSeed++;
+        }
+      }
+      if (addedNewSeed > 0) {
+        rebuildIndexes();
+        await saveAllToIDB();
+      }
+    } else {
+      kbState.records = JSON.parse(JSON.stringify(SEED_RECORDS_V43));
+      kbState.batches = [{
+        batchId: "SEED-20261202-001",
+        date: "2026-12-02",
+        category: "全 30 大分類內建種子庫",
+        addedCount: SEED_RECORDS_V43.length,
+        verifiedCount: SEED_RECORDS_V43.filter(x => x.qualityFlags?.status === "verified").length,
+        pendingCount: SEED_RECORDS_V43.filter(x => x.qualityFlags?.status !== "verified").length
+      }];
+      rebuildIndexes();
+      await saveAllToIDB();
+    }
+  }
+
+  // =========================================================================
+  // 20 LOCAL LYRIC INTELLIGENCE ENGINES (Zero External API Dependency)
+  // =========================================================================
+  const CLICHE_LIST_V43 = [
+    "心碎成碎片", "淚流成河", "愛到海枯石爛", "天荒地老不分離", "痛徹心扉的痛",
+    "寂寞的夜裡好寂寞", "我的心好痛好痛", "你是我的唯一唯一"
+  ];
+
+  // Engine 13: Taiwanese POJ Syllable & Orthography Validator & Rhyme Analyzer
+  const POJ_TONE_CHARS = "áàâāa̍éèêēe̍íìîīi̍óòôōo̍úùûūu̍ḿm̀m̂m̄m̍ńǹn̂n̄n̍ÁÀÂĀÉÈÊĒÍÌÎĪÓÒÔŌÚÙÛŪ";
+  function validateAndAnalyzePOJ(text) {
+    const clean = String(text || "").trim();
+    const syllables = clean.split(/[\s\-—,.!?，。！？（）()]+/).filter(Boolean);
+    const hasToneMark = new RegExp("[" + POJ_TONE_CHARS + "]|o͘|O͘|ⁿ").test(clean);
+    const hasInvalidMix = /[ㄅ-ㄩ]/.test(clean); // Bopomofo should not mix into POJ
+    const lastSyl = (syllables[syllables.length - 1] || "").toLowerCase();
+    // Strip tone diacritics to find base rhyme vowel
+    const baseVowel = lastSyl
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/^[^aeiouo]+/i, "");
+    const valid = !hasInvalidMix && syllables.length >= 1 && (hasToneMark || /^[a-zA-Z\s\-ⁿ.,!?]+$/.test(clean));
+    return {
+      valid,
+      needsReview: !hasToneMark || hasInvalidMix,
+      syllableCount: syllables.length,
+      rhymeNucleus: baseVowel || lastSyl.slice(-2)
+    };
+  }
+
+  // Engine 12 & 14: Mandarin & English Rhyme Analyzers
+  const MANDARIN_RHYME_CHAR_MAP = {
+    "光":"ang","陽":"ang","霜":"ang","旁":"ang","安":"an","康":"ang","身":"en","臉":"ian","上":"ang",
+    "肩":"ian","巷":"ang","己":"i","行":"ing","傷":"ang","囊":"ang","力":"i","心":"in","闖":"ang",
+    "向":"ang","長":"ang","生":"eng","場":"ang","章":"ang","步":"u","途":"u","顧":"u","福":"u",
+    "宿":"u","出":"u","悟":"u","來":"ai","待":"ai","海":"ai","彩":"ai","在":"ai","賴":"ai","開":"ai",
+    "白":"ai","間":"ian","前":"ian","念":"ian","遠":"ian","天":"ian","尖":"ian","言":"ian","憶":"i",
+    "吸":"i","氣":"i","蹟":"i","跡":"i","曦":"i","惜":"i","燈":"eng","風":"eng","夢":"eng","空":"ong",
+    "中":"ong","懂":"ong","重":"ong","痛":"ong","送":"ong","紅":"ong","濃":"ong","容":"ong","榮":"ong"
+  };
+
+  function detectRhymeGroup(text, lang) {
+    const clean = String(text || "").replace(/[，。！？、；："'.,!?;:）)\]]+$/g, "").trim();
+    if (!clean) return "";
+    if (lang === "台語 POJ") {
+      return validateAndAnalyzePOJ(clean).rhymeNucleus;
+    }
+    if (lang === "英語") {
+      const m = clean.match(/([A-Za-z]+)$/);
+      if (!m) return "";
+      const w = m[1].toLowerCase();
+      const vMatch = w.match(/[aeiouy][a-z]*$/);
+      return vMatch ? vMatch[0] : w.slice(-2);
+    }
+    // Mandarin
+    const lastCh = clean.slice(-1);
+    return MANDARIN_RHYME_CHAR_MAP[lastCh] || lastCh;
+  }
+
+  // Engine 15: Character & Syllable Meter Controller
+  function measureMeter(text, lang) {
+    const clean = String(text || "").trim();
+    if (lang === "國語") {
+      const cjk = (clean.match(/[\u4e00-\u9fa5]/g) || []).length;
+      return { characterCount: cjk || clean.length, syllableCount: cjk || clean.length };
+    }
+    if (lang === "台語 POJ") {
+      const res = validateAndAnalyzePOJ(clean);
+      return { characterCount: clean.length, syllableCount: res.syllableCount };
+    }
+    const words = clean.split(/[\s,.!?;:'"—-]+/).filter(Boolean);
+    const syl = words.reduce((acc, w) => acc + Math.max(1, (w.match(/[aeiouyAEIOUY]+/g) || []).length), 0);
+    return { characterCount: clean.length, syllableCount: syl };
+  }
+
+  // Engine 18 & 19: Duplication, Similarity & Quality Check Engine
+  function checkRecordQuality(rec) {
+    const issues = [];
+    const text = String(rec.text || "").trim();
+    if (!text || text.length < 2) issues.push("內容過短或空白");
+    if (/^(測試|test|sample|範例|占位|placeholder|\d+)$/i.test(text)) issues.push("疑似占位或假資料");
+    if (CLICHE_LIST_V43.some(c => text.includes(c))) issues.push("包含常見陳腔濫調");
+
+    const key = normTextKey(text);
+    const isExactDup = kbState.indexes.textHashes.has(key);
+    if (isExactDup) issues.push("與現有資料庫內容完全重複");
+
+    // Near-duplicate check via character bigram Jaccard similarity
+    let maxSim = 0;
+    if (!isExactDup && key.length >= 4) {
+      const bigrams = new Set();
+      for (let i = 0; i < key.length - 1; i++) bigrams.add(key.slice(i, i + 2));
+      const sameCatIds = kbState.indexes.byCategory.get(rec.category);
+      if (sameCatIds) {
+        let checked = 0;
+        for (const id of sameCatIds) {
+          if (checked++ > 250) break;
+          const other = kbState.indexes.byId.get(id);
+          if (!other) continue;
+          const oKey = normTextKey(other.text);
+          if (oKey.length < 4) continue;
+          let inter = 0;
+          for (let i = 0; i < oKey.length - 1; i++) {
+            if (bigrams.has(oKey.slice(i, i + 2))) inter++;
+          }
+          const union = bigrams.size + (oKey.length - 1) - inter;
+          const sim = union > 0 ? inter / union : 0;
+          if (sim > maxSim) maxSim = sim;
+        }
+      }
+    }
+    if (maxSim >= 0.82) issues.push(`與同分類現有素材高度相似（${Math.round(maxSim * 100)}%）`);
+
+    let needsReview = false;
+    if (rec.language === "台語 POJ") {
+      const poj = validateAndAnalyzePOJ(text);
+      if (!poj.valid) issues.push("台語白話字拼寫格式異常");
+      if (poj.needsReview) {
+        needsReview = true;
+        issues.push("台語白話字缺少聲調符號或待人工校對");
+      }
+    }
+
+    return {
+      isDuplicate: isExactDup,
+      isSimilar: maxSim >= 0.82,
+      similarityScore: Math.round(maxSim * 100),
+      needsReview,
+      valid: !isExactDup && issues.filter(x => !x.includes("待人工校對") && !x.includes("高度相似")).length === 0,
+      issues
+    };
+  }
+
+  // Engine 1-8 & 17: Intent Analysis + Indexed Semantic Search + Music DNA Adaptation Engine
+  function analyzeIntentAndSearchKB(intentObj, musicObj, opts = {}) {
+    const lang = intentObj.lang || "國語";
+    const limit = opts.limit || 18;
+    const verifiedOnly = opts.verifiedOnly !== false;
+
+    // Candidate ID pool via inverted indexes (avoids full linear scan on large DBs)
+    const candidateIds = new Set();
+    const langSet = kbState.indexes.byLang.get(lang);
+    if (langSet) langSet.forEach(id => candidateIds.add(id));
+
+    // Also pull cross-lingual structural rules if needed
+    for (const ruleCat of ["故事敘事架構", "歌詞格律結構", "歌詞品質檢查規則"]) {
+      const s = kbState.indexes.byCategory.get(ruleCat);
+      if (s) s.forEach(id => candidateIds.add(id));
+    }
+
+    const queryTokens = [
+      intentObj.reason, intentObj.scene, intentObj.target,
+      intentObj.message, intentObj.usage, intentObj.story,
+      ...(musicObj?.moods || []), ...(musicObj?.selectedKeywords || [])
+    ].filter(Boolean).join(" ");
+
+    const targetBpm = Number(musicObj?.bpm) || 96;
+    const targetEnergy = targetBpm > 120 ? 80 : targetBpm < 78 ? 38 : 58;
+    const stylePref = $("l39style")?.value || "自動智慧選擇";
+
+    const scored = [];
+    for (const id of candidateIds) {
+      const r = kbState.indexes.byId.get(id);
+      if (!r) continue;
+      if (verifiedOnly && r.qualityFlags?.status !== "verified") continue;
+
+      let score = 10;
+      if (r.language === lang) score += 18;
+      if ((r.scenes || []).some(s => queryTokens.includes(s))) score += 22;
+      if ((r.emotions || []).some(e => queryTokens.includes(e))) score += 20;
+      if ((r.targets || []).some(t => queryTokens.includes(t))) score += 16;
+      if ((r.usages || []).some(u => queryTokens.includes(u))) score += 16;
+      if ((r.keywords || []).some(k => queryTokens.includes(k))) score += 14;
+      if (r.theme && queryTokens.includes(r.theme)) score += 15;
+      if (stylePref !== "自動智慧選擇" && (r.literaryStyles || []).includes(stylePref)) score += 14;
+
+      // Music DNA energy alignment
+      const energyDiff = Math.abs((r.energy ?? 55) - targetEnergy);
+      score += Math.max(0, 15 - Math.round(energyDiff * 0.25));
+
+      // Worship guard: boost worship records for church usage, penalize for non-church pop
+      const isWorshipIntent = /教會|敬拜|靈修|上帝|耶穌/.test(queryTokens);
+      const isWorshipRec = r.category === "敬拜及信仰意象" || (r.literaryStyles || []).includes("信仰敬拜型");
+      if (isWorshipIntent && isWorshipRec) score += 28;
+      if (!isWorshipIntent && isWorshipRec) score -= 40;
+
+      if (score > 0) scored.push({ record: r, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+
+    // Diversity-aware selection across categories so retrieved context covers theme, imagery, verse, chorus, bridge, rhyme
+    const picked = [];
+    const catCounts = {};
+    for (const item of scored) {
+      const c = item.record.category;
+      if ((catCounts[c] || 0) >= 3) continue;
+      catCounts[c] = (catCounts[c] || 0) + 1;
+      picked.push(item);
+      if (picked.length >= limit) break;
+    }
+
+    return {
+      intentSummary: {
+        language: lang,
+        motive: intentObj.reason,
+        scene: intentObj.scene,
+        target: intentObj.target,
+        message: intentObj.message,
+        usage: intentObj.usage,
+        targetEnergy
+      },
+      totalCandidatesScanned: candidateIds.size,
+      matches: picked
+    };
+  }
+
+  // Expose unified 20-Engine Facade on window.LyricExpertV43
+  window.LyricExpertV43 = {
+    version: "v43",
+    targets: DB_TARGETS_V43,
+    state: kbState,
+    engines: {
+      1: { name: "創作意圖分析引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 12 }).intentSummary },
+      2: { name: "語意關聯搜尋引擎", run: (d, o, limit = 18) => analyzeIntentAndSearchKB(d, o, { limit }) },
+      3: { name: "主題匹配引擎", run: (d) => kbState.records.filter(r => r.qualityFlags?.status === "verified" && (d.message?.includes(r.theme) || r.theme?.includes(d.message || ""))) },
+      4: { name: "人物關係分析引擎", run: (d) => kbState.records.filter(r => r.qualityFlags?.status === "verified" && (r.targets || []).includes(d.target)) },
+      5: { name: "生活場景生成引擎", run: (d) => kbState.records.filter(r => r.qualityFlags?.status === "verified" && (r.scenes || []).includes(d.scene)) },
+      6: { name: "情緒發展引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 10 }).matches.filter(m => m.record.category === "心理與情緒狀態" || m.record.category === "故事敘事架構") },
+      7: { name: "意象智慧組合引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 16 }).matches.filter(m => ["自然景物意象", "城市生活意象", "時間與季節意象", "色彩及光影意象", "象徵與隱喻"].includes(m.record.category)) },
+      8: { name: "故事敘事引擎", run: () => kbState.records.filter(r => r.category === "故事敘事架構") },
+      9: { name: "歌名生成引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 20 }).matches.filter(m => m.record.category === "歌名生成素材") },
+      10: { name: "文學修辭引擎", run: () => kbState.records.filter(r => r.category === "文學修辭範本") },
+      11: { name: "歌詞句型組合引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 20 }).matches.filter(m => m.record.category === "原創歌詞句型") },
+      12: { name: "國語押韻引擎", run: (txt) => detectRhymeGroup(txt, "國語") },
+      13: { name: "台語 POJ 韻母分析引擎", run: (txt) => validateAndAnalyzePOJ(txt) },
+      14: { name: "英語押韻引擎", run: (txt) => detectRhymeGroup(txt, "英語") },
+      15: { name: "字數及格律控制引擎", run: (txt, lang) => measureMeter(txt, lang) },
+      16: { name: "歌曲段落設計引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 24 }).matches.filter(m => ["主歌創作素材", "副歌創作素材", "橋段創作素材"].includes(m.record.category)) },
+      17: { name: "音樂 DNA 適配引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 15 }) },
+      18: { name: "重複與相似度檢查引擎", run: (rec) => checkRecordQuality(rec) },
+      19: { name: "歌詞品質評估引擎", run: (rec) => checkRecordQuality(rec) },
+      20: { name: "ChatGPT／Gemini 專業創作指令生成引擎", run: (d, o) => analyzeIntentAndSearchKB(d, o, { limit: 12 }) }
+    },
+    search: analyzeIntentAndSearchKB,
+    validateRecord: checkRecordQuality,
+    validatePOJ: validateAndAnalyzePOJ,
+    exportDatabaseJSON: () => ({
+      schemaVersion: "v43-LargeLyricKB-1.0",
+      exportedAt: new Date().toISOString(),
+      totalRecords: kbState.records.length,
+      verifiedRecords: kbState.records.filter(r => r.qualityFlags?.status === "verified").length,
+      pendingReviewRecords: kbState.records.filter(r => r.qualityFlags?.status !== "verified").length,
+      batches: kbState.batches,
+      records: kbState.records
+    })
+  };
+
+  // =========================================================================
+  // HOOK INTO EXISTING v42/v43/v44 ENGINES (makeLyrics39, make40, New Project)
+  // =========================================================================
+  // 1. Augment makeLyrics39 so local lyric generation dynamically incorporates verified KB records
+  const _origMakeLyrics39 = makeLyrics39;
+  makeLyrics39 = function(d, o, seed) {
+    if (d.kind === "純音樂") return [];
+    const baseVariants = _origMakeLyrics39(d, o, seed) || [];
+    const searchRes = analyzeIntentAndSearchKB(d, o, { limit: 20, verifiedOnly: true });
+    const kbMatches = searchRes.matches.map(m => m.record);
+    if (!kbMatches.length) return baseVariants;
+
+    const versePool = kbMatches.filter(r => r.category === "主歌創作素材" || (r.suitableSections || []).includes("Verse"));
+    const chorusPool = kbMatches.filter(r => r.category === "副歌創作素材" || (r.suitableSections || []).includes("Chorus"));
+    const bridgePool = kbMatches.filter(r => r.category === "橋段創作素材" || (r.suitableSections || []).includes("Bridge"));
+    const titlePool = kbMatches.filter(r => r.category === "歌名生成素材");
+
+    if (versePool.length || chorusPool.length) {
+      const vLine1 = versePool[0]?.text || "";
+      const vLine2 = versePool[1]?.text || kbMatches[0]?.text || "";
+      const cLine1 = chorusPool[0]?.text || "";
+      const cLine2 = chorusPool[1]?.text || chorusPool[0]?.text || "";
+      const bLine1 = bridgePool[0]?.text || "";
+      const rawTitle = titlePool[0]?.text?.match(/《([^》]+)》/)?.[1] || (baseVariants[0]?.title || state.songTitle || "心中微光");
+
+      const sections = [];
+      sections.push("[Intro]");
+      const vLines = [vLine1, vLine2].filter(Boolean);
+      if (vLines.length) sections.push("[Verse]\n" + vLines.join("\n"));
+      const cLines = [cLine1, cLine2].filter(Boolean);
+      if (cLines.length) sections.push("[Chorus]\n" + cLines.join("\n"));
+      if (bLine1) sections.push("[Bridge]\n" + bLine1);
+      if (cLines.length) sections.push("[Chorus]\n" + cLines.join("\n"));
+      sections.push("[Outro]");
+
+      const kbDraft = {
+        title: rawTitle,
+        lyrics: sections.join("\n\n"),
+        theme: d.message || "智慧導航主題",
+        language: d.lang,
+        score: 94,
+        warnings: [`已融合大型歌詞知識庫 ${kbMatches.length} 筆高相關驗證素材`],
+        style: $("l39style")?.value || "自動智慧選擇",
+        fromLargeKB: true
+      };
+      return [kbDraft, ...baseVariants];
+    }
+    return baseVariants;
+  };
+
+  // 2. Augment make40 so ChatGPT/Gemini external AI prompts receive ONLY top-K high-relevance KB items (token-bounded)
+  const _origMake40V43 = make40;
+  make40 = function() {
+    const p = _origMake40V43();
+    const d = read();
+    if (p.task !== "music" && d.kind !== "純音樂") {
+      const searchRes = analyzeIntentAndSearchKB(d, workspace40(), { limit: 10, verifiedOnly: true });
+      const compactSeeds = searchRes.matches.slice(0, 8).map(m => ({
+        id: m.record.id,
+        category: m.record.category,
+        theme: m.record.theme,
+        rhymeGroup: m.record.rhymeGroup,
+        text: m.record.text
+      }));
+      p.v43_lyric_knowledge_context = {
+        kb_version: kbState.version,
+        total_verified_records: kbState.records.filter(r => r.qualityFlags?.status === "verified").length,
+        retrieved_top_matches: compactSeeds,
+        strict_rule: "僅參考 retrieved_top_matches 的意象方向與韻律邏輯進行全新原創，嚴禁照抄或受舊作品干擾。"
+      };
+    }
+    return p;
+  };
+
+  // =========================================================================
+  // UI: ADD TAB 5 "📚 大型歌詞知識庫管理中心" & EXPANSION STUDIO IN #v43tabs
+  // =========================================================================
+  const kbTabBtn = document.createElement("button");
+  kbTabBtn.type = "button";
+  kbTabBtn.className = "btn-secondary";
+  kbTabBtn.textContent = "📚 歌詞知識庫與擴充";
+  kbTabBtn.setAttribute("role", "tab");
+
+  const kbPage = document.createElement("section");
+  kbPage.id = "v43page_kb";
+  kbPage.setAttribute("role", "tabpanel");
+  kbPage.hidden = true;
+
+  const v43TabsEl = $("v43tabs");
+  const v43PagesEl = $("v43pages");
+  if (v43TabsEl && v43PagesEl) {
+    v43TabsEl.appendChild(kbTabBtn);
+    v43PagesEl.appendChild(kbPage);
+
+    const _origTab43 = tab43;
+    tab43 = function(i) {
+      const isKb = (i === "kb" || i === 4);
+      pages43.forEach((p, j) => {
+        if (j < 4) p.hidden = isKb || (j !== i);
+      });
+      kbPage.hidden = !isKb;
+      [...v43TabsEl.children].forEach((b, j) => {
+        const active = isKb ? (b === kbTabBtn) : (j === i);
+        b.setAttribute("aria-selected", String(active));
+      });
+      if (isKb) renderKBManagerUI();
+    };
+    kbTabBtn.onclick = () => tab43("kb");
+  }
+
+  function renderKBManagerUI() {
+    if (!kbPage) return;
+    const total = kbState.records.length;
+    const verified = kbState.records.filter(r => r.qualityFlags?.status === "verified").length;
+    const pending = total - verified;
+    const zhCnt = kbState.records.filter(r => r.language === "國語").length;
+    const pojCnt = kbState.records.filter(r => r.language === "台語 POJ").length;
+    const enCnt = kbState.records.filter(r => r.language === "英語").length;
+    const totalGoal = DB_TARGETS_V43.reduce((s, x) => s + x.target, 0);
+    const coveredCats = DB_TARGETS_V43.filter(t => (kbState.indexes.byCategory.get(t.key)?.size || 0) > 0).length;
+
+    // Filter records for paginated table
+    const q = kbState.searchQuery.trim().toLowerCase();
+    const filtered = kbState.records.filter(r => {
+      if (kbState.filterLang !== "ALL" && r.language !== kbState.filterLang) return false;
+      if (kbState.filterCat !== "ALL" && r.category !== kbState.filterCat) return false;
+      if (kbState.filterStatus === "verified" && r.qualityFlags?.status !== "verified") return false;
+      if (kbState.filterStatus === "pending" && r.qualityFlags?.status === "verified") return false;
+      if (q) {
+        const hay = [r.id, r.category, r.theme, r.subTheme, r.text, ...(r.keywords || []), ...(r.emotions || []), r.rhymeGroup].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / kbState.pageSize));
+    if (kbState.page > totalPages) kbState.page = totalPages;
+    const startIdx = (kbState.page - 1) * kbState.pageSize;
+    const pageSlice = filtered.slice(startIdx, startIdx + kbState.pageSize);
+
+    kbPage.innerHTML = `
+      <div style="padding:10px; border:1px solid var(--border-subtle); border-radius:10px; margin-bottom:10px;">
+        <h4 style="margin:0 0 6px;">📊 大型歌詞知識庫統計總覽（IndexedDB 本機持久化 · 版本 ${escapeHtml(kbState.version)}）</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:8px; font-size:13px;">
+          <div class="info-card" style="padding:8px;"><strong>實際總筆數</strong><div style="font-size:18px; font-weight:800; color:var(--accent);">${total} / ${totalGoal.toLocaleString()}</div></div>
+          <div class="info-card" style="padding:8px;"><strong>已通過驗證</strong><div style="font-size:18px; font-weight:800; color:#339966;">${verified} 筆</div></div>
+          <div class="info-card" style="padding:8px;"><strong>待人工審核</strong><div style="font-size:18px; font-weight:800; color:#CC6633;">${pending} 筆</div></div>
+          <div class="info-card" style="padding:8px;"><strong>語系分布</strong><div>國 ${zhCnt} ｜ 台POJ ${pojCnt} ｜ 英 ${enCnt}</div></div>
+          <div class="info-card" style="padding:8px;"><strong>30大類覆蓋率</strong><div>${coveredCats} / 30 類（${Math.round(coveredCats/30*100)}%）</div></div>
+        </div>
+        <details style="margin-top:8px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:13px;">📈 查看 30 大獨立資料庫分批建置進度明細</summary>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:6px; margin-top:8px; font-size:12.5px;">
+            ${DB_TARGETS_V43.map(t => {
+              const cur = kbState.indexes.byCategory.get(t.key)?.size || 0;
+              return `<div style="padding:5px 8px; border:1px solid var(--border-subtle); border-radius:6px; display:flex; justify-content:space-between;">
+                <span>${escapeHtml(t.key)}</span><strong>${cur} / ${t.target}</strong>
+              </div>`;
+            }).join("")}
+          </div>
+        </details>
+      </div>
+
+      <details open style="padding:10px; border:1px solid var(--border-subtle); border-radius:10px; margin-bottom:10px;">
+        <summary style="cursor:pointer; font-weight:800; font-size:14px;">🏭 歌詞知識庫擴充工作室（分批生成指令 → 驗證去重 → 預覽合併）</summary>
+        <div class="i36grid" style="margin-top:8px;">
+          <label>欲擴充資料庫（30大類）
+            <select id="kbExpCat">${DB_TARGETS_V43.map(t => `<option value="${escapeAttr(t.key)}">${escapeHtml(t.key)}（目標 ${t.target}）</option>`).join("")}</select>
+          </label>
+          <label>目標語言
+            <select id="kbExpLang">
+              <option value="國語">國語（Mandarin）</option>
+              <option value="台語 POJ">台語白話字（POJ）</option>
+              <option value="英語">英語（English）</option>
+            </select>
+          </label>
+          <label>主題 / 次主題
+            <input type="text" id="kbExpTheme" class="text-input" style="margin:0;" placeholder="例如：親情感恩 / 深夜療癒" value="自我療癒" />
+          </label>
+          <label>文學風格
+            <select id="kbExpStyle">
+              <option>詩意抒情型</option>
+              <option>直白流行型</option>
+              <option>故事敘事型</option>
+              <option>生活寫實型</option>
+              <option>信仰敬拜型</option>
+              <option>勵志鼓舞型</option>
+            </select>
+          </label>
+          <label>每批生成筆數
+            <select id="kbExpBatchSize">
+              <option value="50">每批 50 筆（推薦）</option>
+              <option value="100">每批 100 筆</option>
+              <option value="200">每批 200 筆</option>
+              <option value="500">每批 500 筆</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+          <button type="button" class="btn-primary" id="kbGenPromptBtn">📋 產生並複製 Gemini 資料庫擴充指令</button>
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none;">↗️ 開啟 Gemini</a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none;">↗️ 開啟 ChatGPT</a>
+        </div>
+        <textarea id="kbExpPromptOut" class="textarea-input" rows="3" style="font-family:var(--font-mono); font-size:12px;" placeholder="點擊上方「產生並複製 Gemini 資料庫擴充指令」後將顯示於此..."></textarea>
+
+        <div style="margin-top:8px;">
+          <strong style="font-size:13px;">貼上 AI 回傳 JSON 批次資料，或匯入本機 .json 檔（先驗證與去重，確認後才寫入正式庫）：</strong>
+          <textarea id="kbImportArea" class="textarea-input" rows="4" style="font-family:var(--font-mono); font-size:12px; margin-top:4px;" placeholder='貼上 JSON 陣列 [...] 或包含 records 欄位的 JSON 物件...'></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-miro-blue" id="kbValidateImportBtn">🔍 1. 驗證格式與排除重複（預覽）</button>
+            <button type="button" class="btn-primary" id="kbCommitImportBtn" ${kbState.pendingImportBatch ? "" : "disabled"}>✅ 2. 確認合併至正式資料庫</button>
+            <label class="btn-secondary" style="cursor:pointer;">📂 匯入 .json 檔案<input type="file" id="kbFileImportInput" accept=".json" style="display:none;" /></label>
+            <button type="button" class="btn-secondary" id="kbExportAllBtn">⬇️ 匯出完整知識庫 (.json)</button>
+            <button type="button" class="btn-secondary" id="kbDedupBtn">🧹 清除重複資料</button>
+            <button type="button" class="btn-secondary" id="kbTestRecBtn">🧪 執行 20 引擎推薦測試</button>
+          </div>
+          <div id="kbImportPreviewBox" style="margin-top:8px; font-size:12.5px;"></div>
+        </div>
+      </details>
+
+      <div style="padding:10px; border:1px solid var(--border-subtle); border-radius:10px;">
+        <h4 style="margin:0 0 8px;">🔎 知識庫語意搜尋、品質審核與分頁瀏覽（符合 ${filtered.length} 筆）</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <input type="text" id="kbSearchInput" class="text-input" style="margin:0; flex:1; min-width:180px;" placeholder="搜尋關鍵詞、主題、意象、韻腳或句子..." value="${escapeAttr(kbState.searchQuery)}" />
+          <select id="kbFilterLang" style="width:auto;">
+            <option value="ALL" ${kbState.filterLang==="ALL"?"selected":""}>全部語言</option>
+            <option value="國語" ${kbState.filterLang==="國語"?"selected":""}>國語</option>
+            <option value="台語 POJ" ${kbState.filterLang==="台語 POJ"?"selected":""}>台語 POJ</option>
+            <option value="英語" ${kbState.filterLang==="英語"?"selected":""}>英語</option>
+          </select>
+          <select id="kbFilterCat" style="width:auto;">
+            <option value="ALL">全部 30 分類</option>
+            ${DB_TARGETS_V43.map(t => `<option value="${escapeAttr(t.key)}" ${kbState.filterCat===t.key?"selected":""}>${escapeHtml(t.key)}</option>`).join("")}
+          </select>
+          <select id="kbFilterStatus" style="width:auto;">
+            <option value="ALL" ${kbState.filterStatus==="ALL"?"selected":""}>全部狀態</option>
+            <option value="verified" ${kbState.filterStatus==="verified"?"selected":""}>已驗證 (${verified})</option>
+            <option value="pending" ${kbState.filterStatus==="pending"?"selected":""}>待審核 (${pending})</option>
+          </select>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${pageSlice.map(r => {
+            const isVer = r.qualityFlags?.status === "verified";
+            return `<div class="info-card" style="padding:8px 10px; font-size:12.5px;">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <span><strong>[${escapeHtml(r.language)}] ${escapeHtml(r.category)}</strong> · ${escapeHtml(r.theme)} / ${escapeHtml(r.subTheme || "")} · 韻腳 <code>${escapeHtml(r.rhymeGroup || "-")}</code> · ${r.characterCount}字/${r.syllableCount}音節</span>
+                <span style="color:${isVer ? "#339966" : "#CC6633"}; font-weight:700;">${isVer ? "✓ 已驗證" : "⏳ 待審核"}</span>
+              </div>
+              <div style="margin:4px 0; font-size:13.5px; font-weight:600;">${escapeHtml(r.text)}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${!isVer ? `<button type="button" class="btn-secondary" style="padding:3px 8px; font-size:11.5px;" data-kb-approve="${escapeAttr(r.id)}">✅ 通過審核</button>` : ""}
+                <button type="button" class="btn-secondary" style="padding:3px 8px; font-size:11.5px;" data-kb-del="${escapeAttr(r.id)}">🗑️ 刪除</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12.5px;">
+          <span>第 ${kbState.page} / ${totalPages} 頁</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" id="kbPrevPage" ${kbState.page <= 1 ? "disabled" : ""}>← 上一頁</button>
+            <button type="button" class="btn-secondary" id="kbNextPage" ${kbState.page >= totalPages ? "disabled" : ""}>下一頁 →</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Bind events cleanly
+    $("kbSearchInput").oninput = (e) => { kbState.searchQuery = e.target.value; kbState.page = 1; renderKBManagerUI(); };
+    $("kbFilterLang").onchange = (e) => { kbState.filterLang = e.target.value; kbState.page = 1; renderKBManagerUI(); };
+    $("kbFilterCat").onchange = (e) => { kbState.filterCat = e.target.value; kbState.page = 1; renderKBManagerUI(); };
+    $("kbFilterStatus").onchange = (e) => { kbState.filterStatus = e.target.value; kbState.page = 1; renderKBManagerUI(); };
+    $("kbPrevPage").onclick = () => { if (kbState.page > 1) { kbState.page--; renderKBManagerUI(); } };
+    $("kbNextPage").onclick = () => { if (kbState.page < totalPages) { kbState.page++; renderKBManagerUI(); } };
+
+    kbPage.querySelectorAll("[data-kb-approve]").forEach(btn => {
+      btn.onclick = async () => {
+        const rec = kbState.indexes.byId.get(btn.dataset.kbApprove);
+        if (rec) {
+          rec.qualityFlags = rec.qualityFlags || {};
+          rec.qualityFlags.status = "verified";
+          await saveAllToIDB();
+          renderKBManagerUI();
+          showToast("✅ 已通過人工審核並加入正式推薦池");
+        }
+      };
+    });
+
+    kbPage.querySelectorAll("[data-kb-del]").forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.dataset.kbDel;
+        kbState.records = kbState.records.filter(x => x.id !== id);
+        rebuildIndexes();
+        await saveAllToIDB();
+        renderKBManagerUI();
+        showToast("🗑️ 已從知識庫移除該筆資料");
+      };
+    });
+
+    $("kbGenPromptBtn").onclick = () => {
+      const cat = $("kbExpCat").value;
+      const lang = $("kbExpLang").value;
+      const theme = $("kbExpTheme").value.trim() || "日常情感";
+      const style = $("kbExpStyle").value;
+      const count = $("kbExpBatchSize").value;
+      const pojNote = lang === "台語 POJ"
+        ? "\n【台語白話字 POJ 嚴格規範】所有 text 必須使用正確教會白話字（Pe̍h-ōe-jī）聲調符號（如 á à â ā a̍ o͘ ⁿ），不可混用注音或錯誤羅馬拼音。"
+        : "";
+      const prompt = `你是一位專業作詞家與語言資料庫設計師。請為「AI 音樂app指令產生器 v43」生成一批高品質、完全原創、無重複、無陳腔濫調的歌詞知識庫資料。
+
+【生成規格】
+- 目標資料庫分類：${cat}
+- 語言：${lang}
+- 主題／次主題：${theme}
+- 文學風格：${style}
+- 本批生成筆數：${count} 筆${pojNote}
+
+【輸出格式要求】
+請嚴格只輸出一段合法 JSON 陣列（不要 markdown 說明文字），每筆物件必須包含以下欄位：
+[
+  {
+    "language": "${lang}",
+    "category": "${cat}",
+    "theme": "${theme}",
+    "subTheme": "具體次主題",
+    "emotions": ["情緒1", "情緒2"],
+    "scenes": ["生活場景"],
+    "targets": ["創作對象"],
+    "usages": ["使用場合"],
+    "literaryStyles": ["${style}"],
+    "narrativeRoles": ["敘事功能"],
+    "text": "實際原創歌詞素材（自然流暢、具具體畫面、避免為押韻犧牲語意）",
+    "imagery": ["核心意象"],
+    "keywords": ["關聯詞1", "關聯詞2"],
+    "rhymeGroup": "韻腳分類",
+    "energy": 60,
+    "warmth": 80,
+    "tension": 35,
+    "suitableSections": ["Verse", "Chorus"]
+  }
+]`;
+      $("kbExpPromptOut").value = prompt;
+      copyDirectString(prompt, `資料庫擴充指令（${cat} · ${count} 筆）`);
+    };
+
+    $("kbValidateImportBtn").onclick = () => {
+      const raw = $("kbImportArea").value.trim();
+      if (!raw) { showToast("⚠️ 請先貼上 JSON 資料"); return; }
+      try {
+        let clean = raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(clean);
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+        if (!arr) throw new Error("JSON 必須是陣列 [...] 或包含 records 陣列的物件");
+
+        const accepted = [];
+        let dupCount = 0;
+        let invalidCount = 0;
+        let reviewCount = 0;
+        const localSeen = new Set();
+
+        arr.forEach((item, idx) => {
+          if (!item || typeof item.text !== "string") { invalidCount++; return; }
+          const lang = item.language || $("kbExpLang")?.value || "國語";
+          const cat = item.category || $("kbExpCat")?.value || "原創歌詞句型";
+          const meter = measureMeter(item.text, lang);
+          const rhyme = item.rhymeGroup || detectRhymeGroup(item.text, lang);
+          const normK = normTextKey(item.text);
+          if (localSeen.has(normK)) { dupCount++; return; }
+
+          const candidate = {
+            id: item.id || `kb_${Date.now()}_${idx}`,
+            language: lang,
+            category: cat,
+            theme: item.theme || "綜合主題",
+            subTheme: item.subTheme || "",
+            emotions: Array.isArray(item.emotions) ? item.emotions : ["平靜"],
+            scenes: Array.isArray(item.scenes) ? item.scenes : ["日常生活"],
+            targets: Array.isArray(item.targets) ? item.targets : ["自己"],
+            usages: Array.isArray(item.usages) ? item.usages : ["自己聆聽"],
+            literaryStyles: Array.isArray(item.literaryStyles) ? item.literaryStyles : ["直白流行型"],
+            narrativeRoles: Array.isArray(item.narrativeRoles) ? item.narrativeRoles : ["素材"],
+            text: item.text.trim(),
+            imagery: Array.isArray(item.imagery) ? item.imagery : [],
+            keywords: Array.isArray(item.keywords) ? item.keywords : [],
+            characterCount: meter.characterCount,
+            syllableCount: meter.syllableCount,
+            rhymeGroup: rhyme,
+            energy: Number(item.energy) || 55,
+            warmth: Number(item.warmth) || 75,
+            tension: Number(item.tension) || 35,
+            suitableSections: Array.isArray(item.suitableSections) ? item.suitableSections : ["Verse", "Chorus"],
+            qualityFlags: { status: "verified", checkedAt: new Date().toISOString().slice(0, 10) },
+            source: item.source || "分批擴充匯入"
+          };
+
+          const qRes = checkRecordQuality(candidate);
+          if (qRes.isDuplicate) { dupCount++; return; }
+          if (!qRes.valid) { invalidCount++; return; }
+          if (qRes.needsReview || qRes.isSimilar) {
+            candidate.qualityFlags.status = "pending_review";
+            candidate.qualityFlags.reviewReasons = qRes.issues;
+            reviewCount++;
+          }
+          localSeen.add(normK);
+          accepted.push(candidate);
+        });
+
+        kbState.pendingImportBatch = {
+          batchId: "BATCH-" + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          category: accepted[0]?.category || "混合分類",
+          records: accepted,
+          dupCount,
+          invalidCount,
+          reviewCount
+        };
+
+        $("kbImportPreviewBox").innerHTML = `
+          <div class="info-card" style="padding:8px 10px; border-left:4px solid var(--miro-blue);">
+            <strong>預覽驗證結果：</strong>可匯入 <strong>${accepted.length}</strong> 筆（其中 <strong>${accepted.length - reviewCount}</strong> 筆直接通過驗證、<strong>${reviewCount}</strong> 筆標記待審核），已自動排除 <strong>${dupCount}</strong> 筆重複資料與 <strong>${invalidCount}</strong> 筆不合格資料。請點擊「✅ 2. 確認合併至正式資料庫」。
+          </div>
+        `;
+        $("kbCommitImportBtn").disabled = accepted.length === 0;
+      } catch (e) {
+        alert("JSON 驗證失敗：" + e.message);
+      }
+    };
+
+    $("kbCommitImportBtn").onclick = async () => {
+      const b = kbState.pendingImportBatch;
+      if (!b || !b.records.length) return;
+      for (const r of b.records) {
+        if (!kbState.indexes.textHashes.has(normTextKey(r.text))) {
+          kbState.records.unshift(r);
+        }
+      }
+      kbState.batches.unshift({
+        batchId: b.batchId,
+        date: b.date,
+        category: b.category,
+        addedCount: b.records.length,
+        verifiedCount: b.records.length - b.reviewCount,
+        pendingCount: b.reviewCount
+      });
+      kbState.pendingImportBatch = null;
+      rebuildIndexes();
+      await saveAllToIDB();
+      renderKBManagerUI();
+      showToast(`✅ 已成功合併 ${b.records.length} 筆資料至正式歌詞知識庫！`);
+    };
+
+    $("kbFileImportInput").onchange = (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        $("kbImportArea").value = ev.target.result;
+        $("kbValidateImportBtn").click();
+      };
+      reader.readAsText(file);
+    };
+
+    $("kbExportAllBtn").onclick = () => {
+      const payload = window.LyricExpertV43.exportDatabaseJSON();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = `AI-Music-Lyric-KB-v43-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`⬇️ 已匯出完整歌詞知識庫（共 ${payload.totalRecords} 筆，不含 API Key）`);
+    };
+
+    $("kbDedupBtn").onclick = async () => {
+      const seen = new Set();
+      const before = kbState.records.length;
+      kbState.records = kbState.records.filter(r => {
+        const k = normTextKey(r.text);
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      const removed = before - kbState.records.length;
+      rebuildIndexes();
+      await saveAllToIDB();
+      renderKBManagerUI();
+      showToast(`🧹 去重完成，共移除 ${removed} 筆重複資料`);
+    };
+
+    $("kbTestRecBtn").onclick = () => {
+      const d = read();
+      const res = analyzeIntentAndSearchKB(d, workspace40(), { limit: 6, verifiedOnly: true });
+      $("kbImportPreviewBox").innerHTML = `
+        <div class="info-card" style="padding:8px 10px;">
+          <strong>🧪 20 大引擎即時關聯推薦測試（語言：${escapeHtml(d.lang)}｜掃描索引 ${res.totalCandidatesScanned} 筆，命中 ${res.matches.length} 筆）：</strong>
+          <ul style="padding-left:18px; margin-top:4px;">
+            ${res.matches.map(m => `<li>[${escapeHtml(m.record.category)}] <strong>${escapeHtml(m.record.text)}</strong>（相關度 ${m.score} 分 · 韻部 ${escapeHtml(m.record.rhymeGroup || "-")}）</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    };
+  }
+
+  // Initialize IndexedDB & Indexes asynchronously without blocking UI startup
+  loadFromIDBOrSeed().then(() => {
+    if (!kbPage.hidden) renderKBManagerUI();
+  });
+})();
+
+
+// =========================================================================
+// v45 LARGE MUSIC KNOWLEDGE BASE (40 CATEGORIES, TARGET 66,200) & 25 ENGINES
+// =========================================================================
+(function initV45MusicKnowledgeAndComposer() {
+  const TARGETS_40_V45 = [{"code": "A1", "category": "音樂曲風及次曲風", "target": 500}, {"code": "A2", "category": "速度與BPM應用", "target": 500}, {"code": "A3", "category": "拍號與節拍", "target": 300}, {"code": "A4", "category": "節奏型態", "target": 2000}, {"code": "A5", "category": "Groove律動模式", "target": 1500}, {"code": "A6", "category": "調性與調式", "target": 300}, {"code": "A7", "category": "音階及音程應用", "target": 500}, {"code": "A8", "category": "和弦知識", "target": 1000}, {"code": "A9", "category": "和弦進行", "target": 3000}, {"code": "A10", "category": "和聲配置與轉調技巧", "target": 2000}, {"code": "B1", "category": "旋律動機", "target": 3000}, {"code": "B2", "category": "旋律發展技巧", "target": 1500}, {"code": "B3", "category": "旋律走向與輪廓", "target": 1000}, {"code": "B4", "category": "副歌Hook記憶點", "target": 2000}, {"code": "B5", "category": "對位旋律", "target": 1500}, {"code": "B6", "category": "歌曲曲式結構", "target": 500}, {"code": "B7", "category": "段落銜接與過渡", "target": 1500}, {"code": "B8", "category": "情緒發展架構", "target": 2000}, {"code": "B9", "category": "音樂高潮設計", "target": 1000}, {"code": "B10", "category": "歌詞與旋律適配規則", "target": 2000}, {"code": "C1", "category": "人聲音色", "target": 300}, {"code": "C2", "category": "演唱技巧", "target": 500}, {"code": "C3", "category": "人聲音域與聲部配置", "target": 300}, {"code": "C4", "category": "合唱及背景和聲", "target": 1500}, {"code": "C5", "category": "世界樂器知識", "target": 500}, {"code": "C6", "category": "樂器演奏技巧", "target": 2000}, {"code": "C7", "category": "樂器組合與配器", "target": 5000}, {"code": "C8", "category": "低音Bass編寫", "target": 2000}, {"code": "C9", "category": "鼓組與打擊樂配置", "target": 2000}, {"code": "C10", "category": "編曲層次及密度", "target": 2000}, {"code": "D1", "category": "混音及音色設計", "target": 2000}, {"code": "D2", "category": "殘響與音樂空間", "target": 1000}, {"code": "D3", "category": "立體聲場配置", "target": 1000}, {"code": "D4", "category": "音樂動態控制", "target": 1000}, {"code": "D5", "category": "錄音及製作風格", "target": 1500}, {"code": "D6", "category": "生活情境音樂配置", "target": 3000}, {"code": "D7", "category": "電影、遊戲及商業配樂", "target": 3000}, {"code": "D8", "category": "敬拜及福音音樂配置", "target": 3000}, {"code": "D9", "category": "Suno英文音樂指令模組", "target": 5000}, {"code": "D10", "category": "音樂相容性與品質評估規則", "target": 2000}];
+  const SEED_MUSIC_V45 = [{"id": "m45_a1_01", "category": "音樂曲風及次曲風", "subCategory": "華語與台語敘事流行", "nameZh": "都會敘事抒情流行", "nameEn": "Urban Narrative Mandopop", "descriptionZh": "融合鋼琴與弦樂層次，著重主歌敘事呼吸與副歌情感延展，兼具電影感與現代聽感。", "descriptionEn": "Expressive piano and string balladry with narrative verse pacing and soaring chorus hooks.", "genres": ["華語流行", "台語流行", "都會情歌"], "emotions": ["溫暖", "懷舊", "浪漫"], "scenes": ["日常生活", "深夜獨處", "雨天"], "usages": ["自己聆聽", "親友贈禮"], "bpmRange": [70, 98], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Pre-Chorus", "Chorus", "Bridge"], "musicDNA": [48, 86, 42, 65, 52, 62, 65, 65], "compatibleIds": ["m45_a9_01", "m45_c7_01"], "conflictIds": ["m45_d9_metal"], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "Mandopop ballad, grand piano, lush strings, emotional vocal", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "background": "源自80-90年代華語電影與都會流行敘事脈絡，現今融入現代混音空間。", "groovePattern": "抒情切分與延遲後拍"}, {"id": "m45_a1_02", "category": "音樂曲風及次曲風", "subCategory": "敬拜與福音音樂", "nameZh": "現代敬拜與會眾詩歌", "nameEn": "Modern Worship & Hymn", "descriptionZh": "以清晰和聲進行、動態漸強結構與會眾可跟唱的音域為核心，強調信靠、感恩與盼望。", "descriptionEn": "Congregation-friendly modern worship with clear harmonic motion, dynamic build, and heartfelt devotion.", "genres": ["敬拜音樂", "福音音樂", "詩班及聖詩"], "emotions": ["希望", "莊嚴", "溫暖"], "scenes": ["教會聚會", "個人靈修"], "usages": ["教會敬拜", "個人靈修"], "bpmRange": [68, 86], "timeSignatures": ["4/4", "6/8"], "tonalSystems": ["Major"], "suitableSections": ["Verse", "Chorus", "Bridge"], "musicDNA": [62, 92, 32, 55, 58, 74, 78, 68], "compatibleIds": ["m45_a9_02", "m45_d8_01"], "conflictIds": ["m45_d9_metal"], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "Modern worship, warm piano, electric guitar swells, uplifting choir", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "background": "承襲傳統聖詩與當代敬拜樂團編制，重視清晰詞曲傳達與群體共鳴。", "groovePattern": "穩健四拍或六八拍搖曳"}, {"id": "m45_a1_03", "category": "音樂曲風及次曲風", "subCategory": "古典與巴洛克", "nameZh": "巴洛克複音與協奏風格", "nameEn": "Baroque Counterpoint & Concerto", "descriptionZh": "重視聲部獨立對位、數字低音推進與階梯式強弱對比，展現精密結構與古典活力。", "descriptionEn": "Polyphonic voice independence, basso continuo drive, and terraced dynamics inspired by Baroque masters.", "genres": ["古典", "巴洛克", "室內樂", "交響樂"], "emotions": ["莊嚴", "歡樂", "沉思"], "scenes": ["日常生活", "故事創作"], "usages": ["電影配樂", "教育學習"], "bpmRange": [72, 132], "timeSignatures": ["4/4", "3/4", "2/2"], "tonalSystems": ["Major", "Minor", "Dorian"], "suitableSections": ["Intro", "A", "B", "Outro"], "musicDNA": [64, 72, 52, 90, 75, 76, 72, 74], "compatibleIds": ["m45_c5_01", "m45_a10_01"], "conflictIds": ["m45_d9_trap"], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "Baroque strings, harpsichord continuo, contrapuntal chamber music", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "background": "植根17-18世紀歐洲宮廷與教堂音樂傳統，強調對位線條清晰度。", "groovePattern": "規律機械律動與清晰拍點"}, {"id": "m45_a1_04", "category": "音樂曲風及次曲風", "subCategory": "爵士與R&B融合", "nameZh": "新靈魂與爵士流行", "nameEn": "Neo-Soul & Jazz Pop", "descriptionZh": "運用九和弦、十一和弦與慵懶微搖擺拍點，營造溫暖隨性且具層次的現代都會質感。", "descriptionEn": "Extended maj9/min11 chords with relaxed swing pocket and intimate modern soul production.", "genres": ["R&B", "爵士", "靈魂樂", "西洋流行"], "emotions": ["浪漫", "溫暖", "沉思"], "scenes": ["午後咖啡", "夜晚城市"], "usages": ["自己聆聽", "咖啡廳"], "bpmRange": [74, 104], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Dorian"], "suitableSections": ["Verse", "Chorus", "Bridge"], "musicDNA": [46, 88, 34, 78, 78, 64, 60, 45], "compatibleIds": ["m45_a8_01", "m45_c7_02"], "conflictIds": ["m45_d9_metal"], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "Neo-soul, Fender Rhodes, warm bass, laid-back groove", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "background": "融合70年代靈魂樂與現代爵士和聲語彙，強調呼吸感與音色圓潤。", "groovePattern": "延遲後拍與微十六分搖擺"}, {"id": "m45_a2_01", "category": "速度與BPM應用", "subCategory": "慢板與深沉抒情", "nameZh": "66 BPM 深情慢板呼吸速度", "nameEn": "66 BPM Expressive Slow Ballad", "descriptionZh": "適合細膩敘事、深夜獨白與管弦漸強，每拍留有充裕空間讓情感與歌詞母音充分展開。", "descriptionEn": "Unrushed 66 BPM ballad tempo allowing lyrical phrasing, rubato nuance, and orchestral swell.", "genres": ["華語流行", "古典", "療癒音樂"], "emotions": ["沉思", "懷舊", "溫暖"], "scenes": ["深夜獨處", "雨天", "睡前"], "usages": ["自己聆聽", "睡眠冥想"], "bpmRange": [60, 74], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [35, 86, 38, 62, 36, 52, 74, 58], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "66 BPM, slow expressive ballad, warm dynamics", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "recommendedBpm": 66, "feelNote": "適合長句抒情與留白，過快會壓縮情緒呼吸"}, {"id": "m45_a2_02", "category": "速度與BPM應用", "subCategory": "中快板律動", "nameZh": "118 BPM 活力推進速度", "nameEn": "118 BPM Upbeat Groove Tempo", "descriptionZh": "兼具前進律動與旋律可唱性，適用於流行舞曲、公路旅行與正向希望主題。", "descriptionEn": "Energetic 118 BPM pulse balancing forward momentum with singable melodic hooks.", "genres": ["西洋流行", "韓系流行", "華語流行", "電子舞曲"], "emotions": ["希望", "歡樂", "浪漫"], "scenes": ["旅行", "運動", "日常生活"], "usages": ["YouTube 影片", "活動音樂"], "bpmRange": [112, 126], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Pre-Chorus", "Chorus"], "musicDNA": [78, 74, 52, 68, 86, 80, 62, 72], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "118 BPM, upbeat pop groove, driving pulse", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "recommendedBpm": 118, "feelNote": "適合明快律動與副歌記憶點"}, {"id": "m45_a3_01", "category": "拍號與節拍", "subCategory": "三拍與複合拍", "nameZh": "3/4 圓舞曲與 6/8 搖曳拍號", "nameEn": "3/4 Waltz & 6/8 Compound Meter", "descriptionZh": "3/4 著重第一拍重音與旋轉感；6/8 以雙三連音搖曳感營造敘事、海潮或敬拜律動。", "descriptionEn": "3/4 waltz lilt and 6/8 compound sway for storytelling, ocean imagery, and flowing motion.", "genres": ["古典", "民謠", "敬拜音樂", "華語流行"], "emotions": ["浪漫", "懷舊", "莊嚴"], "scenes": ["海邊黃昏", "婚禮", "教會聚會"], "usages": ["婚禮歌曲", "教會敬拜"], "bpmRange": [60, 138], "timeSignatures": ["3/4", "6/8"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [52, 85, 36, 70, 72, 68, 74, 62], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "3/4 waltz or 6/8 compound meter, flowing sway", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "meterRole": "強化旋轉、搖曳或敘事呼吸感"}, {"id": "m45_a4_01", "category": "節奏型態", "subCategory": "切分與反拍", "nameZh": "切分重音與律動彈性節奏", "nameEn": "Syncopated Backbeat & Off-Beat Accent", "descriptionZh": "在穩定拍點之間加入切分重音，提升律動彈性與聽覺新鮮感，避免節奏過於呆板。", "descriptionEn": "Syncopated rhythmic accents adding bounce and momentum without obscuring meter clarity.", "genres": ["R&B", "放克", "韓系流行", "爵士"], "emotions": ["歡樂", "浪漫", "希望"], "scenes": ["日常生活", "運動"], "usages": ["活動音樂", "自己聆聽"], "bpmRange": [84, 128], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Minor", "Dorian"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [70, 76, 48, 74, 85, 72, 56, 62], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "syncopated groove, tight rhythmic pocket", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "rhythmPattern": "1 - (2.5) - 3 - (4.5) 切分強調"}, {"id": "m45_a5_01", "category": "Groove律動模式", "subCategory": "延遲後拍", "nameZh": "Laid-Back Pocket 慵懶後拍律動", "nameEn": "音符落點略微晚於精準拍點，創造鬆弛、深情且具人味的手感，特別適合抒情與 R&B。", "descriptionZh": "Slightly behind-the-beat pocket creating a relaxed, soulful, human feel.", "descriptionEn": ["R&B", "靈魂樂", "華語流行", "爵士"], "genres": ["溫暖", "浪漫", "沉思"], "emotions": ["深夜獨處", "午後咖啡"], "scenes": ["自己聆聽", "咖啡廳"], "usages": [68, 98], "bpmRange": ["4/4"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [42, 88, 30, 72, 76, 62, 64, 44], "musicDNA": [], "compatibleIds": [], "conflictIds": "laid-back groove, warm pocket, soulful timing", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"pocketOffsetMs": "+12ms to +22ms human feel"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_a6_01", "category": "調性與調式", "subCategory": "大調與關係小調", "nameZh": "大調明亮底色轉關係小調色彩", "nameEn": "Major to Relative Minor Color Shift", "descriptionZh": "在明亮大調框架中適度引入關係小調或借用和弦，使情感既有希望又不流於單薄甜膩。", "descriptionEn": "Balancing major-key clarity with relative minor and borrowed color for emotional depth.", "genres": ["華語流行", "台語流行", "西洋流行", "敬拜音樂"], "emotions": ["希望", "懷舊", "浪漫"], "scenes": ["日常生活", "人生低潮", "重新出發"], "usages": ["自己聆聽", "教會敬拜"], "bpmRange": [68, 124], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Chorus", "Bridge"], "musicDNA": [55, 84, 46, 72, 60, 70, 66, 66], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "major key with relative minor color shift", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "tonalNote": "主歌或橋段轉入關係小調強化內心深度"}, {"id": "m45_a7_01", "category": "音階及音程應用", "subCategory": "大六度與八度跳進", "nameZh": "主歌級進、副歌大六度／八度戲劇跳進", "nameEn": "Stepwise Verse with Sixth/Octave Chorus Leaps", "descriptionZh": "主歌以級進音程維持敘事流暢，副歌起句運用大六度或八度跳進拉開情緒張力。", "descriptionEn": "Smooth stepwise motion in verses contrasted with expressive sixth or octave leaps in choruses.", "genres": ["華語流行", "古典", "敬拜音樂"], "emotions": ["浪漫", "希望", "莊嚴"], "scenes": ["日常生活", "婚禮", "教會聚會"], "usages": ["婚禮歌曲", "教會敬拜"], "bpmRange": [66, 116], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Chorus", "Bridge"], "musicDNA": [65, 84, 52, 74, 56, 74, 72, 78], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "soaring chorus leaps, expressive melodic contour", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "intervalFocus": "Major 6th / Octave leap on emotional peak"}, {"id": "m45_a8_01", "category": "和弦知識", "subCategory": "延伸與屬七和弦", "nameZh": "Maj7 / add9 / V7sus4 色彩和弦", "nameEn": "Maj7, add9 & V7sus4 Harmonic Palette", "descriptionZh": "在基本三和弦中加入九度音（add9）或掛留屬七和弦（V7sus4），增添現代質感與解決期待。", "descriptionEn": "Adding add9 extensions and V7sus4 suspensions for modern color and tension-release.", "genres": ["華語流行", "R&B", "敬拜音樂", "爵士"], "emotions": ["溫暖", "浪漫", "希望"], "scenes": ["午後咖啡", "教會聚會"], "usages": ["自己聆聽", "教會敬拜"], "bpmRange": [68, 120], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Dorian"], "suitableSections": ["Verse", "Pre-Chorus", "Chorus"], "musicDNA": [52, 86, 40, 78, 62, 72, 68, 56], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "lush add9 chords, suspended dominant tension", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "chordVoicing": "I - vi - IVadd9 - V7sus4 -> V7"}, {"id": "m45_a9_01", "category": "和弦進行", "subCategory": "流行與敘事進行", "nameZh": "I - V/7 - vi - IV 經典敘事進行", "nameEn": "I - V/7 - vi - IV Narrative Progression", "descriptionZh": "低音線條平穩下行連接主和弦與六級小和弦，兼顧旋律流暢度與情感推動力。", "descriptionEn": "Smooth descending bass motion connecting tonic, inverted dominant, vi, and IV.", "genres": ["華語流行", "西洋流行", "民謠"], "emotions": ["溫暖", "懷舊", "浪漫"], "scenes": ["日常生活", "旅行"], "usages": ["自己聆聽", "親友贈禮"], "bpmRange": [72, 118], "timeSignatures": ["4/4"], "tonalSystems": ["Major"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [54, 85, 38, 68, 62, 74, 62, 58], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "classic pop progression, smooth bassline, emotional", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "progression": "I - V/7 - vi - IV", "functionNote": "流暢過渡、不易產生和聲突兀"}, {"id": "m45_a9_02", "category": "和弦進行", "subCategory": "敬拜與希望進行", "nameZh": "I - V - vi - IV 希望推進進行", "nameEn": "Uplifting Worship & Hope Progression", "descriptionZh": "由明亮主和弦與屬和弦展開，副歌或橋段轉向四級下屬強化開闊與信靠感。", "descriptionEn": "Bright tonic-dominant framing opening into warm subdominant lift for worship and hope.", "genres": ["敬拜音樂", "福音音樂", "民謠"], "emotions": ["希望", "莊嚴", "溫暖"], "scenes": ["教會聚會", "人生低潮"], "usages": ["教會敬拜", "個人靈修"], "bpmRange": [68, 96], "timeSignatures": ["4/4", "6/8"], "tonalSystems": ["Major"], "suitableSections": ["Chorus", "Bridge"], "musicDNA": [64, 90, 34, 62, 58, 78, 76, 68], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "worship chord progression, uplifting, warm harmonic lift", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "progression": "I - V - vi - IV", "functionNote": "開闊正向，適合會眾歌唱與信仰告白"}, {"id": "m45_a10_01", "category": "和聲配置與轉調技巧", "subCategory": "升半音與關係調轉調", "nameZh": "末段升半音或轉關係大調推升張力", "nameEn": "Half-Step Modulation & Relative Shift", "descriptionZh": "於最終副歌前透過半音階過渡或轉調，使既有旋律獲得新的音高亮度與情感升華。", "descriptionEn": "Modulating up a semitone or shifting tonality before the final chorus for fresh lift.", "genres": ["華語流行", "敬拜音樂", "古典", "韓系流行"], "emotions": ["希望", "激昂", "莊嚴"], "scenes": ["人生低潮", "重新出發", "教會聚會"], "usages": ["自己聆聽", "教會敬拜"], "bpmRange": [74, 132], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Bridge", "Chorus"], "musicDNA": [76, 80, 62, 82, 66, 82, 74, 88], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "dramatic key change, uplifting modulation, climax", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "modulationType": "Semitone lift / Relative key shift"}, {"id": "m45_b1_01", "category": "旋律動機", "subCategory": "短句核心動機", "nameZh": "三至五音短動機重複與變奏", "nameEn": "Short 3-5 Note Motif Cell", "descriptionZh": "以簡短易記的音高與節奏細胞貫穿全曲，透過高低起伏變化形成統一聽覺記憶。", "descriptionEn": "Compact 3-5 note melodic cell recurring with rhythmic and intervallic variation.", "genres": ["華語流行", "台語流行", "西洋流行", "古典"], "emotions": ["浪漫", "希望", "懷舊"], "scenes": ["日常生活", "旅行"], "usages": ["自己聆聽", "YouTube 影片"], "bpmRange": [70, 128], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Intro", "Verse", "Chorus"], "musicDNA": [58, 82, 42, 76, 66, 72, 64, 64], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "memorable melodic motif, cohesive hook cell", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "motifLengthBeats": 4, "developmentMethod": "Sequence & Inversion"}, {"id": "m45_b2_01", "category": "旋律發展技巧", "subCategory": "模進與擴展", "nameZh": "上行模進（Sequence）逐層推升張力", "nameEn": "Ascending Melodic Sequence", "descriptionZh": "將同一旋律動機在不同音高階梯上重複，自然堆疊期待感，常用於導歌或橋段。", "descriptionEn": "Repeating a melodic figure at ascending pitch levels to build tension toward the chorus.", "genres": ["華語流行", "古典", "敬拜音樂", "電影配樂"], "emotions": ["希望", "激昂", "浪漫"], "scenes": ["人生低潮", "重新出發"], "usages": ["自己聆聽", "電影配樂"], "bpmRange": [68, 126], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Pre-Chorus", "Bridge"], "musicDNA": [66, 78, 58, 80, 60, 74, 70, 82], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "ascending sequence, building tension, expressive climb", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "technique": "Melodic Sequence"}, {"id": "m45_b3_01", "category": "旋律走向與輪廓", "subCategory": "波浪與弧線輪廓", "nameZh": "先抑後揚的拱形旋律弧線", "nameEn": "Arch-Shaped Melodic Contour", "descriptionZh": "樂句起落呈自然拱形，高點落在情緒關鍵字上，句尾平穩收束利於換氣與演唱。", "descriptionEn": "Arch-shaped melodic phrases placing pitch peaks on key emotional words with calm cadences.", "genres": ["華語流行", "台語流行", "敬拜音樂", "民謠"], "emotions": ["溫暖", "希望", "平靜"], "scenes": ["日常生活", "教會聚會"], "usages": ["自己聆聽", "教會敬拜"], "bpmRange": [66, 114], "timeSignatures": ["4/4", "3/4", "6/8"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [52, 86, 36, 72, 58, 70, 66, 62], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "lyrical arch melody, singable phrasing", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "contourShape": "Arch"}, {"id": "m45_b4_01", "category": "副歌Hook記憶點", "subCategory": "核心短句重複", "nameZh": "副歌首句與尾句雙鉤子呼應", "nameEn": "Chorus Opening & Closing Hook", "descriptionZh": "副歌開頭建立鮮明記憶點，結尾再次扣回歌名或核心訊息，提升整首歌的辨識度。", "descriptionEn": "Strong opening hook paired with a memorable closing title payoff in the chorus.", "genres": ["華語流行", "西洋流行", "韓系流行", "台語流行"], "emotions": ["歡樂", "浪漫", "希望"], "scenes": ["日常生活", "旅行"], "usages": ["自己聆聽", "YouTube 影片"], "bpmRange": [80, 132], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Chorus"], "musicDNA": [72, 82, 46, 74, 78, 78, 62, 74], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "catchy chorus hook, memorable vocal line", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "hookPlacement": "Chorus Bar 1 & Bar 8"}, {"id": "m45_b5_01", "category": "對位旋律", "subCategory": "聲部對話與留白", "nameZh": "人聲長音處由木管或弦樂輕柔應答", "nameEn": "Call-and-Response Counter-Melody", "descriptionZh": "在主旋律停頓或長音時加入副旋律線條，豐富編曲層次而不搶走主唱焦點。", "descriptionEn": "Counter-melodic fills from strings or woodwinds during vocal pauses to enrich texture.", "genres": ["華語流行", "古典", "室內樂", "電影配樂"], "emotions": ["浪漫", "沉思", "懷舊"], "scenes": ["午後咖啡", "雨天"], "usages": ["自己聆聽", "電影配樂"], "bpmRange": [64, 115], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Interlude", "Outro"], "musicDNA": [50, 84, 40, 86, 54, 68, 74, 60], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "counter-melody, expressive instrumental fills", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "counterRole": "Fill & Polyphonic Response"}, {"id": "m45_b6_01", "category": "歌曲曲式結構", "subCategory": "標準流行敘事結構", "nameZh": "主歌副歌橋段敘事結構", "nameEn": "Classic Verse-Chorus-Bridge Structure", "descriptionZh": "兼顧故事鋪陳、情緒堆疊與副歌記憶點的經典曲式，適用於多數流行與敬拜作品。", "descriptionEn": "Balanced verse-chorus-bridge song form supporting narrative arc and chorus payoff.", "genres": ["華語流行", "台語流行", "西洋流行", "敬拜音樂"], "emotions": ["溫暖", "希望", "浪漫"], "scenes": ["日常生活", "教會聚會"], "usages": ["自己聆聽", "教會敬拜"], "bpmRange": [70, 128], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Intro", "Verse", "Chorus", "Bridge", "Outro"], "musicDNA": [58, 82, 44, 72, 66, 72, 66, 70], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "structured song form, dynamic progression", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "sections": ["Intro", "Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Chorus", "Bridge", "Chorus", "Outro"]}, {"id": "m45_b7_01", "category": "段落銜接與過渡", "subCategory": "過門與情緒鋪墊", "nameZh": "利用過門小節或鼓點填滿銜接主副歌", "nameEn": "Smooth Section Transitions & Fills", "descriptionZh": "透過過門（Fill）、和弦過渡或情緒漸強，讓主歌到副歌的切換自然順暢。", "descriptionEn": "Smooth transitions between sections using fills, harmonic pivots, and dynamic builds.", "genres": ["華語流行", "西洋流行", "韓系流行", "敬拜音樂"], "emotions": ["希望", "浪漫", "激昂"], "scenes": ["日常生活", "教會聚會"], "usages": ["自己聆聽", "活動音樂"], "bpmRange": [74, 130], "timeSignatures": ["4/4"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Pre-Chorus", "Chorus", "Bridge"], "musicDNA": [62, 80, 48, 74, 70, 74, 66, 72], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "smooth transitions, dynamic build", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "transitionType": "Pre-Chorus Lift & Fill"}, {"id": "m45_b8_01", "category": "情緒發展架構", "subCategory": "治癒與希望弧線", "nameZh": "從低迴平靜走向接納、盼望與溫暖昇華", "nameEn": "Healing & Hope Emotional Arc", "descriptionZh": "依創作情境安排情緒起伏，避免全曲平淡或一開始就過度宣洩，讓情感更有說服力。", "descriptionEn": "Gradual emotional arc moving from introspection to warmth, hope, and resolution.", "genres": ["華語流行", "台語流行", "敬拜音樂", "療癒音樂"], "emotions": ["溫暖", "希望", "平靜"], "scenes": ["人生低潮", "深夜獨處", "教會聚會"], "usages": ["自己聆聽", "個人靈修", "教會敬拜"], "bpmRange": [62, 104], "timeSignatures": ["4/4", "3/4", "6/8"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Chorus", "Bridge", "Outro"], "musicDNA": [48, 90, 38, 70, 52, 72, 72, 74], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "emotional arc, heartfelt progression, uplifting resolution", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "arcStages": ["Intro/Verse: 傾訴", "Pre/Chorus: 升溫", "Bridge: 轉折", "Final Chorus: 昇華"]}, {"id": "m45_b9_01", "category": "音樂高潮設計", "subCategory": "全編制齊奏與轉調", "nameZh": "末段副歌匯聚配器能量推向情感頂點", "nameEn": "Full-Arrangement Climax Peak", "descriptionZh": "在歌曲後段集中合聲、節奏與主奏張力，創造感動或震撼的聽覺高潮後再適度收束。", "descriptionEn": "Culminating arrangement density, harmony, and vocal power at the emotional peak.", "genres": ["華語流行", "敬拜音樂", "古典", "電影配樂"], "emotions": ["激昂", "希望", "莊嚴"], "scenes": ["人生低潮", "重新出發", "教會聚會"], "usages": ["自己聆聽", "教會敬拜", "電影配樂"], "bpmRange": [72, 134], "timeSignatures": ["4/4", "6/8"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Bridge", "Chorus"], "musicDNA": [85, 84, 65, 84, 74, 82, 78, 92], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "anthemic climax, full arrangement, emotional peak", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "climaxStrategy": "Layering + Dynamic Peak"}, {"id": "m45_b10_01", "category": "歌詞與旋律適配規則", "subCategory": "重音與母音共鳴對齊", "nameZh": "詞句重音對齊強拍，高音處配置開放母音", "nameEn": "Prosody Alignment & Open Vowels", "descriptionZh": "讓語詞自然重音落在拍點重音上，高音段落選用易共鳴的母音，提升演唱順暢度。", "descriptionEn": "Aligning natural speech stress with metric accents and open vowels on high notes.", "genres": ["華語流行", "台語流行", "西洋流行", "敬拜音樂"], "emotions": ["溫暖", "希望", "浪漫"], "scenes": ["日常生活", "教會聚會"], "usages": ["自己聆聽", "教會敬拜"], "bpmRange": [64, 126], "timeSignatures": ["4/4", "3/4", "6/8"], "tonalSystems": ["Major", "Minor"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [55, 86, 38, 78, 64, 72, 66, 65], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 85, "sunoKeywords": "singable melody, natural phrasing, clear vocals", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "verified", "schemaVersion": "v45-MusicKB-1.0", "prosodyRule": "Strong beat = stressed syllable"}, {"id": "m45_c1_01", "category": "人聲音色", "subCategory": "溫暖中音敘事聲線", "nameZh": "Warm Mid-Range Storytelling Vocal", "nameEn": "中音域具親和力與情感厚度，適合娓娓道來故事與陪伴聆聽。", "descriptionZh": "Warm, intimate mid-range vocal ideal for storytelling and emotional connection.", "descriptionEn": ["華語流行", "台語流行", "民謠", "R&B"], "genres": ["溫暖", "浪漫", "懷舊"], "emotions": ["日常生活", "深夜獨處", "午後咖啡"], "scenes": ["自己聆聽", "親友贈禮"], "usages": [68, 112], "bpmRange": ["4/4", "3/4"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [48, 88, 34, 68, 60, 68, 62, 54], "musicDNA": [], "compatibleIds": [], "conflictIds": "warm vocal, intimate singer, clear tone", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"register": "Alto / Baritone Mid-Range"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c2_01", "category": "演唱技巧", "subCategory": "真假音與氣聲轉折", "nameZh": "Smooth Falsetto & Breathy Dynamics", "nameEn": "在輕柔氣聲與明亮實聲之間自然轉換，表現細膩情緒起伏與脆弱或堅定感。", "descriptionZh": "Fluid transitions between soft breathy phrasing and full chest/mix voice.", "descriptionEn": ["華語流行", "R&B", "西洋流行", "韓系流行"], "genres": ["浪漫", "沉思", "希望"], "emotions": ["深夜獨處", "日常生活"], "scenes": ["自己聆聽"], "usages": [70, 124], "bpmRange": ["4/4"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Pre-Chorus", "Chorus"], "suitableSections": [56, 84, 42, 76, 66, 70, 64, 64], "musicDNA": [], "compatibleIds": [], "conflictIds": "expressive vocal, dynamic singing, smooth phrasing", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"technique": "Mix Voice & Breathy Control"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c3_01", "category": "人聲音域與聲部配置", "subCategory": "主唱與合音聲部分工", "nameZh": "Lead Vocal with Harmony Support", "nameEn": "主唱負責主旋律敘事，合音於副歌或橋段補強三度、五度或八度厚度。", "descriptionZh": "Lead vocal carrying the main line while harmonies enrich choruses and bridges.", "descriptionEn": ["華語流行", "敬拜音樂", "福音音樂", "西洋流行"], "genres": ["希望", "溫暖", "歡樂"], "emotions": ["教會聚會", "日常生活"], "scenes": ["教會敬拜", "自己聆聽"], "usages": [70, 126], "bpmRange": ["4/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Chorus", "Bridge"], "suitableSections": [64, 86, 42, 76, 66, 74, 70, 70], "musicDNA": [], "compatibleIds": [], "conflictIds": "layered vocals, rich vocal harmonies, lead and backing", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"voicing": "Lead + 3rd/6th Harmonies"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c4_01", "category": "合唱及背景和聲", "subCategory": "溫暖多聲部和聲墊底", "nameZh": "Lush Multi-Part Backing Harmonies", "nameEn": "多層次和聲墊底提升副歌包覆感與感動度，適合抒情、敬拜與流行作品。", "descriptionZh": "Multi-layered backing harmonies adding warmth, lift, and emotional depth.", "descriptionEn": ["敬拜音樂", "福音音樂", "華語流行", "西洋流行"], "genres": ["希望", "莊嚴", "溫暖"], "emotions": ["教會聚會", "婚禮"], "scenes": ["教會敬拜", "婚禮歌曲"], "usages": [66, 120], "bpmRange": ["4/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Chorus", "Bridge", "Outro"], "suitableSections": [66, 88, 40, 78, 60, 76, 78, 74], "musicDNA": [], "compatibleIds": [], "conflictIds": "lush harmonies, choir backing, warm vocal blend", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"harmonyDensity": "Medium-Full on Chorus"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c5_01", "category": "世界樂器知識", "subCategory": "弦樂與鍵盤色彩樂器", "nameZh": "Strings, Piano & Acoustic Plucked/Wind", "nameEn": "結合平台鋼琴、弦樂群或原聲木吉他／民族樂器，塑造不同文化與空間色彩。", "descriptionZh": "Combining grand piano, strings, acoustic guitar, or traditional instruments for color.", "descriptionEn": ["古典", "華語流行", "台語流行", "電影配樂", "敬拜音樂"], "genres": ["溫暖", "莊嚴", "懷舊"], "emotions": ["日常生活", "海邊黃昏", "教會聚會"], "scenes": ["自己聆聽", "電影配樂", "教會敬拜"], "usages": [60, 130], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor", "Dorian"], "tonalSystems": ["Intro", "Verse", "Chorus", "Outro"], "suitableSections": [56, 86, 40, 82, 56, 70, 74, 68], "musicDNA": [], "compatibleIds": [], "conflictIds": "grand piano, string section, acoustic instruments", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"role": "Melodic & Harmonic Core"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c6_01", "category": "樂器演奏技巧", "subCategory": "連奏揉弦與分解和弦", "nameZh": "Legato Vibrato & Fingerpicked Arpeggios", "nameEn": "透過琴弓揉弦、吉他分解琶音與鋼琴踏板延音，讓伴奏既有流動感又不搶戲。", "descriptionZh": "Expressive vibrato, fingerpicked arpeggios, and pedal resonance supporting vocals.", "descriptionEn": ["華語流行", "民謠", "古典", "敬拜音樂"], "genres": ["溫暖", "浪漫", "沉思"], "emotions": ["午後咖啡", "深夜獨處", "教會聚會"], "scenes": ["自己聆聽", "個人靈修"], "usages": [60, 112], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Bridge"], "suitableSections": [44, 88, 34, 78, 56, 68, 70, 54], "musicDNA": [], "compatibleIds": [], "conflictIds": "fingerpicked acoustic, expressive strings, gentle piano", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"articulation": "Arpeggio & Legato"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c7_01", "category": "樂器組合與配器", "subCategory": "鋼琴＋弦樂＋柔和節奏", "nameZh": "Piano, Lush Strings & Soft Rhythm", "nameEn": "經典且高相容性的編曲組合，主歌精簡、副歌加入弦樂與鼓組推進。", "descriptionZh": "Versatile piano, strings, and gentle rhythm arrangement building toward choruses.", "descriptionEn": ["華語流行", "台語流行", "敬拜音樂", "電影配樂"], "genres": ["溫暖", "浪漫", "希望"], "emotions": ["日常生活", "婚禮", "教會聚會"], "scenes": ["自己聆聽", "婚禮歌曲", "教會敬拜"], "usages": [68, 114], "bpmRange": ["4/4", "3/4"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus", "Bridge"], "suitableSections": [58, 88, 42, 76, 60, 72, 72, 70], "musicDNA": ["m45_a1_01", "m45_a9_01"], "compatibleIds": [], "conflictIds": "piano, lush strings, warm bass, gentle drums", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"arrangementPlan": "Intro(Piano) -> Verse(Piano+Bass) -> Chorus(+Strings & Drums)"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c7_02", "category": "樂器組合與配器", "subCategory": "電鋼琴＋貝斯＋律動鼓組", "nameZh": "Rhodes, Bass & Groove Drums", "nameEn": "適合都會 R&B、爵士流行與輕快律動曲風，低頻穩健且中頻通透。", "descriptionZh": "Rhodes electric piano, warm bass, and crisp groove drums for modern R&B and pop.", "descriptionEn": ["R&B", "爵士", "西洋流行", "韓系流行"], "genres": ["浪漫", "歡樂", "溫暖"], "emotions": ["夜晚城市", "午後咖啡"], "scenes": ["自己聆聽", "咖啡廳"], "usages": [76, 122], "bpmRange": ["4/4"], "timeSignatures": ["Major", "Minor", "Dorian"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [64, 84, 42, 76, 82, 70, 60, 56], "musicDNA": ["m45_a1_04", "m45_a5_01"], "compatibleIds": [], "conflictIds": "Fender Rhodes, groovy bass, crisp drums", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"arrangementPlan": "Groove-first balanced midrange"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c8_01", "category": "低音Bass編寫", "subCategory": "根音與經過音低音線", "nameZh": "Root & Passing-Tone Bassline", "nameEn": "以和弦根音奠定穩定低頻地基，適度加入經過音串聯段落轉折。", "descriptionZh": "Grounded root notes with tasteful passing tones connecting chord changes.", "descriptionEn": ["華語流行", "西洋流行", "R&B", "敬拜音樂"], "genres": ["溫暖", "希望", "歡樂"], "emotions": ["日常生活", "教會聚會"], "scenes": ["自己聆聽", "教會敬拜"], "usages": [66, 128], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [62, 82, 38, 68, 74, 64, 62, 58], "musicDNA": [], "compatibleIds": [], "conflictIds": "warm bassline, solid low end, smooth groove", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"bassRole": "Harmonic Anchor & Groove Link"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c9_01", "category": "鼓組與打擊樂配置", "subCategory": "動態分層鼓組編排", "nameZh": "Verse Soft Groove to Chorus Full Kit", "nameEn": "主歌以刷鼓、邊擊或輕拍維持空間，副歌展開大鼓與鈸片推升能量。", "descriptionZh": "Dynamic drum arrangement keeping verses light and opening choruses with full kit.", "descriptionEn": ["華語流行", "西洋流行", "韓系流行", "敬拜音樂"], "genres": ["希望", "歡樂", "激昂"], "emotions": ["日常生活", "運動", "教會聚會"], "scenes": ["自己聆聽", "活動音樂"], "usages": [72, 134], "bpmRange": ["4/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Chorus", "Bridge"], "suitableSections": [72, 78, 48, 72, 82, 74, 64, 74], "musicDNA": [], "compatibleIds": [], "conflictIds": "dynamic drums, crisp snare, cymbal swells", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"drumDynamics": "Light Verse -> Full Chorus"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c10_01", "category": "編曲層次及密度", "subCategory": "由簡至豐呼吸織體", "nameZh": "Gradual Layering & Dynamic Breathing", "nameEn": "依段落情緒調整樂器數量與頻率密度，讓聽覺有起伏與喘息空間。", "descriptionZh": "Gradually layering instruments across sections to create tension and release.", "descriptionEn": ["華語流行", "敬拜音樂", "古典", "電影配樂"], "genres": ["浪漫", "希望", "沉思"], "emotions": ["日常生活", "教會聚會"], "scenes": ["自己聆聽", "電影配樂"], "usages": [62, 130], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Intro", "Verse", "Chorus", "Outro"], "suitableSections": [60, 84, 44, 78, 64, 70, 72, 74], "musicDNA": [], "compatibleIds": [], "conflictIds": "dynamic arrangement, layered texture, build up", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"textureCurve": "Sparse -> Moderate -> Full -> Release"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d1_01", "category": "混音及音色設計", "subCategory": "清晰人聲與通透中頻", "nameZh": "Clear Vocal Presence & Balanced Mix", "nameEn": "確保人聲或主奏樂器清晰可辨，低頻不渾濁、高頻不刺耳，適合長期聆聽。", "descriptionZh": "Balanced mix keeping lead vocals/instruments clear with controlled low and high frequencies.", "descriptionEn": ["華語流行", "台語流行", "西洋流行", "敬拜音樂"], "genres": ["溫暖", "希望", "浪漫"], "emotions": ["日常生活", "教會聚會"], "scenes": ["自己聆聽", "教會敬拜"], "usages": [64, 132], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Chorus"], "suitableSections": [58, 84, 36, 74, 66, 74, 68, 62], "musicDNA": [], "compatibleIds": [], "conflictIds": "clean mix, clear vocals, balanced mastering", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"mixFocus": "Vocal/Lead Clarity & Warmth"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d2_01", "category": "殘響與音樂空間", "subCategory": "溫暖廳堂與板式殘響", "nameZh": "Warm Hall & Plate Reverb Space", "nameEn": "依曲風賦予適度空間深度：抒情與敬拜採用較開闊殘響，節奏曲風保持適中空間以維持俐落。", "descriptionZh": "Tailored reverb depth: spacious hall for ballads/worship, tighter room for rhythmic grooves.", "descriptionEn": ["華語流行", "敬拜音樂", "古典", "環境音樂"], "genres": ["溫暖", "莊嚴", "浪漫"], "emotions": ["深夜獨處", "教會聚會"], "scenes": ["自己聆聽", "教會敬拜", "睡眠冥想"], "usages": [60, 120], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus", "Outro"], "suitableSections": [50, 86, 34, 72, 54, 70, 84, 66], "musicDNA": [], "compatibleIds": [], "conflictIds": "warm reverb, spacious soundstage, lush depth", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"reverbGuide": "抒情/敬拜 55-75%｜節奏/舞曲 25-45%"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d3_01", "category": "立體聲場配置", "subCategory": "中軸聚焦與兩側展寬", "nameZh": "Centered Lead with Wide Stereo Sides", "nameEn": "主唱、大鼓與低音維持中央聚焦，伴奏弦樂、合成器或和聲向左右立體聲場展寬。", "descriptionZh": "Centered lead and low-end with stereo-widened accompaniment and harmonies.", "descriptionEn": ["華語流行", "西洋流行", "韓系流行", "敬拜音樂"], "genres": ["希望", "浪漫", "歡樂"], "emotions": ["日常生活", "活動音樂"], "scenes": ["自己聆聽", "YouTube 影片"], "usages": [70, 134], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Chorus"], "suitableSections": [62, 82, 40, 74, 68, 74, 78, 68], "musicDNA": [], "compatibleIds": [], "conflictIds": "wide stereo imaging, centered vocals, immersive mix", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"panningRule": "Lead/Kick/Bass Center; Pads/Strings/Backing Wide"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d4_01", "category": "音樂動態控制", "subCategory": "自然動態與副歌推升", "nameZh": "Natural Dynamics with Chorus Lift", "nameEn": "保留主歌與副歌之間的合理音量與能量落差，避免過度壓縮導致聽覺疲勞。", "descriptionZh": "Preserving natural dynamic contrast between verses and choruses without listener fatigue.", "descriptionEn": ["華語流行", "台語流行", "西洋流行", "敬拜音樂"], "genres": ["溫暖", "希望", "激昂"], "emotions": ["日常生活", "教會聚會"], "scenes": ["自己聆聽", "教會敬拜"], "usages": [64, 130], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus", "Bridge"], "suitableSections": [64, 84, 46, 74, 66, 72, 70, 76], "musicDNA": [], "compatibleIds": [], "conflictIds": "dynamic contrast, natural dynamics, expressive build", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"dynamicTarget": "Verse mp/mf -> Chorus f"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d5_01", "category": "錄音及製作風格", "subCategory": "類比暖聲融合現代清晰度", "nameZh": "Analog Warmth Meets Modern Clarity", "nameEn": "結合類比溫潤音色與現代清晰解析度，兼顧懷舊情感與當代串流播放表現。", "descriptionZh": "Blending analog warmth with modern clarity for timeless yet contemporary sound.", "descriptionEn": ["華語流行", "台語流行", "西洋流行", "R&B"], "genres": ["懷舊", "溫暖", "浪漫"], "emotions": ["日常生活", "午後咖啡"], "scenes": ["自己聆聽", "親友贈禮"], "usages": [68, 124], "bpmRange": ["4/4", "3/4"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [56, 88, 38, 76, 66, 70, 68, 60], "musicDNA": [], "compatibleIds": [], "conflictIds": "warm analog production, studio quality, rich tone", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"productionNote": "避免過度電子噪音干擾抒情或敬拜氛圍"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d6_01", "category": "生活情境音樂配置", "subCategory": "睡前與冥想舒緩配置", "nameZh": "Calm Sleep & Mindful Relaxation Setup", "nameEn": "針對睡眠、休息與放鬆情境，降低高頻刺激與急促鼓點，採舒緩速度與柔和音色。", "descriptionZh": "Gentle tempo, soft timbres, and low-tension phrasing suited for rest, sleep, and reflection.", "descriptionEn": ["療癒音樂", "環境音樂", "民謠"], "genres": ["平靜", "溫暖", "沉思"], "emotions": ["睡前", "深夜獨處", "人生低潮"], "scenes": ["睡眠冥想", "個人靈修", "自己聆聽"], "usages": [52, 76], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Intro", "Verse", "Outro"], "suitableSections": [22, 92, 18, 52, 32, 62, 78, 25], "musicDNA": [], "compatibleIds": ["m45_d9_metal", "m45_d9_trap"], "conflictIds": "calming, soothing, gentle piano, soft ambient, peaceful", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"constraint": "睡眠/冥想情境優先低張力與柔和音色"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d7_01", "category": "電影、遊戲及商業配樂", "subCategory": "畫面敘事與情境烘托", "nameZh": "Cinematic & Visual Storytelling Cue", "nameEn": "配合影像畫面或品牌故事節奏，透過動機與織體變化強化敘事張力與辨識度。", "descriptionZh": "Scoring for visual narrative, brand identity, or scene transitions with clear motifs.", "descriptionEn": ["電影配樂", "遊戲配樂", "古典", "環境音樂"], "genres": ["莊嚴", "希望", "浪漫"], "emotions": ["故事創作", "遊戲探索", "旅行"], "scenes": ["電影配樂", "遊戲配樂", "YouTube 影片"], "usages": [64, 132], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor", "Dorian"], "tonalSystems": ["Intro", "A", "B", "Outro"], "suitableSections": [68, 78, 56, 82, 64, 72, 82, 82], "musicDNA": [], "compatibleIds": [], "conflictIds": "cinematic score, evocative arrangement, emotional cue", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"scoringTip": "留出畫面旁白或對白空間"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d8_01", "category": "敬拜及福音音樂配置", "subCategory": "會眾敬拜與恩典回應", "nameZh": "Worship & Grace Response Arrangement", "nameEn": "以敬拜、感恩、信靠與主耶穌的愛為核心，避免把一般情歌詞彙硬套成敬拜曲風。", "descriptionZh": "Authentic worship and gospel arrangement centered on grace, trust, and devotion.", "descriptionEn": ["敬拜音樂", "福音音樂", "詩班及聖詩"], "genres": ["希望", "莊嚴", "溫暖"], "emotions": ["教會聚會", "個人靈修"], "scenes": ["教會敬拜", "個人靈修"], "usages": [66, 94], "bpmRange": ["4/4", "6/8"], "timeSignatures": ["Major"], "tonalSystems": ["Verse", "Chorus", "Bridge"], "suitableSections": [62, 92, 32, 64, 58, 76, 78, 70], "musicDNA": ["m45_a1_02", "m45_a9_02"], "compatibleIds": ["m45_d9_metal"], "conflictIds": "worship music, heartfelt vocal, warm piano, uplifting", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"worshipRule": "以信仰與恩典為核心，音域與結構利於帶領會眾"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d9_01", "category": "Suno英文音樂指令模組", "subCategory": "精簡高命中 Suno 標籤", "nameZh": "Concise English Style Tags for Suno", "nameEn": "將曲風、速度、情緒、樂器與人聲濃縮為精簡無衝突的英文描述，控管於 1,000 字元內。", "descriptionZh": "Clean, non-contradictory English style descriptors tailored for AI music generation.", "descriptionEn": ["華語流行", "西洋流行", "敬拜音樂", "古典", "R&B"], "genres": ["溫暖", "希望", "浪漫", "歡樂"], "emotions": ["日常生活", "教會聚會", "旅行"], "scenes": ["自己聆聽", "教會敬拜", "YouTube 影片"], "usages": [60, 140], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [60, 82, 42, 72, 66, 72, 68, 66], "musicDNA": [], "compatibleIds": [], "conflictIds": "emotional pop ballad, warm piano, lush strings, expressive vocal", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"maxChars": 1000, "noVocalsTag": "instrumental, no vocals"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d9_metal", "category": "Suno英文音樂指令模組", "subCategory": "重金屬與極端嘶吼標籤（衝突示範）", "nameZh": "Heavy Metal & Harsh Screaming Tags", "nameEn": "重金屬與極端嘶吼風格，與舒緩抒情、睡眠冥想或傳統敬拜存在明顯風格衝突。", "descriptionZh": "Heavy metal and harsh vocal tags; incompatible with calm sleep or gentle ballad presets.", "descriptionEn": ["金屬", "搖滾"], "genres": ["激昂"], "emotions": ["運動"], "scenes": ["運動健身"], "usages": [120, 175], "bpmRange": ["4/4"], "timeSignatures": ["Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [96, 25, 92, 85, 84, 42, 55, 95], "musicDNA": [], "compatibleIds": ["m45_d6_01", "m45_d8_01"], "conflictIds": "heavy metal, distorted guitars, aggressive drums", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"conflictCategory": "high-aggression-metal"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d9_trap", "category": "Suno英文音樂指令模組", "subCategory": "現代 Trap 電子節拍標籤", "nameZh": "Modern Trap Electronic Beat Tags", "nameEn": "現代 Trap 節拍與重低音風格，適合都會流行或特定舞曲，不適合古典室內樂或睡眠舒緩。", "descriptionZh": "Modern trap beat and sub-bass tags; verify compatibility before pairing with classical or sleep.", "descriptionEn": ["嘻哈", "電子舞曲", "韓系流行"], "genres": ["歡樂", "激昂"], "emotions": ["派對", "運動"], "scenes": ["活動音樂"], "usages": [95, 145], "bpmRange": ["4/4"], "timeSignatures": ["Minor"], "tonalSystems": ["Verse", "Chorus"], "suitableSections": [82, 48, 68, 72, 86, 58, 64, 76], "musicDNA": [], "compatibleIds": ["m45_a1_03", "m45_d6_01"], "conflictIds": "trap beat, heavy sub bass, crisp hi-hats", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"conflictCategory": "modern-trap"}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_d10_01", "category": "音樂相容性與品質評估規則", "subCategory": "100分加權音樂評估規範", "nameZh": "100-Point Weighted Music Quality Rubric", "nameEn": "依意圖15、情緒10、曲風10、和聲調性10、節奏速度10、旋律演唱10、樂器配器10、曲式發展10、詞曲適配10、製作場合5進行評估。", "descriptionZh": "Transparent 100-point weighted evaluation across intent, mood, genre, harmony, rhythm, melody, arrangement, form, lyrics, and context.", "descriptionEn": ["華語流行", "台語流行", "西洋流行", "敬拜音樂", "古典"], "genres": ["溫暖", "希望", "浪漫", "莊嚴"], "emotions": ["日常生活", "教會聚會", "故事創作"], "scenes": ["自己聆聽", "教會敬拜"], "usages": [50, 180], "bpmRange": ["4/4", "3/4", "6/8"], "timeSignatures": ["Major", "Minor", "Dorian"], "tonalSystems": ["Verse", "Chorus", "Bridge"], "suitableSections": [60, 82, 40, 76, 65, 72, 70, 70], "musicDNA": [], "compatibleIds": [], "conflictIds": "balanced arrangement, cohesive musicality", "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "verified", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": {"weights": {"intent": 15, "emotion": 10, "genre": 10, "harmony": 10, "rhythm": 10, "melody": 10, "arrangement": 10, "structure": 10, "lyrics": 10, "production": 5}}, "schemaVersion": "v45-MusicKB-1.0"}, {"id": "m45_c5_pending", "category": "世界樂器知識", "subCategory": "待校對民族樂器", "nameZh": "客語八音與傳統絲竹編制待核對", "nameEn": "Hakka Bayin & Traditional Ensemble (Pending)", "descriptionZh": "待確認傳統客語八音與現代流行混搭時的音域與調性限制。", "descriptionEn": "Pending verification on tonal and register constraints for Hakka Bayin fusion.", "genres": ["客語音樂", "世界民族音樂"], "emotions": ["懷舊", "歡樂"], "scenes": ["日常生活"], "usages": ["活動音樂"], "bpmRange": [80, 120], "timeSignatures": ["4/4", "2/4"], "tonalSystems": ["Major"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [60, 80, 45, 72, 68, 72, 65, 65], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "traditional ensemble, folk melody", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "pending_review", "schemaVersion": "v45-MusicKB-1.0", "pendingReason": "待人工核對客語八音傳統曲牌與現代編曲相容細節"}, {"id": "m45_a6_pending", "category": "調性與調式", "subCategory": "待校對調式", "nameZh": "利底亞升四度（Lydian #4）夢幻色彩待審核", "nameEn": "Lydian Sharp-4 Mode (Pending)", "descriptionZh": "明亮且帶懸浮感，需確認與特定情緒標籤之搭配權重。", "descriptionEn": "Bright floating Lydian mode; pending verification of mood weighting rules.", "genres": ["電影配樂", "爵士", "環境音樂"], "emotions": ["浪漫", "希望"], "scenes": ["海邊黃昏"], "usages": ["電影配樂"], "bpmRange": [65, 115], "timeSignatures": ["4/4", "3/4"], "tonalSystems": ["Lydian"], "suitableSections": ["Verse", "Chorus"], "musicDNA": [52, 82, 44, 76, 60, 82, 78, 62], "compatibleIds": [], "conflictIds": [], "applicability": "適用多語系歌曲與純音樂編曲，必要時依使用場合微調動態", "priority": 40, "sunoKeywords": "lydian mode, dreamy bright harmony", "source": "v45 音樂理論與編曲專家種子庫", "verificationStatus": "pending_review", "schemaVersion": "v45-MusicKB-1.0", "pendingReason": "待人工確認 #4 音程在不同曲風中的權重"}];
+
+  const IDB_M45_NAME = "AI_Music_KB_40_v45";
+  const IDB_M45_STORE = "music_records";
+  const IDB_M45_META = "music_meta";
+  const LS_M45_KEY = "ai_music_kb_40_v45_fallback";
+
+  const mkb = {
+    version: "v45.0.0",
+    records: [],
+    batches: [],
+    lastBatchBackup: null,
+    indexes: {
+      byId: new Map(),
+      byCategory: new Map(),
+      byGenre: new Map(),
+      byEmotion: new Map(),
+      byMeter: new Map(),
+      byInstrument: new Map(),
+      byUsage: new Map(),
+      nameHashes: new Set()
+    },
+    page: 1,
+    pageSize: 10,
+    query: "",
+    filterCat: "ALL",
+    filterGenre: "ALL",
+    filterStatus: "ALL",
+    pendingBatch: null
+  };
+
+  function normMusicKey(rec) {
+    const n = String(rec.nameZh || rec.nameEn || "").toLowerCase().replace(/\s+/g, "");
+    const c = String(rec.category || "");
+    const g = Array.isArray(rec.genres) ? rec.genres.slice().sort().join(",") : "";
+    return `${c}::${n}::${g}`;
+  }
+
+  function addIdx(map, key, id) {
+    if (!key) return;
+    const k = String(key).trim();
+    if (!k) return;
+    if (!map.has(k)) map.set(k, new Set());
+    map.get(k).add(id);
+  }
+
+  function rebuildMusicIndexes() {
+    const idx = mkb.indexes;
+    idx.byId.clear();
+    idx.byCategory.clear();
+    idx.byGenre.clear();
+    idx.byEmotion.clear();
+    idx.byMeter.clear();
+    idx.byInstrument.clear();
+    idx.byUsage.clear();
+    idx.nameHashes.clear();
+
+    for (const r of mkb.records) {
+      idx.byId.set(r.id, r);
+      idx.nameHashes.add(normMusicKey(r));
+      addIdx(idx.byCategory, r.category, r.id);
+      (r.genres || []).forEach(g => addIdx(idx.byGenre, g, r.id));
+      (r.emotions || []).forEach(e => addIdx(idx.byEmotion, e, r.id));
+      (r.timeSignatures || []).forEach(m => addIdx(idx.byMeter, m, r.id));
+      (r.usages || []).forEach(u => addIdx(idx.byUsage, u, r.id));
+      const instText = [r.nameZh, r.nameEn, r.descriptionZh, r.sunoKeywords].join(" ");
+      ["鋼琴", "弦樂", "吉他", "貝斯", "鼓", "合成器", "合唱", "小提琴", "大提琴", "piano", "strings", "guitar", "bass", "drum", "synth"].forEach(kw => {
+        if (instText.toLowerCase().includes(kw.toLowerCase())) addIdx(idx.byInstrument, kw, r.id);
+      });
+    }
+  }
+
+  function openMusicIDB() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") return reject(new Error("IndexedDB unavailable"));
+      const req = indexedDB.open(IDB_M45_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_M45_STORE)) {
+          const st = db.createObjectStore(IDB_M45_STORE, { keyPath: "id" });
+          st.createIndex("category", "category", { unique: false });
+          st.createIndex("verificationStatus", "verificationStatus", { unique: false });
+        }
+        if (!db.objectStoreNames.contains(IDB_M45_META)) {
+          db.createObjectStore(IDB_M45_META, { keyPath: "key" });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function saveMusicKBToIDB() {
+    try {
+      const db = await openMusicIDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction([IDB_M45_STORE, IDB_M45_META], "readwrite");
+        const st = tx.objectStore(IDB_M45_STORE);
+        st.clear();
+        for (const r of mkb.records) st.put(r);
+        const mt = tx.objectStore(IDB_M45_META);
+        mt.put({ key: "batches", value: mkb.batches });
+        mt.put({ key: "version", value: mkb.version });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch (_) {
+      try {
+        localStorage.setItem(LS_M45_KEY, JSON.stringify({
+          version: mkb.version,
+          batches: mkb.batches,
+          records: mkb.records.slice(0, 1500)
+        }));
+      } catch (e) {}
+    }
+  }
+
+  async function loadMusicKBOrSeed() {
+    let loaded = null;
+    let loadedBatches = [];
+    try {
+      const db = await openMusicIDB();
+      loaded = await new Promise((resolve, reject) => {
+        const tx = db.transaction([IDB_M45_STORE, IDB_M45_META], "readonly");
+        const req = tx.objectStore(IDB_M45_STORE).getAll();
+        const bReq = tx.objectStore(IDB_M45_META).get("batches");
+        req.onsuccess = () => {
+          loadedBatches = (bReq.result && Array.isArray(bReq.result.value)) ? bReq.result.value : [];
+          resolve(req.result || []);
+        };
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+    } catch (_) {
+      try {
+        const raw = localStorage.getItem(LS_M45_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          loaded = p.records || [];
+          loadedBatches = p.batches || [];
+        }
+      } catch (e) {}
+    }
+
+    if (loaded && loaded.length > 0) {
+      mkb.records = loaded;
+      mkb.batches = loadedBatches;
+      rebuildMusicIndexes();
+      let merged = 0;
+      for (const sr of SEED_MUSIC_V45) {
+        if (!mkb.indexes.byId.has(sr.id) && !mkb.indexes.nameHashes.has(normMusicKey(sr))) {
+          mkb.records.push(JSON.parse(JSON.stringify(sr)));
+          merged++;
+        }
+      }
+      if (merged > 0) {
+        rebuildMusicIndexes();
+        await saveMusicKBToIDB();
+      }
+    } else {
+      mkb.records = JSON.parse(JSON.stringify(SEED_MUSIC_V45));
+      mkb.batches = [{
+        batchId: "MSEED-20261202-001",
+        date: "2026-12-02",
+        source: "v45 內建種子庫",
+        category: "40大音樂知識庫首發種子",
+        addedCount: SEED_MUSIC_V45.length,
+        verifiedCount: SEED_MUSIC_V45.filter(x => x.verificationStatus === "verified").length,
+        pendingCount: SEED_MUSIC_V45.filter(x => x.verificationStatus !== "verified").length
+      }];
+      rebuildMusicIndexes();
+      await saveMusicKBToIDB();
+    }
+  }
+
+  function checkMusicCompatibility(candidateOut, intentObj, options = {}) {
+    const strictExceptions = options.creativeExceptions || {};
+    const hardViolations = [];
+    const softPenalties = [];
+    const textCtx = [intentObj.reason, intentObj.scene, intentObj.target, intentObj.message, intentObj.usage, intentObj.story].join(" ");
+    const isSleep = /睡眠|睡前|冥想/.test(textCtx);
+    const isWorship = /教會|敬拜|靈修|上帝|耶穌/.test(textCtx);
+
+    if (intentObj.kind === "純音樂" && candidateOut.vocalStyle && String(candidateOut.vocalStyle).trim() !== "") {
+      hardViolations.push("純音樂模式不得配置人聲唱腔");
+    }
+
+    if (isSleep && !strictExceptions.allowHighEnergySleep) {
+      if ((candidateOut.bpm || 0) > 85) hardViolations.push("睡眠/冥想情境建議 BPM <= 85");
+      if (/金屬|重擊|雷鬼頓|派對|狂歡/.test(String(candidateOut.sourceLabel || "") + (candidateOut.moods || []).join(""))) {
+        hardViolations.push("睡眠/冥想情境與高張力/重金屬曲風衝突");
+      }
+    }
+
+    if (candidateOut.leadInstrument && Array.isArray(candidateOut.instruments)) {
+      const leadBase = String(candidateOut.leadInstrument).split("（")[0].trim();
+      if (leadBase && !candidateOut.instruments.some(x => x.includes(leadBase) || leadBase.includes(x))) {
+        softPenalties.push({ reason: "主奏樂器未列入編制清單", penalty: 8 });
+      }
+    }
+
+    if (candidateOut.timeSignature === "3/4" && (candidateOut.bpm || 0) > 155) {
+      softPenalties.push({ reason: "三拍速度偏快，需確認圓舞曲律動可行性", penalty: 6 });
+    }
+
+    if (isWorship && !/敬拜|福音|聖詩|詩班/.test(String(candidateOut.sourceLabel || "") + textCtx)) {
+      softPenalties.push({ reason: "敬拜場合建議搭配敬拜或溫暖抒情曲風", penalty: 5 });
+    }
+
+    return {
+      compatible: hardViolations.length === 0,
+      hardViolations,
+      softPenalties,
+      totalPenalty: softPenalties.reduce((s, p) => s + p.penalty, 0)
+    };
+  }
+
+  function evaluateMusicQuality100(candidate, intentObj) {
+    const o = candidate.out || candidate;
+    const isInst = intentObj.kind === "純音樂";
+    const textCtx = [intentObj.reason, intentObj.scene, intentObj.target, intentObj.message, intentObj.usage, intentObj.story].join(" ");
+    const kwHits = (textCtx.match(/[\u4e00-\u9fa5A-Za-z]{2,}/g) || []).filter(w =>
+      String(o.sourceLabel || "").includes(w) || (o.moods || []).join(",").includes(w) || String(o.keyHarmony || "").includes(w)
+    ).length;
+
+    const intentScore = Math.min(15, 9 + Math.min(6, kwHits * 2));
+    const emotionScore = (o.moods && o.moods.length) ? 8 : 5;
+    const genreScore = o.sourceLabel ? 8 : 5;
+    const harmonyScore = (o.keyHarmony && o.chordProgression) ? 8 : 5;
+    const rhythmScore = (o.bpm >= 45 && o.bpm <= 170 && o.timeSignature) ? 8 : 5;
+    const melodyScore = (o.melodyContour && (isInst || o.vocalStyle)) ? 8 : 6;
+    const arrangementScore = (Array.isArray(o.instruments) && o.instruments.length >= 2) ? 8 : 5;
+    const structureScore = (Array.isArray(o.formStructure) && o.formStructure.length >= 3) ? 8 : 5;
+    const lyricsFitScore = isInst ? 8 : (state.generatedLyrics ? 8 : 6);
+    const productionScore = o.mixingStyle ? 4 : 2;
+
+    const total = intentScore + emotionScore + genreScore + harmonyScore + rhythmScore +
+                  melodyScore + arrangementScore + structureScore + lyricsFitScore + productionScore;
+
+    return {
+      total,
+      breakdown: {
+        intent_15: intentScore,
+        emotion_10: emotionScore,
+        genre_10: genreScore,
+        harmony_10: harmonyScore,
+        rhythm_10: rhythmScore,
+        melody_10: melodyScore,
+        arrangement_10: arrangementScore,
+        structure_10: structureScore,
+        lyrics_10: lyricsFitScore,
+        production_5: productionScore
+      }
+    };
+  }
+
+  function searchMusicKB(queryStr, filters = {}) {
+    const q = String(queryStr || "").trim().toLowerCase();
+    let poolIds = null;
+    const intersect = (set) => {
+      if (!set) { poolIds = new Set(); return; }
+      if (poolIds === null) poolIds = new Set(set);
+      else poolIds = new Set([...poolIds].filter(id => set.has(id)));
+    };
+
+    if (filters.category && filters.category !== "ALL") intersect(mkb.indexes.byCategory.get(filters.category));
+    if (filters.genre && filters.genre !== "ALL") intersect(mkb.indexes.byGenre.get(filters.genre));
+
+    const baseList = poolIds === null ? mkb.records : [...poolIds].map(id => mkb.indexes.byId.get(id)).filter(Boolean);
+    return baseList.filter(r => {
+      if (filters.verifiedOnly && r.verificationStatus !== "verified") return false;
+      if (filters.status === "verified" && r.verificationStatus !== "verified") return false;
+      if (filters.status === "pending" && r.verificationStatus === "verified") return false;
+      if (!q) return true;
+      const hay = [r.id, r.category, r.subCategory, r.nameZh, r.nameEn, r.descriptionZh, r.sunoKeywords, ...(r.genres || []), ...(r.emotions || [])].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  window.MusicExpertV45 = {
+    version: "v45",
+    targets40: TARGETS_40_V45,
+    state: mkb,
+    engines: {
+      1: { name: "創作意圖分析", run: (d) => ({ kind: d.kind, lang: d.lang, scene: d.scene, usage: d.usage, message: d.message }) },
+      2: { name: "音樂語意搜尋", run: (q, f) => searchMusicKB(q, f) },
+      3: { name: "曲風推薦", run: (d) => searchMusicKB(d.usage || d.scene || "", { verifiedOnly: true }) },
+      4: { name: "情緒匹配", run: (d) => searchMusicKB(d.message || "", { verifiedOnly: true }) },
+      5: { name: "八維音樂DNA", run: () => (typeof dna38 === "function" ? dna38(read()) : [50,75,40,60,60,65,65,60]) },
+      6: { name: "BPM推薦", run: (d) => /睡眠|睡前|冥想/.test((d.usage||"")+(d.scene||"")) ? [55, 78] : [72, 124] },
+      7: { name: "拍號設計", run: (d) => /婚禮|圓舞/.test((d.scene||"")+(d.story||"")) ? "3/4" : "4/4" },
+      8: { name: "節奏及律動設計", run: () => searchMusicKB("", { category: "Groove律動模式", verifiedOnly: true }) },
+      9: { name: "調性推薦", run: () => searchMusicKB("", { category: "調性與調式", verifiedOnly: true }) },
+      10: { name: "和弦進行推薦", run: () => searchMusicKB("", { category: "和弦進行", verifiedOnly: true }) },
+      11: { name: "和聲相容性檢查", run: (out, d) => checkMusicCompatibility(out, d) },
+      12: { name: "旋律動機規劃", run: () => searchMusicKB("", { category: "旋律動機", verifiedOnly: true }) },
+      13: { name: "旋律發展規劃", run: () => searchMusicKB("", { category: "旋律發展技巧", verifiedOnly: true }) },
+      14: { name: "人聲推薦", run: (d) => d.kind === "純音樂" ? null : searchMusicKB("", { category: "人聲音色", verifiedOnly: true }) },
+      15: { name: "樂器推薦", run: () => searchMusicKB("", { category: "世界樂器知識", verifiedOnly: true }) },
+      16: { name: "樂器相容性檢查", run: (out, d) => checkMusicCompatibility(out, d) },
+      17: { name: "智慧配器", run: () => searchMusicKB("", { category: "樂器組合與配器", verifiedOnly: true }) },
+      18: { name: "曲式設計", run: () => searchMusicKB("", { category: "歌曲曲式結構", verifiedOnly: true }) },
+      19: { name: "情緒發展", run: () => searchMusicKB("", { category: "情緒發展架構", verifiedOnly: true }) },
+      20: { name: "音樂高潮設計", run: () => searchMusicKB("", { category: "音樂高潮設計", verifiedOnly: true }) },
+      21: { name: "混音及聲場推薦", run: () => searchMusicKB("", { category: "混音及音色設計", verifiedOnly: true }) },
+      22: { name: "詞曲適配", run: () => searchMusicKB("", { category: "歌詞與旋律適配規則", verifiedOnly: true }) },
+      23: { name: "音樂品質評估", run: (cand, d) => evaluateMusicQuality100(cand, d) },
+      24: { name: "多曲風融合", run: (q) => searchMusicKB(q, { category: "音樂曲風及次曲風", verifiedOnly: true }) },
+      25: { name: "Suno英文指令生成", run: () => (typeof buildSunoCleanStyleTags === "function" ? buildSunoCleanStyleTags() : "") }
+    },
+    checkCompatibility: checkMusicCompatibility,
+    evaluate100: evaluateMusicQuality100,
+    search: searchMusicKB,
+    exportMusicKBJSON: () => ({
+      schemaVersion: "v45-MusicKB-Export-1.0",
+      exportedAt: new Date().toISOString(),
+      version: mkb.version,
+      totalRecords: mkb.records.length,
+      verifiedRecords: mkb.records.filter(r => r.verificationStatus === "verified").length,
+      pendingReviewRecords: mkb.records.filter(r => r.verificationStatus !== "verified").length,
+      batches: mkb.batches,
+      records: mkb.records
+    })
+  };
+
+  const _origRunExpert38V45 = runExpert38;
+  runExpert38 = function() {
+    const list = _origRunExpert38V45() || [];
+    const d = read();
+    return list.map(item => {
+      const compat = checkMusicCompatibility(item.out, d);
+      const q100 = evaluateMusicQuality100(item, d);
+      const adjScore = Math.max(0, Math.min(100, (Number(item.score) || 60) - compat.totalPenalty + (compat.compatible ? 4 : -25)));
+      return {
+        ...item,
+        score: adjScore,
+        compatibility45: compat,
+        quality100: q100
+      };
+    }).sort((a, b) => b.score - a.score);
+  };
+
+  const _origRank43V45 = rank43;
+  rank43 = function(candidates, d) {
+    const baseRanked = _origRank43V45(candidates, d);
+    return baseRanked.map(r => {
+      const q100 = evaluateMusicQuality100(r, d);
+      const compat = checkMusicCompatibility(r.out, d);
+      const blended = Math.round(r.integrated * 0.5 + q100.total * 0.5) - (compat.compatible ? 0 : 15);
+      return {
+        ...r,
+        integrated: Math.max(0, Math.min(100, blended)),
+        quality100: q100,
+        compatibility45: compat
+      };
+    }).sort((a, b) => b.integrated - a.integrated || b.score - a.score);
+  };
+
+  const _origMake40V45 = make40;
+  make40 = function() {
+    const p = _origMake40V45();
+    const d = read();
+    const kbMatches = searchMusicKB(d.message || d.scene || "", { verifiedOnly: true }).slice(0, 8).map(m => ({
+      id: m.id,
+      category: m.category,
+      nameZh: m.nameZh,
+      sunoKeywords: m.sunoKeywords
+    }));
+    p.v45_music_knowledge_context = {
+      version: mkb.version,
+      total_verified_records: mkb.records.filter(r => r.verificationStatus === "verified").length,
+      retrieved_top_music_items: kbMatches,
+      strict_rule: "僅參考 retrieved_top_music_items 作為音樂編曲靈感，不得讓舊作品歌名/歌詞干擾新作品；純音樂模式嚴禁輸出演唱歌詞，Styles 英文不得超過 1,000 字元。"
+    };
+    return p;
+  };
+
+  const mkbTabBtn = document.createElement("button");
+  mkbTabBtn.type = "button";
+  mkbTabBtn.className = "btn-secondary";
+  mkbTabBtn.textContent = "🎼 40大音樂知識庫";
+  mkbTabBtn.setAttribute("role", "tab");
+
+  const mkbPage = document.createElement("section");
+  mkbPage.id = "v43page_mkb45";
+  mkbPage.setAttribute("role", "tabpanel");
+  mkbPage.hidden = true;
+
+  const tBar = $("v43tabs");
+  const pArea = $("v43pages");
+  if (tBar && pArea) {
+    tBar.appendChild(mkbTabBtn);
+    pArea.appendChild(mkbPage);
+
+    const prevTabFn = tab43;
+    tab43 = function(i) {
+      const isMkb = (i === "mkb45");
+      if (!isMkb) {
+        mkbPage.hidden = true;
+        mkbTabBtn.setAttribute("aria-selected", "false");
+        prevTabFn(i);
+        return;
+      }
+      pages43.forEach(p => { p.hidden = true; });
+      const kbLyricPg = $("v43page_kb");
+      if (kbLyricPg) kbLyricPg.hidden = true;
+      [...tBar.children].forEach(b => b.setAttribute("aria-selected", String(b === mkbTabBtn)));
+      mkbPage.hidden = false;
+      renderMusicKB45UI();
+    };
+    mkbTabBtn.onclick = () => tab43("mkb45");
+  }
+
+  const WORLD_GENRES_45 = [
+    "華語流行", "台語流行", "客語音樂", "粵語流行", "日系流行", "韓系流行", "西洋流行",
+    "民謠", "搖滾", "金屬", "爵士", "藍調", "靈魂樂", "R&B", "放克", "鄉村", "嘻哈",
+    "電子舞曲", "古典", "巴洛克", "浪漫樂派", "現代古典", "交響樂", "室內樂",
+    "電影配樂", "遊戲配樂", "世界民族音樂", "環境音樂", "療癒音樂", "敬拜音樂", "福音音樂", "詩班及聖詩"
+  ];
+
+  function renderMusicKB45UI() {
+    if (!mkbPage) return;
+    const total = mkb.records.length;
+    const verified = mkb.records.filter(r => r.verificationStatus === "verified").length;
+    const pending = total - verified;
+    const goalTotal = TARGETS_40_V45.reduce((s, x) => s + x.target, 0);
+    const coveredCats = TARGETS_40_V45.filter(t => (mkb.indexes.byCategory.get(t.category)?.size || 0) > 0).length;
+
+    const filtered = searchMusicKB(mkb.query, {
+      category: mkb.filterCat,
+      genre: mkb.filterGenre,
+      status: mkb.filterStatus
+    });
+    const totalPages = Math.max(1, Math.ceil(filtered.length / mkb.pageSize));
+    if (mkb.page > totalPages) mkb.page = totalPages;
+    const slice = filtered.slice((mkb.page - 1) * mkb.pageSize, mkb.page * mkb.pageSize);
+
+    mkbPage.innerHTML = `
+      <div style="padding:10px; border:1px solid var(--border-subtle); border-radius:10px; margin-bottom:10px;">
+        <h4 style="margin:0 0 6px;">🎼 音樂專家知識庫管理中心（v45 · 40大分類 · IndexedDB 持久化）</h4>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:8px; font-size:13px;">
+          <div class="info-card" style="padding:8px;"><strong>實際總筆數</strong><div style="font-size:18px; font-weight:800; color:var(--accent);">${total} / ${goalTotal.toLocaleString()}</div></div>
+          <div class="info-card" style="padding:8px;"><strong>已驗證筆數</strong><div style="font-size:18px; font-weight:800; color:#339966;">${verified} 筆</div></div>
+          <div class="info-card" style="padding:8px;"><strong>待審核筆數</strong><div style="font-size:18px; font-weight:800; color:#CC6633;">${pending} 筆</div></div>
+          <div class="info-card" style="padding:8px;"><strong>40大類覆蓋率</strong><div>${coveredCats} / 40 類（${Math.round(coveredCats/40*100)}%）</div></div>
+          <div class="info-card" style="padding:8px;"><strong>版本與批次</strong><div>${escapeHtml(mkb.version)}（${mkb.batches.length} 批）</div></div>
+        </div>
+        <details style="margin-top:8px;">
+          <summary style="cursor:pointer; font-weight:700; font-size:13px;">📈 查看 40 大音樂知識庫分類進度（A1–D10）</summary>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:6px; margin-top:8px; font-size:12px;">
+            ${TARGETS_40_V45.map(t => {
+              const cur = mkb.indexes.byCategory.get(t.category)?.size || 0;
+              return `<div style="padding:4px 8px; border:1px solid var(--border-subtle); border-radius:6px; display:flex; justify-content:space-between;">
+                <span>${escapeHtml(t.code)} ${escapeHtml(t.category)}</span><strong>${cur} / ${t.target}</strong>
+              </div>`;
+            }).join("")}
+          </div>
+        </details>
+      </div>
+
+      <details open style="padding:10px; border:1px solid var(--border-subtle); border-radius:10px; margin-bottom:10px;">
+        <summary style="cursor:pointer; font-weight:800; font-size:14px;">🎛️ 音樂知識庫分批擴充工作室（25／50／100／200／500 筆 · 驗證 · 備份還原）</summary>
+        <div class="i36grid" style="margin-top:8px;">
+          <label>40大資料庫分類
+            <select id="mkbExpCat">${TARGETS_40_V45.map(t => `<option value="${escapeAttr(t.category)}">${escapeHtml(t.code)} ${escapeHtml(t.category)}</option>`).join("")}</select>
+          </label>
+          <label>主曲風
+            <select id="mkbExpGenre">${WORLD_GENRES_45.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("")}</select>
+          </label>
+          <label>次曲風／風格方向
+            <input type="text" id="mkbExpSubgenre" class="text-input" style="margin:0;" value="抒情敘事與現代編曲" />
+          </label>
+          <label>適用情境
+            <input type="text" id="mkbExpScene" class="text-input" style="margin:0;" value="日常生活、深夜獨處、教會聚會" />
+          </label>
+          <label>創作目的
+            <input type="text" id="mkbExpPurpose" class="text-input" style="margin:0;" value="情感表達與陪伴" />
+          </label>
+          <label>每批生成筆數
+            <select id="mkbExpSize">
+              <option value="25">每批 25 筆</option>
+              <option value="50" selected>每批 50 筆</option>
+              <option value="100">每批 100 筆</option>
+              <option value="200">每批 200 筆</option>
+              <option value="500">每批 500 筆</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;">
+          <button type="button" class="btn-primary" id="mkbGenPromptBtn">📋 產生並複製音樂知識庫擴充指令</button>
+          <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none;">↗️ 開啟 Gemini</a>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration:none;">↗️ 開啟 ChatGPT</a>
+        </div>
+        <textarea id="mkbPromptArea" class="textarea-input" rows="3" style="font-family:var(--font-mono); font-size:12px;" placeholder="點擊上方「產生並複製音樂知識庫擴充指令」後將顯示於此..."></textarea>
+
+        <textarea id="mkbImportArea" class="textarea-input" rows="4" style="font-family:var(--font-mono); font-size:12px;" placeholder="貼上 AI 回傳的 JSON 陣列 [...] 或匯入本機 .json 檔..."></textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-miro-blue" id="mkbValidateBtn">🔍 1. 檢查格式與去重預覽</button>
+          <button type="button" class="btn-primary" id="mkbCommitBtn" ${mkb.pendingBatch ? "" : "disabled"}>✅ 2. 確認合併至正式庫</button>
+          <label class="btn-secondary" style="cursor:pointer;">📂 匯入 .json<input type="file" id="mkbFileInput" accept=".json" style="display:none;" /></label>
+          <button type="button" class="btn-secondary" id="mkbExportBtn">⬇️ 匯出完整音樂庫 (.json)</button>
+          <button type="button" class="btn-secondary" id="mkbUndoBatchBtn" ${mkb.lastBatchBackup ? "" : "disabled"}>↩️ 復原最近一批匯入</button>
+          <button type="button" class="btn-secondary" id="mkbTestBtn">🧪 執行本機推薦與100分評估測試</button>
+        </div>
+        <div id="mkbStatusBox" style="margin-top:8px; font-size:12.5px;"></div>
+      </details>
+
+      <div style="padding:10px; border:1px solid var(--border-subtle); border-radius:10px;">
+        <h4 style="margin:0 0 8px;">🔎 音樂知識搜尋、審核與分頁（符合 ${filtered.length} 筆）</h4>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <input type="text" id="mkbSearchInput" class="text-input" style="margin:0; flex:1; min-width:160px;" placeholder="搜尋曲風、和弦、樂器、情緒或 Suno 關鍵詞..." value="${escapeAttr(mkb.query)}" />
+          <select id="mkbFilterCat" style="width:auto;">
+            <option value="ALL">全部 40 分類</option>
+            ${TARGETS_40_V45.map(t => `<option value="${escapeAttr(t.category)}" ${mkb.filterCat===t.category?"selected":""}>${escapeHtml(t.code)} ${escapeHtml(t.category)}</option>`).join("")}
+          </select>
+          <select id="mkbFilterStatus" style="width:auto;">
+            <option value="ALL" ${mkb.filterStatus==="ALL"?"selected":""}>全部狀態</option>
+            <option value="verified" ${mkb.filterStatus==="verified"?"selected":""}>已驗證 (${verified})</option>
+            <option value="pending" ${mkb.filterStatus==="pending"?"selected":""}>待審核 (${pending})</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          ${slice.map(r => {
+            const ver = r.verificationStatus === "verified";
+            return `<div class="info-card" style="padding:8px 10px; font-size:12.5px;">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <span><strong>${escapeHtml(r.nameZh)}</strong>（${escapeHtml(r.nameEn || "")}）· <code>${escapeHtml(r.category)}</code> · BPM ${r.bpmRange?.[0]||""}-${r.bpmRange?.[1]||""}</span>
+                <span style="color:${ver ? "#339966" : "#CC6633"}; font-weight:700;">${ver ? "✓ 已驗證" : "⏳ 待審核"}</span>
+              </div>
+              <div style="margin:3px 0; color:var(--text-secondary);">${escapeHtml(r.descriptionZh || "")}</div>
+              <div style="font-size:11.5px; font-family:var(--font-mono); color:var(--accent);">Suno: ${escapeHtml(r.sunoKeywords || "")}</div>
+              <div style="display:flex; gap:6px; margin-top:4px;">
+                ${!ver ? `<button type="button" class="btn-secondary" style="padding:2px 8px; font-size:11.5px;" data-mkb-ver="${escapeAttr(r.id)}">✅ 通過審核</button>` : ""}
+                <button type="button" class="btn-secondary" style="padding:2px 8px; font-size:11.5px;" data-mkb-del="${escapeAttr(r.id)}">🗑️ 刪除</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:12.5px;">
+          <span>第 ${mkb.page} / ${totalPages} 頁</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" id="mkbPrev" ${mkb.page<=1?"disabled":""}>← 上一頁</button>
+            <button type="button" class="btn-secondary" id="mkbNext" ${mkb.page>=totalPages?"disabled":""}>下一頁 →</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    $("mkbSearchInput").oninput = (e) => { mkb.query = e.target.value; mkb.page = 1; renderMusicKB45UI(); };
+    $("mkbFilterCat").onchange = (e) => { mkb.filterCat = e.target.value; mkb.page = 1; renderMusicKB45UI(); };
+    $("mkbFilterStatus").onchange = (e) => { mkb.filterStatus = e.target.value; mkb.page = 1; renderMusicKB45UI(); };
+    $("mkbPrev").onclick = () => { if (mkb.page > 1) { mkb.page--; renderMusicKB45UI(); } };
+    $("mkbNext").onclick = () => { if (mkb.page < totalPages) { mkb.page++; renderMusicKB45UI(); } };
+
+    mkbPage.querySelectorAll("[data-mkb-ver]").forEach(b => {
+      b.onclick = async () => {
+        const rec = mkb.indexes.byId.get(b.dataset.mkbVer);
+        if (rec) {
+          rec.verificationStatus = "verified";
+          rec.priority = 85;
+          await saveMusicKBToIDB();
+          renderMusicKB45UI();
+          showToast("✅ 已通過人工審核並加入正式音樂推薦池");
+        }
+      };
+    });
+
+    mkbPage.querySelectorAll("[data-mkb-del]").forEach(b => {
+      b.onclick = async () => {
+        mkb.records = mkb.records.filter(x => x.id !== b.dataset.mkbDel);
+        rebuildMusicIndexes();
+        await saveMusicKBToIDB();
+        renderMusicKB45UI();
+        showToast("🗑️ 已刪除該筆音樂知識資料");
+      };
+    });
+
+    $("mkbGenPromptBtn").onclick = () => {
+      const cat = $("mkbExpCat").value;
+      const genre = $("mkbExpGenre").value;
+      const subgenre = $("mkbExpSubgenre").value.trim();
+      const scene = $("mkbExpScene").value.trim();
+      const purpose = $("mkbExpPurpose").value.trim();
+      const count = $("mkbExpSize").value;
+      const prompt = `你是一位音樂理論專家、編曲師與 Suno 音樂創作專家。請為「AI 智慧詞曲創作專家系統 v45」生成一批專業、準確、無重複、無假資料的音樂知識庫條目。
+
+【擴充規格】
+- 目標分類：${cat}
+- 主曲風：${genre}
+- 次曲風方向：${subgenre}
+- 適用情境：${scene}
+- 創作目的：${purpose}
+- 本批筆數：${count} 筆
+
+【輸出格式要求】
+請嚴格只輸出合法 JSON 陣列（不要 markdown 說明文字），每筆物件包含：
+[
+  {
+    "category": "${cat}",
+    "subCategory": "${subgenre}",
+    "nameZh": "繁體中文條目名稱",
+    "nameEn": "English Name",
+    "descriptionZh": "繁體中文專業說明",
+    "descriptionEn": "English musical description",
+    "genres": ["${genre}"],
+    "emotions": ["適用情緒"],
+    "scenes": ["${scene.split("、")[0] || "日常生活"}"],
+    "usages": ["${purpose}"],
+    "bpmRange": [75, 110],
+    "timeSignatures": ["4/4"],
+    "tonalSystems": ["Major"],
+    "suitableSections": ["Verse", "Chorus"],
+    "musicDNA": [55, 82, 40, 70, 65, 70, 68, 65],
+    "sunoKeywords": "concise English Suno keywords"
+  }
+]`;
+      $("mkbPromptArea").value = prompt;
+      copyDirectString(prompt, `音樂知識庫擴充指令（${cat} · ${count} 筆）`);
+    };
+
+    $("mkbValidateBtn").onclick = () => {
+      const raw = $("mkbImportArea").value.trim();
+      if (!raw) { showToast("⚠️ 請先貼上 JSON 資料"); return; }
+      try {
+        const clean = raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(clean);
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+        if (!arr) throw new Error("JSON 必須為陣列 [...] 或含 records 陣列的物件");
+
+        const validItems = [];
+        let dupes = 0;
+        let pendingCnt = 0;
+        const localSet = new Set();
+
+        arr.forEach((item, i) => {
+          if (!item || (!item.nameZh && !item.nameEn)) return;
+          const rec = {
+            id: item.id || `m45_imp_${Date.now()}_${i}`,
+            category: item.category || $("mkbExpCat")?.value || "音樂曲風及次曲風",
+            subCategory: item.subCategory || "",
+            nameZh: String(item.nameZh || item.nameEn).trim(),
+            nameEn: String(item.nameEn || item.nameZh).trim(),
+            descriptionZh: String(item.descriptionZh || "").trim(),
+            descriptionEn: String(item.descriptionEn || "").trim(),
+            genres: Array.isArray(item.genres) && item.genres.length ? item.genres : ["華語流行"],
+            emotions: Array.isArray(item.emotions) && item.emotions.length ? item.emotions : ["溫暖"],
+            scenes: Array.isArray(item.scenes) && item.scenes.length ? item.scenes : ["日常生活"],
+            usages: Array.isArray(item.usages) && item.usages.length ? item.usages : ["自己聆聽"],
+            bpmRange: Array.isArray(item.bpmRange) && item.bpmRange.length === 2 ? item.bpmRange.map(Number) : [70, 120],
+            timeSignatures: Array.isArray(item.timeSignatures) && item.timeSignatures.length ? item.timeSignatures : ["4/4"],
+            tonalSystems: Array.isArray(item.tonalSystems) && item.tonalSystems.length ? item.tonalSystems : ["Major"],
+            suitableSections: Array.isArray(item.suitableSections) && item.suitableSections.length ? item.suitableSections : ["Verse", "Chorus"],
+            musicDNA: Array.isArray(item.musicDNA) && item.musicDNA.length === 8 ? item.musicDNA.map(Number) : [55, 80, 40, 70, 65, 70, 65, 65],
+            compatibleIds: [],
+            conflictIds: [],
+            applicability: "分批匯入資料，已通過格式驗證",
+            priority: 80,
+            sunoKeywords: String(item.sunoKeywords || "melodic music, studio quality").slice(0, 240),
+            source: "分批擴充匯入",
+            verificationStatus: item.verificationStatus === "pending_review" ? "pending_review" : "verified",
+            schemaVersion: "v45-MusicKB-1.0"
+          };
+
+          const nk = normMusicKey(rec);
+          if (localSet.has(nk) || mkb.indexes.nameHashes.has(nk)) {
+            dupes++;
+            return;
+          }
+          if (rec.bpmRange[0] < 20 || rec.bpmRange[1] > 260 || rec.bpmRange[0] > rec.bpmRange[1]) {
+            rec.verificationStatus = "pending_review";
+          }
+          if (rec.verificationStatus !== "verified") pendingCnt++;
+          localSet.add(nk);
+          validItems.push(rec);
+        });
+
+        mkb.pendingBatch = {
+          batchId: "MBATCH-" + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          category: validItems[0]?.category || "混合分類",
+          records: validItems,
+          dupes,
+          pendingCnt
+        };
+
+        $("mkbStatusBox").innerHTML = `<div class="info-card" style="padding:8px 10px; border-left:4px solid var(--miro-blue);">
+          預覽結果：可合併 <strong>${validItems.length}</strong> 筆（已驗證 <strong>${validItems.length - pendingCnt}</strong> 筆、待審核 <strong>${pendingCnt}</strong> 筆），已排除 <strong>${dupes}</strong> 筆重複資料。
+        </div>`;
+        $("mkbCommitBtn").disabled = validItems.length === 0;
+      } catch (err) {
+        alert("JSON 格式驗證失敗：" + err.message);
+      }
+    };
+
+    $("mkbCommitBtn").onclick = async () => {
+      const b = mkb.pendingBatch;
+      if (!b || !b.records.length) return;
+      mkb.lastBatchBackup = {
+        batchId: b.batchId,
+        ids: b.records.map(x => x.id)
+      };
+      for (const r of b.records) {
+        if (!mkb.indexes.nameHashes.has(normMusicKey(r))) {
+          mkb.records.unshift(r);
+        }
+      }
+      mkb.batches.unshift({
+        batchId: b.batchId,
+        date: b.date,
+        source: "分批擴充匯入",
+        category: b.category,
+        addedCount: b.records.length,
+        verifiedCount: b.records.length - b.pendingCnt,
+        pendingCount: b.pendingCnt
+      });
+      mkb.pendingBatch = null;
+      rebuildMusicIndexes();
+      await saveMusicKBToIDB();
+      renderMusicKB45UI();
+      showToast(`✅ 已合併 ${b.records.length} 筆音樂知識資料！`);
+    };
+
+    $("mkbUndoBatchBtn").onclick = async () => {
+      const bak = mkb.lastBatchBackup;
+      if (!bak || !bak.ids?.length) return;
+      const idSet = new Set(bak.ids);
+      mkb.records = mkb.records.filter(r => !idSet.has(r.id));
+      mkb.lastBatchBackup = null;
+      rebuildMusicIndexes();
+      await saveMusicKBToIDB();
+      renderMusicKB45UI();
+      showToast(`↩️ 已復原批次 ${bak.batchId}`);
+    };
+
+    $("mkbFileInput").onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = (ev) => {
+        $("mkbImportArea").value = ev.target.result;
+        $("mkbValidateBtn").click();
+      };
+      rd.readAsText(f);
+    };
+
+    $("mkbExportBtn").onclick = () => {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(window.MusicExpertV45.exportMusicKBJSON(), null, 2));
+      const a = document.createElement("a");
+      a.href = dataStr;
+      a.download = `AI-Music-KB-40-v45-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("⬇️ 已匯出完整 40 大音樂知識庫 JSON（不含 API Key）");
+    };
+
+    $("mkbTestBtn").onclick = () => {
+      const d = read();
+      const cands = runExpert38() || [];
+      const top = cands[0];
+      const q100 = top ? evaluateMusicQuality100(top, d) : { total: 0, breakdown: {} };
+      const compat = top ? checkMusicCompatibility(top.out, d) : { compatible: false, hardViolations: [] };
+      $("mkbStatusBox").innerHTML = `<div class="info-card" style="padding:8px 10px;">
+        <strong>🧪 本機音樂推薦與 100 分評估測試：</strong>候選數 <strong>${cands.length}</strong> 組｜最佳方案：<strong>${escapeHtml(top?.out?.sourceLabel || "-")}</strong>（${top?.out?.bpm || "-"} BPM）｜100分評估：<strong>${q100.total}/100</strong>｜相容性：<strong>${compat.compatible ? "✓ 通過" : "✕ 衝突：" + compat.hardViolations.join("、")}</strong>
+      </div>`;
+    };
+  }
+
+  loadMusicKBOrSeed().then(() => {
+    if (!mkbPage.hidden) renderMusicKB45UI();
+  });
+})();
 
 })();
 </script>
